@@ -1,0 +1,586 @@
+// Row-permuting orbit search for cyclic Goethals-Seidel quadruples of length n.
+//
+// orbit2 requires every row to be fixed by a multiplier subgroup H.  Here a further
+// multiplier g is allowed to PERMUTE the rows.  The four rows are split into blocks;
+// a block "tc" (t = s symmetric / k skew, c = cycle length) is the c rows
+//     a, a.g, a.g^2, ..., a.g^(c-1)        with (a.g)[j] = a[g*j mod n],
+// where the base row a is invariant under <H, g^c>.  A block with c = 1 is a row fixed
+// by K = <H, g>.  The summed periodic autocorrelation of a block is K-invariant, so only
+// one equation per <K,-1>-orbit of shifts remains while a cycle block keeps the larger
+// number of free signs of <H, g^c>.  The search is exhaustive inside the class: enumerate
+// each block (Gray code), drop blocks whose summed power spectrum exceeds 4n, and join the
+// blocks on a linear hash of the summed PAF vector.  Every hit is rebuilt at full length
+// and verified with exact integer arithmetic.
+//
+// usage: orbit3 N BLOCKS HGENS G [maxhits] [log2 join budget] [max free signs per block]
+//   e.g. orbit3 57 k3,s1 1 7      three skew rows cycled by 7, one symmetric row fixed
+//        [stream threshold]: blocks with at least that many free signs are not stored but
+//        enumerated in parallel (OMP_NUM_THREADS) and probed against a table of the other blocks
+// build: gcc -O3 -march=native -fopenmp -o orbit3 orbit3.c -lm
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define MAXN 512
+#define MAXRB 40
+#define MAXRK 28
+
+typedef struct { uint64_t key, sg; } cand_t;
+typedef struct {
+  int type, c, rb;
+  int8_t (*D)[MAXN];
+  int16_t *M;                 // [(o*rb+q)*rK+si]
+  int32_t Bl[MAXRB][MAXRK], K0[MAXRK];
+} block_t;
+
+static int n, g, rK, nf;
+static int korb[MAXN], krep[MAXRK];
+static float CT[MAXRK + 1][MAXRK];
+static uint64_t RH[MAXRK];
+static block_t B[4];
+static int nb;
+static cand_t *LL[4];
+static float *PSS[4];
+static long LNN[4];
+
+static uint64_t splitmix(uint64_t *x) {
+  uint64_t z = (*x += 0x9E3779B97F4A7C15ULL);
+  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+  z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+  return z ^ (z >> 31);
+}
+static double now(void) {
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  return t.tv_sec + 1e-9 * t.tv_nsec;
+}
+static int closure(const int *gens, int ng, uint8_t *in, int *el) {
+  memset(in, 0, MAXN);
+  el[0] = 1; in[1] = 1;
+  int c = 1;
+  for (int i = 0; i < c; i++)
+    for (int k = 0; k < ng; k++) {
+      int y = (int)((long)el[i] * gens[k] % n);
+      if (!in[y]) { in[y] = 1; el[c++] = y; }
+    }
+  return c;
+}
+static int corr(const int8_t *d, const int8_t *e, int t) {
+  int c = 0;
+  for (int j = 0; j < n; j++) c += d[j] * e[(j + t) % n];
+  return c;
+}
+static void base_row(const block_t *b, uint64_t sg, int8_t *a) {
+  a[0] = 1;
+  for (int j = 1; j < n; j++) a[j] = 0;
+  for (int o = 0; o < b->rb; o++) {
+    int s = (sg >> o & 1) ? -1 : 1;
+    for (int j = 1; j < n; j++) a[j] += s * b->D[o][j];
+  }
+}
+
+// returns 0 on success, 1 invalid for skew, 2 too many free signs
+static int setup_block(block_t *b, const int *hg, int nhg, int rbmax) {
+  static uint8_t in[MAXN];
+  static int el[MAXN], horb[MAXN], gorb[MAXN];
+  int gens[20], ng = 0;
+  for (int i = 0; i < nhg; i++) gens[ng++] = hg[i];
+  long gc = 1;
+  for (int i = 0; i < b->c; i++) gc = gc * g % n;
+  gens[ng++] = (int)gc;
+  int nH = closure(gens, ng, in, el);
+  if (b->type == 1 && in[n - 1]) {  // skew: g^c may equal -h, which maps a skew row to an equivalent one
+    gens[ng - 1] = (int)((n - gc) % n);
+    nH = closure(gens, ng, in, el);
+  }
+  for (int x = 1; x < n; x++) horb[x] = gorb[x] = -1;
+  int nho = 0;
+  for (int x = 1; x < n; x++) {
+    if (horb[x] >= 0) continue;
+    for (int i = 0; i < nH; i++) horb[(int)((long)el[i] * x % n)] = nho;
+    nho++;
+  }
+  b->D = calloc(MAXRB, sizeof(*b->D));
+  b->rb = 0;
+  for (int x = 1; x < n; x++) {
+    if (gorb[x] >= 0) continue;
+    if (b->type == 1 && horb[n - x] == horb[x]) return 1;
+    if (b->rb >= rbmax || b->rb >= MAXRB) return 2;
+    int o = b->rb;
+    for (int y = 1; y < n; y++)
+      if (horb[y] == horb[x] || (b->type != 2 && horb[y] == horb[n - x])) gorb[y] = o;
+    for (int y = 1; y < n; y++)
+      b->D[o][y] = b->type != 1 ? (gorb[y] == o) : (horb[y] == horb[x] ? 1 : (gorb[y] == o ? -1 : 0));
+    b->rb++;
+  }
+  int rb = b->rb;
+  b->M = calloc((size_t)rb * rb * rK, sizeof(int16_t));
+  memset(b->Bl, 0, sizeof(b->Bl));
+  memset(b->K0, 0, sizeof(b->K0));
+  for (int si = 0; si < rK; si++) {
+    long t = krep[si];
+    for (int i = 0; i < b->c; i++, t = t * g % n) {
+      for (int o = 0; o < rb; o++) {
+        const int8_t *d = b->D[o];
+        b->K0[si] += corr(d, d, (int)t);
+        b->Bl[o][si] += d[t] + d[n - t];
+        for (int q = o + 1; q < rb; q++) {
+          const int8_t *e = b->D[q];
+          int c2 = corr(d, e, (int)t) + corr(e, d, (int)t);
+          b->M[((size_t)o * rb + q) * rK + si] += (int16_t)c2;
+          b->M[((size_t)q * rb + o) * rK + si] += (int16_t)c2;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+static cand_t *sort_keys;
+static int cmp_idx(const void *a, const void *b) {
+  uint64_t x = sort_keys[*(const long *)a].key, y = sort_keys[*(const long *)b].key;
+  return x < y ? -1 : x > y;
+}
+// returns 0 ok, 1 if the candidate list outgrew maxcand
+static int enumerate(int bi, long maxcand) {
+  const block_t *b = &B[bi];
+  int rb = b->rb;
+  float lim = 4.0f * n + 0.05f, base = (float)(b->c * n);
+  long cap = 1024, cnt = 0;
+  cand_t *L = malloc(cap * sizeof(cand_t));
+  float *PS = malloc(cap * nf * sizeof(float));
+  int32_t V[MAXRK];
+  int sg[MAXRB];
+  for (int si = 0; si < rK; si++) {
+    int p = b->K0[si];
+    for (int o = 0; o < rb; o++) {
+      p += b->Bl[o][si];
+      for (int q = o + 1; q < rb; q++) p += b->M[((size_t)o * rb + q) * rK + si];
+    }
+    V[si] = p;
+  }
+  for (int o = 0; o < rb; o++) sg[o] = 1;
+  uint64_t total = 1ULL << rb;
+  float ps[MAXRK + 1];
+  for (uint64_t gy = 0; gy < total; gy++) {
+    if (gy) {
+      int o = __builtin_ctzll(gy);
+      int32_t acc[MAXRK];
+      for (int si = 0; si < rK; si++) acc[si] = b->Bl[o][si];
+      const int16_t *mo = b->M + (size_t)o * rb * rK;
+      for (int q = 0; q < rb; q++) {
+        if (q == o) continue;
+        const int16_t *mm = mo + (size_t)q * rK;
+        if (sg[q] > 0) for (int si = 0; si < rK; si++) acc[si] += mm[si];
+        else for (int si = 0; si < rK; si++) acc[si] -= mm[si];
+      }
+      int f = -2 * sg[o];
+      for (int si = 0; si < rK; si++) V[si] += f * acc[si];
+      sg[o] = -sg[o];
+    }
+    int ok = 1;
+    for (int k = 0; k < nf; k++) {
+      float v = base;
+      for (int si = 0; si < rK; si++) v += V[si] * CT[k][si];
+      if (v > lim) { ok = 0; break; }
+      ps[k] = v;
+    }
+    if (!ok) continue;
+    if (cnt == cap) {
+      if (cap >= maxcand) { free(L); free(PS); return 1; }
+      cap *= 2;
+      L = realloc(L, cap * sizeof(cand_t));
+      PS = realloc(PS, cap * nf * sizeof(float));
+    }
+    uint64_t key = 0;
+    for (int si = 0; si < rK; si++) key += RH[si] * (uint64_t)(int64_t)V[si];
+    L[cnt].key = key;
+    L[cnt].sg = gy ^ (gy >> 1);
+    memcpy(PS + cnt * nf, ps, nf * sizeof(float));
+    cnt++;
+  }
+  long *idx = malloc((cnt + 1) * sizeof(long));
+  for (long i = 0; i < cnt; i++) idx[i] = i;
+  sort_keys = L;
+  qsort(idx, cnt, sizeof(long), cmp_idx);
+  cand_t *nl = malloc((cnt + 1) * sizeof(cand_t));
+  float *np_ = malloc((cnt + 1) * nf * sizeof(float));
+  for (long i = 0; i < cnt; i++) { nl[i] = L[idx[i]]; memcpy(np_ + i * nf, PS + idx[i] * nf, nf * sizeof(float)); }
+  free(L); free(PS); free(idx);
+  LL[bi] = nl; PSS[bi] = np_; LNN[bi] = cnt;
+  return 0;
+}
+
+static long lower_bound(const cand_t *l, long cnt, uint64_t a) {
+  long lo = 0, hi = cnt;
+  while (lo < hi) { long mid = (lo + hi) / 2; if (l[mid].key < a) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+
+
+typedef struct { uint64_t key; uint32_t ia, ib; } pair_t;
+
+// rebuild the four rows from the block sign words, verify exactly, print on success
+static int verify_print(const uint64_t *sgs, char **argv) {
+  static int8_t a[4][MAXN], base[MAXN];
+  int good = 1, ri = 0, rty[4];
+  for (int bi = 0; bi < nb; bi++) {
+    base_row(&B[bi], sgs[bi], base);
+    long m = 1;
+    for (int i = 0; i < B[bi].c; i++, m = m * g % n, ri++) {
+      rty[ri] = B[bi].type;
+      for (int j = 0; j < n; j++) a[ri][j] = base[(int)(m * j % n)];
+    }
+  }
+  for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < n; j++) if (a[i][j] != 1 && a[i][j] != -1) good = 0;
+    for (int j = 1; j < n; j++)
+      if (rty[i] == 1 ? a[i][j] != -a[i][n - j] : rty[i] == 0 && a[i][j] != a[i][n - j]) good = 0;
+  }
+  for (int s = 1; s < n && good; s++) {
+    int p = 0;
+    for (int i = 0; i < 4; i++)
+      for (int j = 0; j < n; j++) p += a[i][j] * a[i][(j + s) % n];
+    if (p) good = 0;
+  }
+  if (!good) return 0;
+  printf("{\"hit\":true,\"n\":%d,\"blocks\":\"%s\",\"hgens\":\"%s\",\"g\":%d,\"rows\":[", n, argv[2], argv[3], g);
+  for (int i = 0; i < 4; i++) {
+    putchar('"');
+    for (int j = 0; j < n; j++) putchar(a[i][j] > 0 ? '+' : '-');
+    putchar('"');
+    if (i < 3) putchar(',');
+  }
+  printf("]}\n");
+  fflush(stdout);
+  return 1;
+}
+
+// Streaming mode for one block too large to store: tabulate the pairs of the other blocks,
+// then enumerate the large block in parallel (OpenMP) and probe the table directly.
+static const char *run_stream(int big, int maxhits, double budget, char **argv,
+                              long *hits_out, long *hash_hits_out, uint64_t *pA, uint64_t *pB) {
+  int oth[2], no = 0;
+  for (int i = 0; i < nb; i++) {
+    if (i == big) continue;
+    if (enumerate(i, 1L << 25)) return "skipped-too-many-candidates";
+    if (LNN[i] == 0) return "complete";
+    oth[no++] = i;
+  }
+  for (int i = nb; no < 2; i++) {
+    LL[i] = calloc(2, sizeof(cand_t)); PSS[i] = calloc(nf, sizeof(float)); LNN[i] = 1;
+    oth[no++] = i;
+  }
+  int x = oth[0], y = oth[1];
+  if ((double)LNN[x] * LNN[y] > budget) return "skipped-budget";
+  float lim = 4.0f * n + 0.05f;
+  uint64_t cap = 1 << 16, np = 0;
+  pair_t *pairs = malloc(cap * sizeof(pair_t));
+  for (long ia = 0; ia < LNN[x]; ia++) {
+    const float *pa = PSS[x] + ia * nf;
+    for (long ib = 0; ib < LNN[y]; ib++) {
+      const float *pb = PSS[y] + ib * nf;
+      int ok = 1;
+      for (int k = 0; k < nf; k++) if (pa[k] + pb[k] > lim) { ok = 0; break; }
+      if (!ok) continue;
+      if (np == cap) {
+        if (cap >= (1ULL << 29)) { free(pairs); return "skipped-too-many-candidates"; }
+        cap *= 2; pairs = realloc(pairs, cap * sizeof(pair_t));
+      }
+      pairs[np].key = LL[x][ia].key + LL[y][ib].key; pairs[np].ia = (uint32_t)ia; pairs[np].ib = (uint32_t)ib; np++;
+    }
+  }
+  *pA = np;
+  int tb = 10;
+  while ((1ULL << tb) < 2 * np + 2) tb++;
+  uint32_t *table = malloc(sizeof(uint32_t) << tb);
+  uint32_t mask = (uint32_t)((1ULL << tb) - 1);
+  memset(table, 0xff, sizeof(uint32_t) << tb);
+  for (uint64_t p = 0; p < np; p++) {
+    uint32_t slot = (uint32_t)((pairs[p].key * 0x9E3779B97F4A7C15ULL) >> (64 - tb));
+    while (table[slot] != 0xffffffffu) slot = (slot + 1) & mask;
+    table[slot] = (uint32_t)p;
+  }
+  const block_t *b = &B[big];
+  int rb = b->rb, t = rb > 20 ? (rb - 16 > 12 ? 12 : rb - 16) : 0, low = rb - t;
+  float basev = (float)(b->c * n);
+  long hits = 0, hash_hits = 0;
+  uint64_t probes = 0;
+#pragma omp parallel for schedule(dynamic, 1) reduction(+ : probes)
+  for (long ch = 0; ch < (1L << t); ch++) {
+    if (hits >= maxhits) continue;
+    int sg[MAXRB];
+    int32_t V[MAXRK];
+    for (int o = 0; o < rb; o++) sg[o] = (o >= low && (ch >> (o - low) & 1)) ? -1 : 1;
+    for (int si = 0; si < rK; si++) {
+      int p = b->K0[si];
+      for (int o = 0; o < rb; o++) {
+        p += sg[o] * b->Bl[o][si];
+        for (int q = o + 1; q < rb; q++) p += sg[o] * sg[q] * b->M[((size_t)o * rb + q) * rK + si];
+      }
+      V[si] = p;
+    }
+    uint64_t total = 1ULL << low;
+    for (uint64_t gy = 0; gy < total; gy++) {
+      if (gy) {
+        if ((gy & 0xfffff) == 0 && hits >= maxhits) break;
+        int o = __builtin_ctzll(gy);
+        int32_t acc[MAXRK];
+        for (int si = 0; si < rK; si++) acc[si] = b->Bl[o][si];
+        const int16_t *mo = b->M + (size_t)o * rb * rK;
+        for (int q = 0; q < rb; q++) {
+          if (q == o) continue;
+          const int16_t *mm = mo + (size_t)q * rK;
+          if (sg[q] > 0) for (int si = 0; si < rK; si++) acc[si] += mm[si];
+          else for (int si = 0; si < rK; si++) acc[si] -= mm[si];
+        }
+        int f = -2 * sg[o];
+        for (int si = 0; si < rK; si++) V[si] += f * acc[si];
+        sg[o] = -sg[o];
+      }
+      int ok = 1;
+      for (int k = 0; k < nf; k++) {
+        float v = basev;
+        for (int si = 0; si < rK; si++) v += V[si] * CT[k][si];
+        if (v > lim) { ok = 0; break; }
+      }
+      if (!ok) continue;
+      probes++;
+      uint64_t key = 0;
+      for (int si = 0; si < rK; si++) key += RH[si] * (uint64_t)(int64_t)V[si];
+      key = (uint64_t)0 - key;
+      uint32_t slot = (uint32_t)((key * 0x9E3779B97F4A7C15ULL) >> (64 - tb));
+      while (table[slot] != 0xffffffffu) {
+        const pair_t *pp = &pairs[table[slot]];
+        if (pp->key == key) {
+          uint64_t sgs[4] = {0, 0, 0, 0};
+          sgs[big] = (gy ^ (gy >> 1)) | ((uint64_t)ch << low);
+          sgs[x] = LL[x][pp->ia].sg; sgs[y] = LL[y][pp->ib].sg;
+#pragma omp critical
+          {
+            hash_hits++;
+            if (hits < maxhits && verify_print(sgs, argv)) hits++;
+          }
+        }
+        slot = (slot + 1) & mask;
+      }
+    }
+  }
+  *hits_out = hits; *hash_hits_out = hash_hits; *pB = probes;
+  return hits >= maxhits ? "stopped-at-maxhits" : "complete";
+}
+
+int main(int argc, char **argv) {
+  if (argc < 5) { fprintf(stderr, "usage: orbit3 N BLOCKS HGENS G [maxhits] [log2budget] [rbmax]\n"); return 2; }
+  n = atoi(argv[1]);
+  g = atoi(argv[4]) % n;
+  int maxhits = argc > 5 ? atoi(argv[5]) : 2;
+  double budget = pow(2.0, argc > 6 ? atof(argv[6]) : 38.0);
+  int rbmax = argc > 7 ? atoi(argv[7]) : 30;
+  int stream_min = argc > 8 ? atoi(argv[8]) : 99;  // blocks with at least this many free signs are streamed
+  if (n < 3 || n >= MAXN) return 2;
+  double t0 = now();
+  char buf[256];
+  int rows = 0;
+  strncpy(buf, argv[2], 255); buf[255] = 0;
+  for (char *tok = strtok(buf, ","); tok && nb < 4; tok = strtok(NULL, ",")) {
+    B[nb].type = tok[0] == 'k' ? 1 : tok[0] == 'g' ? 2 : 0;  // s symmetric, k skew, g general (no symmetry)
+    B[nb].c = atoi(tok + 1);
+    rows += B[nb].c; nb++;
+  }
+  if (rows != 4) return 2;
+  int hg[16], nhg = 0;
+  strncpy(buf, argv[3], 255); buf[255] = 0;
+  for (char *tok = strtok(buf, ","); tok && nhg < 16; tok = strtok(NULL, ",")) hg[nhg++] = atoi(tok) % n;
+  static uint8_t in[MAXN];
+  static int el[MAXN];
+  int nH = closure(hg, nhg, in, el);
+  int kg[20];
+  memcpy(kg, hg, sizeof(int) * nhg);
+  kg[nhg] = g;
+  int nK = closure(kg, nhg + 1, in, el);
+  for (int x = 1; x < n; x++) korb[x] = -1;
+  rK = 0;
+  const char *status = "complete";
+  long hits = 0, hash_hits = 0;
+  uint64_t pairsA = 0, pairsB = 0;
+  int parts = 1;
+  for (int x = 1; x < n; x++) {
+    if (korb[x] >= 0) continue;
+    if (rK >= MAXRK) { status = "too-many-orbits"; goto done; }
+    for (int i = 0; i < nK; i++) { int y = (int)((long)el[i] * x % n); korb[y] = rK; korb[n - y] = rK; }
+    krep[rK++] = x;
+  }
+  nf = rK + 1;
+  uint64_t sm = 0xABCDEF12345ULL;
+  for (int si = 0; si < rK; si++) RH[si] = splitmix(&sm) | 1;
+  for (int k = 0; k < nf; k++) {
+    int kk = k == 0 ? 0 : krep[k - 1];
+    for (int si = 0; si < rK; si++) {
+      double c = 0;
+      for (int y = 1; y < n; y++)
+        if (korb[y] == si) c += cos(2.0 * M_PI * (double)y * kk / n);
+      CT[k][si] = (float)c;
+    }
+  }
+  for (int i = 0; i < nb; i++) {
+    int e = setup_block(&B[i], hg, nhg, rbmax);
+    if (e == 1) { status = "invalid-for-skew"; goto done; }
+    if (e == 2) { status = "skipped-too-many-signs"; goto done; }
+  }
+  {
+    int big = 0;
+    for (int i = 1; i < nb; i++) if (B[i].rb > B[big].rb) big = i;
+    if (B[big].rb >= stream_min) {
+      status = run_stream(big, maxhits, budget, argv, &hits, &hash_hits, &pairsA, &pairsB);
+      goto done;
+    }
+  }
+  for (int i = 0; i < nb; i++) {
+    if (enumerate(i, 1L << 25)) { status = "skipped-too-many-candidates"; goto done; }
+    if (LNN[i] == 0) goto done;
+  }
+  for (int i = nb; i < 4; i++) {  // dummy one-element lists so the join always sees four
+    LL[i] = calloc(2, sizeof(cand_t));
+    PSS[i] = calloc(nf, sizeof(float));
+    LNN[i] = 1;
+  }
+  static const int PR[3][4] = {{0, 1, 2, 3}, {0, 2, 1, 3}, {0, 3, 1, 2}};
+  int best = 0; double bestc = 1e300;
+  for (int p = 0; p < 3; p++) {
+    double c1 = (double)LNN[PR[p][0]] * LNN[PR[p][1]], c2 = (double)LNN[PR[p][2]] * LNN[PR[p][3]];
+    double c = c1 > c2 ? c1 : c2;
+    if (c < bestc) { bestc = c; best = p; }
+  }
+  int a1 = PR[best][0], a2 = PR[best][1], b1 = PR[best][2], b2 = PR[best][3];
+  double wA = (double)LNN[a1] * LNN[a2], wB = (double)LNN[b1] * LNN[b2];
+  if (wA > wB) { int t = a1; a1 = b1; b1 = t; t = a2; a2 = b2; b2 = t; double w = wA; wA = wB; wB = w; }
+  if (LNN[a2] > LNN[a1]) { int t = a1; a1 = a2; a2 = t; }  // inner loop over the shorter list? keep outer = longer
+  if (LNN[b2] > LNN[b1]) { int t = b1; b1 = b2; b2 = t; }
+  float lim = 4.0f * n + 0.05f;
+  if (wA + wB > budget) { status = "skipped-budget"; goto done; }
+  {
+    uint64_t sm2 = 12345, pass = 0, trials = 2000000;
+    for (uint64_t t = 0; t < trials; t++) {
+      const float *pa = PSS[a1] + (long)(splitmix(&sm2) % (uint64_t)LNN[a1]) * nf;
+      const float *pb = PSS[a2] + (long)(splitmix(&sm2) % (uint64_t)LNN[a2]) * nf;
+      int ok = 1;
+      for (int k = 0; k < nf; k++) if (pa[k] + pb[k] > lim) { ok = 0; break; }
+      pass += ok;
+    }
+    double est = wA * ((double)pass + 1) / trials;
+    parts = (int)(est / (double)(1ULL << 23)) + 1;
+    if (getenv("ORBIT_PARTS")) parts = atoi(getenv("ORBIT_PARTS"));
+  }
+  {
+    uint64_t cap = (1ULL << 24) + 1024;
+    pair_t *pairs = malloc(cap * sizeof(pair_t));
+    int tb = 10;
+    while ((1ULL << tb) < 2 * cap) tb++;
+    uint32_t *table = malloc(sizeof(uint32_t) << tb);
+    uint32_t mask = (uint32_t)((1ULL << tb) - 1);
+    for (int part = 0; part < parts && hits < maxhits; part++) {
+      uint64_t np = 0;
+      uint64_t step = parts > 1 ? UINT64_MAX / (uint64_t)parts + 1 : 0;
+      uint64_t lo = step * (uint64_t)part, len = part == parts - 1 ? (uint64_t)0 - lo : step;
+      for (long ia = 0; ia < LNN[a1]; ia++) {
+        const float *pa = PSS[a1] + ia * nf;
+        uint64_t ka = LL[a1][ia].key;
+        uint64_t a0 = lo - ka;
+        long nA2 = LNN[a2], ib = parts > 1 ? lower_bound(LL[a2], nA2, a0) : 0;
+        for (long cntb = 0; cntb < nA2; cntb++, ib++) {
+          if (ib == nA2) ib = 0;
+          if (parts > 1 && LL[a2][ib].key - a0 >= len) break;
+          uint64_t key = ka + LL[a2][ib].key;
+          const float *pb = PSS[a2] + ib * nf;
+          int ok = 1;
+          for (int k = 0; k < nf; k++) if (pa[k] + pb[k] > lim) { ok = 0; break; }
+          if (!ok) continue;
+          if (np == cap) { cap *= 2; pairs = realloc(pairs, cap * sizeof(pair_t));
+            while ((1ULL << tb) < 2 * cap) tb++;
+            table = realloc(table, sizeof(uint32_t) << tb); mask = (uint32_t)((1ULL << tb) - 1); }
+          pairs[np].key = key; pairs[np].ia = (uint32_t)ia; pairs[np].ib = (uint32_t)ib; np++;
+        }
+      }
+      pairsA += np;
+      memset(table, 0xff, sizeof(uint32_t) << tb);
+      for (uint64_t p = 0; p < np; p++) {
+        uint32_t slot = (uint32_t)((pairs[p].key * 0x9E3779B97F4A7C15ULL) >> (64 - tb));
+        while (table[slot] != 0xffffffffu) slot = (slot + 1) & mask;
+        table[slot] = (uint32_t)p;
+      }
+      for (long ic = 0; ic < LNN[b1] && hits < maxhits; ic++) {
+        const float *pc = PSS[b1] + ic * nf;
+        uint64_t kc = LL[b1][ic].key;
+        uint64_t b0 = (uint64_t)1 - (lo + len) - kc;
+        long nB2 = LNN[b2], id = parts > 1 ? lower_bound(LL[b2], nB2, b0) : 0;
+        for (long cntd = 0; cntd < nB2 && hits < maxhits; cntd++, id++) {
+          if (id == nB2) id = 0;
+          if (parts > 1 && LL[b2][id].key - b0 >= len) break;
+          uint64_t key = (uint64_t)0 - (kc + LL[b2][id].key);
+          const float *pd = PSS[b2] + id * nf;
+          int ok = 1;
+          for (int k = 0; k < nf; k++) if (pc[k] + pd[k] > lim) { ok = 0; break; }
+          if (!ok) continue;
+          pairsB++;
+          uint32_t slot = (uint32_t)((key * 0x9E3779B97F4A7C15ULL) >> (64 - tb));
+          while (table[slot] != 0xffffffffu && hits < maxhits) {
+            pair_t *pp = &pairs[table[slot]];
+            if (pp->key == key) {
+              hash_hits++;
+              static int8_t a[4][MAXN], base[MAXN];
+              uint64_t sgs[4];
+              sgs[a1] = LL[a1][pp->ia].sg; sgs[a2] = LL[a2][pp->ib].sg;
+              sgs[b1] = LL[b1][ic].sg; sgs[b2] = LL[b2][id].sg;
+              int good = 1, ri = 0, rty[4];
+              for (int bi = 0; bi < nb; bi++) {
+                base_row(&B[bi], sgs[bi], base);
+                long m = 1;
+                for (int i = 0; i < B[bi].c; i++, m = m * g % n, ri++) {
+                  rty[ri] = B[bi].type;
+                  for (int j = 0; j < n; j++) a[ri][j] = base[(int)(m * j % n)];
+                }
+              }
+              for (int i = 0; i < 4; i++) {
+                for (int j = 0; j < n; j++) if (a[i][j] != 1 && a[i][j] != -1) good = 0;
+                for (int j = 1; j < n; j++)
+                  if (rty[i] == 1 ? a[i][j] != -a[i][n - j] : rty[i] == 0 && a[i][j] != a[i][n - j]) good = 0;
+              }
+              for (int s = 1; s < n && good; s++) {
+                int p = 0;
+                for (int i = 0; i < 4; i++)
+                  for (int j = 0; j < n; j++) p += a[i][j] * a[i][(j + s) % n];
+                if (p) good = 0;
+              }
+              if (good) {
+                hits++;
+                printf("{\"hit\":true,\"n\":%d,\"blocks\":\"%s\",\"hgens\":\"%s\",\"g\":%d,\"rows\":[", n, argv[2], argv[3], g);
+                for (int i = 0; i < 4; i++) {
+                  putchar('"');
+                  for (int j = 0; j < n; j++) putchar(a[i][j] > 0 ? '+' : '-');
+                  putchar('"');
+                  if (i < 3) putchar(',');
+                }
+                printf("]}\n");
+                fflush(stdout);
+              }
+            }
+            slot = (slot + 1) & mask;
+          }
+        }
+      }
+    }
+    if (hits >= maxhits) status = "stopped-at-maxhits";
+  }
+done:
+  printf("{\"n\":%d,\"blocks\":\"%s\",\"hgens\":\"%s\",\"g\":%d,\"order_H\":%d,\"order_K\":%d,\"equations\":%d,\"free_signs\":[", n, argv[2], argv[3], g, nH, nK, rK);
+  for (int i = 0; i < nb; i++) printf("%d%s", B[i].rb, i < nb - 1 ? "," : "");
+  printf("],\"candidates\":[");
+  for (int i = 0; i < nb; i++) printf("%ld%s", LNN[i], i < nb - 1 ? "," : "");
+  printf("],\"pairsA\":%llu,\"pairsB\":%llu,\"parts\":%d,\"hash_hits\":%ld,\"hits\":%ld,\"status\":\"%s\",\"seconds\":%.2f}\n",
+         (unsigned long long)pairsA, (unsigned long long)pairsB, parts, hash_hits, hits, status, now() - t0);
+  return 0;
+}
