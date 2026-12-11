@@ -1,0 +1,13 @@
+# Skew Goethals-Seidel quadruple on Z_215, found by the Primus sum-split join, run on 2026-12-10.
+# Participant result. This is a sampling search: the rows below are one quadruple that one run found, not a census.
+# Cell: all four rows constant on the orbits of the multiplier group <11> of order 7 modulo 215 (35 orbits); first row skew (131072 skew rows in the cell).
+# Absolute row sums fixed in advance: skew row 1, others [3, 11, 27] (1 + 9 + 121 + 729 = 860 = 4n).
+# Lists: rows of each exact sum sampled uniformly (exact list sizes [775587600, 727113375, 1197598500], sampled [8343180, 8340670, 8359409]); join split on the skew row and one list against the other two, matched on periodic autocorrelations.
+# Counts: 67957230080 pair checks, 22 solutions, 1361 s on 16 CPUs; stopped: 20 hits reached.
+# Controls in the same run: n=157 with the order-13 multiplier group reproduced its exact solution count (2810880);
+#   a sampled control at n=113 (order-7 group) gave 222094 ordered solutions against 220069 expected from the sampling fractions.
+# Code: search code main.py sha256 prefix 63783be691a2, search.c 57d1caa4; seed 20261233. The search code is not in this repository; this run record is the artifact.
+# Checked with this repository's own tools/gs verify and site/skew.py check_skew_text at commit ce16c7fdbdc2bdd8e85f320c64be6795c637c9bf, and by an independent exact check.
+# Row sums as submitted: [1, 3, 11, 27].
+# Rows A, B, C, D (+ is 1, - is -1):
+++--+--++++++-+++-++-+---+--+------+++--++--+-+-------+-+--++-+-+--+----++--++++----+---++++++-+---+++----+-+-++++---+++-+------+++-++++----++--++++-++-+-+--++-+-+++++++-+-++--++---++++++-++-+++-+--+---+------++-++-,++-++------+++-++-+--+---+--+-+--+-+-+-+-+--+-+++-++--+---+++-+++--++----+--+-+-----+-++--++++++-++-+-++--++-------+-+--++-+---+-+++++----+-++-+-+--+-+++--++-+--+++++++--+++++-++----++-+--+-+++++---+++---+--++--++++,++--+++-+--+----++--++-++-----++----+-++-+--++-+-+++++++++-+----++++--+---++--+-++-+++-++---+-+-++---++--+-+++-+-+-+-++-+++-+++++--+-+-----+--+---+----+++-++----+--+--+++-+-++++-+-++++--+++-+--++-++-++--+++-+---++++,----++++-----+-+--+++---++--++++--+-+------+++-+-+++--+++-+++---+++++++-++++-++-++--++-+-+--++-+++--++++++-+-+-++-++-+-++---++++---+-++---++---+--++-+-++--+++++-+-+++-+-+-+++-+---++++++++-+-+--+--+-+-+-+--+-+++-+++-
