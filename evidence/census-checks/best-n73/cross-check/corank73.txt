@@ -1,0 +1,514 @@
+n=73 m=36 q=9: 67108864 patterns per class (t_1 = 0), 512 classes to scan
+class 0: max nullity 7 (pattern 8a910900), 1.8s; histogram 2:38711288 3:25867682 4:2481130 5:48534 6:226 7:4
+class 1: max nullity 7 (pattern a41420410), 1.8s; histogram 2:38720187 3:25863674 4:2477063 5:47723 6:215 7:2
+class 2: max nullity 7 (pattern 52444b040), 1.8s; histogram 2:38712592 3:25873823 4:2474590 5:47632 6:226 7:1
+class 3: max nullity 7 (pattern e5784c6b8), 1.8s; histogram 2:38732120 3:25858001 4:2471196 5:47301 6:245 7:1
+class 4: max nullity 7 (pattern c4228710), 1.8s; histogram 2:38721138 3:25864182 4:2475749 5:47560 6:233 7:2
+class 5: max nullity 7 (pattern 823d21010), 1.9s; histogram 2:38725697 3:25861907 4:2473257 5:47786 6:216 7:1
+class 6: max nullity 6 (pattern 70010a8ca), 1.9s; histogram 2:38728818 3:25861537 4:2470953 5:47351 6:205
+class 7: max nullity 6 (pattern 8f200779c), 1.9s; histogram 2:38731930 3:25858737 4:2470532 5:47471 6:194
+class 8: max nullity 7 (pattern 66126b6fe), 1.8s; histogram 2:38715245 3:25871126 4:2474316 5:47958 6:216 7:3
+class 9: max nullity 6 (pattern 9fe05f5a0), 1.9s; histogram 2:38727879 3:25857690 4:2475659 5:47423 6:213
+class 10: max nullity 7 (pattern 2000b0e4), 1.9s; histogram 2:38734264 3:25852843 4:2474194 5:47346 6:214 7:3
+class 11: max nullity 7 (pattern d66ba1ca2), 1.9s; histogram 2:38731945 3:25861231 4:2467980 5:47485 6:220 7:3
+class 12: max nullity 6 (pattern 242280c6a), 1.9s; histogram 2:38728790 3:25860317 4:2472107 5:47427 6:223
+class 13: max nullity 6 (pattern fc604a584), 1.8s; histogram 2:38737827 3:25854825 4:2468619 5:47364 6:229
+class 14: max nullity 6 (pattern 4b80bfb78), 1.8s; histogram 2:38730234 3:25857594 4:2473503 5:47311 6:222
+class 15: max nullity 6 (pattern 960069c1e), 1.8s; histogram 2:38739512 3:25855828 4:2466077 5:47212 6:235
+class 16: max nullity 7 (pattern fce754a8), 1.9s; histogram 2:38716940 3:25869057 4:2474930 5:47714 6:220 7:3
+class 17: max nullity 7 (pattern 94d092fea), 1.9s; histogram 2:38728255 3:25864289 4:2468623 5:47465 6:229 7:3
+class 18: max nullity 6 (pattern 1200211ee), 1.8s; histogram 2:38730327 3:25859706 4:2471012 5:47593 6:226
+class 19: max nullity 6 (pattern c700ad700), 1.9s; histogram 2:38740423 3:25852110 4:2468520 5:47598 6:213
+class 20: max nullity 6 (pattern 248038780), 1.9s; histogram 2:38728645 3:25861414 4:2471029 5:47555 6:221
+class 21: max nullity 6 (pattern d5e0bcd7c), 1.8s; histogram 2:38738858 3:25854519 4:2467875 5:47415 6:197
+class 22: max nullity 6 (pattern 6c60824a8), 1.9s; histogram 2:38739649 3:25851637 4:2470017 5:47321 6:240
+class 23: max nullity 6 (pattern d8608a8fa), 1.8s; histogram 2:38735572 3:25856297 4:2469827 5:46969 6:199
+class 24: max nullity 6 (pattern 2820aaa78), 1.8s; histogram 2:38735955 3:25852768 4:2472756 5:47185 6:200
+class 25: max nullity 6 (pattern b2610bb32), 1.9s; histogram 2:38732029 3:25861466 4:2467973 5:47157 6:239
+class 26: max nullity 7 (pattern 2efd5befe), 1.9s; histogram 2:38744154 3:25847909 4:2469238 5:47347 6:215 7:1
+class 27: max nullity 7 (pattern b2c0f9b1c), 1.8s; histogram 2:38733209 3:25858964 4:2469113 5:47352 6:225 7:1
+class 28: max nullity 7 (pattern 5ef531416), 1.8s; histogram 2:38738689 3:25850337 4:2472161 5:47493 6:183 7:1
+class 29: max nullity 6 (pattern 96006151a), 1.8s; histogram 2:38746111 3:25848552 4:2467018 5:46965 6:218
+class 30: max nullity 6 (pattern 5b010fa18), 1.8s; histogram 2:38741770 3:25853543 4:2466407 5:46911 6:233
+class 31: max nullity 6 (pattern e781955ca), 1.8s; histogram 2:38747391 3:25848515 4:2465483 5:47279 6:196
+class 32: max nullity 7 (pattern 41020e4a4), 1.8s; histogram 2:38716443 3:25867006 4:2477345 5:47824 6:245 7:1
+class 33: max nullity 7 (pattern dfe5ff1ce), 1.9s; histogram 2:38726836 3:25859996 4:2474253 5:47543 6:235 7:1
+class 34: max nullity 6 (pattern 4dc03c38a), 1.8s; histogram 2:38724016 3:25864060 4:2473068 5:47514 6:206
+class 35: max nullity 6 (pattern a7a017014), 1.8s; histogram 2:38737374 3:25857102 4:2466833 5:47355 6:200
+class 36: max nullity 7 (pattern 648130824), 1.8s; histogram 2:38725066 3:25864229 4:2472326 5:47037 6:204 7:2
+class 37: max nullity 7 (pattern fad951de4), 1.8s; histogram 2:38734400 3:25858803 4:2468400 5:47042 6:217 7:2
+class 38: max nullity 7 (pattern 48ab50f1a), 1.8s; histogram 2:38735133 3:25858561 4:2467817 5:47156 6:196 7:1
+class 39: max nullity 7 (pattern 88ad50d96), 1.8s; histogram 2:38738353 3:25855407 4:2467616 5:47271 6:216 7:1
+class 40: max nullity 6 (pattern 2420aa0fa), 1.8s; histogram 2:38736304 3:25853433 4:2470848 5:48045 6:234
+class 41: max nullity 6 (pattern cfa0751c4), 1.8s; histogram 2:38736607 3:25856684 4:2468301 5:47061 6:211
+class 42: max nullity 7 (pattern 52ac13ea0), 1.9s; histogram 2:38740739 3:25851200 4:2469619 5:47099 6:206 7:1
+class 43: max nullity 6 (pattern fda07ebba), 1.8s; histogram 2:38744053 3:25848967 4:2468408 5:47227 6:209
+class 44: max nullity 7 (pattern 3dbbbcb20), 1.8s; histogram 2:38739660 3:25851111 4:2470391 5:47500 6:201 7:1
+class 45: max nullity 6 (pattern ad60ae348), 1.8s; histogram 2:38743787 3:25850147 4:2467665 5:47070 6:195
+class 46: max nullity 6 (pattern 402020672), 1.8s; histogram 2:38738496 3:25858388 4:2464752 5:47023 6:205
+class 47: max nullity 7 (pattern a6b5330c4), 1.8s; histogram 2:38753091 3:25843213 4:2465457 5:46858 6:244 7:1
+class 48: max nullity 6 (pattern 4d608420c), 1.8s; histogram 2:38732967 3:25855531 4:2472668 5:47502 6:196
+class 49: max nullity 6 (pattern e9202ce34), 1.9s; histogram 2:38743888 3:25848046 4:2469627 5:47089 6:214
+class 50: max nullity 6 (pattern 62c039f3a), 1.8s; histogram 2:38741937 3:25851440 4:2467574 5:47692 6:221
+class 51: max nullity 6 (pattern 8e8313a8e), 1.8s; histogram 2:38744592 3:25845515 4:2471453 5:47114 6:190
+class 52: max nullity 6 (pattern 2fe01da88), 1.9s; histogram 2:38727252 3:25863763 4:2470442 5:47185 6:222
+class 53: max nullity 6 (pattern 9e80730fa), 1.9s; histogram 2:38740492 3:25852465 4:2467853 5:47825 6:229
+class 54: max nullity 6 (pattern 7fe1552e2), 1.9s; histogram 2:38738858 3:25854395 4:2468094 5:47291 6:226
+class 55: max nullity 6 (pattern 840102b9e), 1.8s; histogram 2:38740773 3:25855220 4:2465589 5:47049 6:233
+class 56: max nullity 6 (pattern 6e81f987c), 1.9s; histogram 2:38739107 3:25853386 4:2469484 5:46673 6:214
+class 57: max nullity 7 (pattern 809432540), 1.8s; histogram 2:38744548 3:25848780 4:2468536 5:46783 6:216 7:1
+class 58: max nullity 6 (pattern 6ec03927a), 1.9s; histogram 2:38744243 3:25849272 4:2467860 5:47294 6:195
+class 59: max nullity 6 (pattern e28031ff8), 1.8s; histogram 2:38746652 3:25848792 4:2465925 5:47252 6:243
+class 60: max nullity 6 (pattern 1480d0918), 1.8s; histogram 2:38743374 3:25853030 4:2465220 5:47001 6:239
+class 61: max nullity 7 (pattern c7bb1d9d4), 1.9s; histogram 2:38744995 3:25851780 4:2464701 5:47187 6:200 7:1
+class 62: max nullity 7 (pattern 331687da6), 1.8s; histogram 2:38744896 3:25849947 4:2466701 5:47105 6:211 7:4
+class 63: max nullity 7 (pattern 98af184be), 1.8s; histogram 2:38753714 3:25845341 4:2462188 5:47402 6:218 7:1
+class 64: max nullity 7 (pattern 62008029e), 1.8s; histogram 2:38709903 3:25873783 4:2477014 5:47938 6:223 7:3
+class 65: max nullity 6 (pattern f84163b74), 1.9s; histogram 2:38735160 3:25854681 4:2471520 5:47279 6:224
+class 66: max nullity 7 (pattern 6cffdbfb8), 1.9s; histogram 2:38724899 3:25863796 4:2472551 5:47409 6:208 7:1
+class 67: max nullity 6 (pattern d3c03ca68), 1.9s; histogram 2:38733154 3:25857492 4:2470495 5:47491 6:232
+class 68: max nullity 7 (pattern 734906266), 1.9s; histogram 2:38730028 3:25859595 4:2471658 5:47396 6:186 7:1
+class 69: max nullity 7 (pattern bebc707c2), 1.9s; histogram 2:38733748 3:25857076 4:2470326 5:47503 6:210 7:1
+class 70: max nullity 6 (pattern 4400836b2), 1.9s; histogram 2:38730327 3:25862721 4:2468660 5:46932 6:224
+class 71: max nullity 6 (pattern 96e038676), 1.9s; histogram 2:38748677 3:25847121 4:2465578 5:47280 6:208
+class 72: max nullity 6 (pattern 2d402d572), 1.9s; histogram 2:38730216 3:25859643 4:2471993 5:46805 6:207
+class 73: max nullity 6 (pattern b64088690), 1.8s; histogram 2:38735735 3:25855011 4:2470741 5:47152 6:225
+class 74: max nullity 7 (pattern 2e1828df4), 1.9s; histogram 2:38732693 3:25857807 4:2470532 5:47636 6:195 7:1
+class 75: max nullity 6 (pattern 9c80937a4), 1.8s; histogram 2:38744503 3:25848323 4:2468634 5:47181 6:223
+class 76: max nullity 7 (pattern 28c831be2), 1.8s; histogram 2:38739254 3:25853677 4:2468656 5:47036 6:239 7:2
+class 77: max nullity 6 (pattern 962000612), 1.8s; histogram 2:38740936 3:25854170 4:2466255 5:47328 6:175
+class 78: max nullity 7 (pattern 1000892bc), 1.8s; histogram 2:38737350 3:25856341 4:2467793 5:47177 6:201 7:2
+class 79: max nullity 7 (pattern e57be56c2), 1.9s; histogram 2:38742126 3:25855807 4:2463269 5:47466 6:195 7:1
+class 80: max nullity 6 (pattern 5fa03eeee), 1.8s; histogram 2:38733664 3:25854744 4:2472712 5:47534 6:210
+class 81: max nullity 6 (pattern 806009388), 1.8s; histogram 2:38726589 3:25862744 4:2471949 5:47368 6:214
+class 82: max nullity 6 (pattern 3320cc97c), 1.8s; histogram 2:38735821 3:25855371 4:2469927 5:47540 6:205
+class 83: max nullity 6 (pattern ae6028c96), 1.9s; histogram 2:38742690 3:25854007 4:2464859 5:47095 6:213
+class 84: max nullity 6 (pattern 48111732), 1.9s; histogram 2:38731901 3:25859494 4:2470028 5:47223 6:218
+class 85: max nullity 6 (pattern afe01ee00), 1.8s; histogram 2:38742765 3:25850596 4:2468314 5:46946 6:243
+class 86: max nullity 7 (pattern 3c9a596e4), 1.8s; histogram 2:38735494 3:25855765 4:2470106 5:47290 6:208 7:1
+class 87: max nullity 6 (pattern dba196a5a), 1.8s; histogram 2:38754229 3:25841572 4:2465698 5:47154 6:211
+class 88: max nullity 6 (pattern 6360649d6), 1.8s; histogram 2:38730846 3:25860368 4:2470071 5:47332 6:247
+class 89: max nullity 6 (pattern f5c05f53c), 2.0s; histogram 2:38736548 3:25858747 4:2466603 5:46748 6:218
+class 90: max nullity 6 (pattern 3580f7f1c), 1.8s; histogram 2:38738206 3:25855903 4:2467579 5:46951 6:225
+class 91: max nullity 7 (pattern d10ccf12a), 1.8s; histogram 2:38744916 3:25851379 4:2464941 5:47409 6:217 7:2
+class 92: max nullity 7 (pattern 472cce5fc), 1.8s; histogram 2:38739279 3:25855651 4:2466479 5:47258 6:196 7:1
+class 93: max nullity 6 (pattern dfe01ec3e), 1.8s; histogram 2:38749142 3:25842802 4:2469567 5:47127 6:226
+class 94: max nullity 7 (pattern e9b50edc), 1.8s; histogram 2:38751532 3:25843917 4:2466023 5:47170 6:221 7:1
+class 95: max nullity 6 (pattern ada095c46), 1.8s; histogram 2:38749530 3:25846853 4:2465672 5:46604 6:205
+class 96: max nullity 7 (pattern 7b8afedfe), 1.9s; histogram 2:38724855 3:25863449 4:2472681 5:47677 6:201 7:1
+class 97: max nullity 6 (pattern ef608411e), 1.8s; histogram 2:38740424 3:25851955 4:2469235 5:47029 6:221
+class 98: max nullity 7 (pattern 1970e5d6c), 1.8s; histogram 2:38733202 3:25856899 4:2471669 5:46859 6:234 7:1
+class 99: max nullity 7 (pattern f1c4b56fa), 1.8s; histogram 2:38750489 3:25844450 4:2466690 5:47026 6:208 7:1
+class 100: max nullity 6 (pattern 284061d20), 1.8s; histogram 2:38744385 3:25848865 4:2467759 5:47632 6:223
+class 101: max nullity 7 (pattern 881e2bf30), 1.8s; histogram 2:38733933 3:25857572 4:2469646 5:47482 6:230 7:1
+class 102: max nullity 7 (pattern 3aadb27ec), 1.9s; histogram 2:38744864 3:25851198 4:2465497 5:47090 6:214 7:1
+class 103: max nullity 7 (pattern 93068c6f4), 1.8s; histogram 2:38745039 3:25849282 4:2467429 5:46888 6:225 7:1
+class 104: max nullity 6 (pattern 2c6029158), 1.8s; histogram 2:38739893 3:25853786 4:2467465 5:47510 6:210
+class 105: max nullity 6 (pattern dba01cfa6), 1.9s; histogram 2:38741943 3:25853336 4:2465976 5:47379 6:230
+class 106: max nullity 7 (pattern 26f03887c), 1.8s; histogram 2:38739894 3:25853178 4:2468126 5:47422 6:243 7:1
+class 107: max nullity 6 (pattern ff8036b18), 1.9s; histogram 2:38747714 3:25846051 4:2467452 5:47448 6:199
+class 108: max nullity 6 (pattern 5620a8a34), 1.9s; histogram 2:38744102 3:25849403 4:2468041 5:47082 6:236
+class 109: max nullity 6 (pattern cae058774), 1.9s; histogram 2:38746037 3:25848822 4:2466577 5:47186 6:242
+class 110: max nullity 7 (pattern 8f1d3df6), 1.8s; histogram 2:38744036 3:25852830 4:2464789 5:46998 6:210 7:1
+class 111: max nullity 7 (pattern d9addfd3a), 2.0s; histogram 2:38751909 3:25844955 4:2464669 5:47118 6:212 7:1
+class 112: max nullity 6 (pattern 3f80542d0), 1.8s; histogram 2:38737373 3:25855175 4:2469063 5:47052 6:201
+class 113: max nullity 7 (pattern b4d3bb9f0), 1.8s; histogram 2:38740832 3:25851529 4:2469099 5:47177 6:226 7:1
+class 114: max nullity 6 (pattern 4341acf20), 1.8s; histogram 2:38741254 3:25852044 4:2468324 5:47032 6:210
+class 115: max nullity 7 (pattern eb05cccb8), 1.8s; histogram 2:38745825 3:25848357 4:2467231 5:47252 6:198 7:1
+class 116: max nullity 7 (pattern 7d5345ace), 1.8s; histogram 2:38739690 3:25852998 4:2468407 5:47563 6:205 7:1
+class 117: max nullity 7 (pattern 9d572705a), 1.8s; histogram 2:38741590 3:25852654 4:2467190 5:47215 6:214 7:1
+class 118: max nullity 6 (pattern 5ae118672), 1.9s; histogram 2:38745733 3:25851063 4:2464455 5:47403 6:210
+class 119: max nullity 7 (pattern 9d08ef2d4), 1.9s; histogram 2:38748838 3:25847569 4:2465384 5:46879 6:193 7:1
+class 120: max nullity 6 (pattern 9006764a), 1.8s; histogram 2:38741454 3:25851135 4:2468723 5:47320 6:232
+class 121: max nullity 6 (pattern aec0f22fa), 1.8s; histogram 2:38742968 3:25851777 4:2466591 5:47321 6:207
+class 122: max nullity 6 (pattern 53202e7a2), 1.8s; histogram 2:38748496 3:25845876 4:2466892 5:47392 6:208
+class 123: max nullity 7 (pattern bb6446696), 1.8s; histogram 2:38752425 3:25843021 4:2466541 5:46673 6:203 7:1
+class 124: max nullity 6 (pattern 2ae018cea), 1.9s; histogram 2:38744510 3:25850613 4:2466447 5:47067 6:227
+class 125: max nullity 7 (pattern 87d8f4370), 1.9s; histogram 2:38751394 3:25843173 4:2467023 5:47075 6:198 7:1
+class 126: max nullity 7 (pattern 57ac1e1b8), 1.8s; histogram 2:38749569 3:25842402 4:2469373 5:47291 6:228 7:1
+class 127: max nullity 6 (pattern b0602bd26), 2.0s; histogram 2:38757812 3:25837373 4:2466337 5:47127 6:215
+class 128: max nullity 7 (pattern 5e3faffec), 1.9s; histogram 2:38716687 3:25867928 4:2476584 5:47467 6:197 7:1
+class 129: max nullity 7 (pattern febd3fdfc), 1.9s; histogram 2:38726620 3:25861672 4:2472793 5:47557 6:221 7:1
+class 130: max nullity 6 (pattern 6c01d4a4), 1.8s; histogram 2:38728883 3:25858674 4:2473334 5:47744 6:229
+class 131: max nullity 7 (pattern fe1c27d58), 1.8s; histogram 2:38739486 3:25852849 4:2469096 5:47210 6:221 7:2
+class 132: max nullity 7 (pattern 11e80a12), 1.8s; histogram 2:38730133 3:25859007 4:2472150 5:47334 6:239 7:1
+class 133: max nullity 6 (pattern e0006628c), 1.9s; histogram 2:38739104 3:25854223 4:2468151 5:47157 6:229
+class 134: max nullity 6 (pattern 338073844), 1.9s; histogram 2:38733927 3:25856755 4:2470608 5:47365 6:209
+class 135: max nullity 6 (pattern ffa011dc8), 1.8s; histogram 2:38740070 3:25854364 4:2467343 5:46864 6:223
+class 136: max nullity 7 (pattern 4502404cc), 1.8s; histogram 2:38725966 3:25863738 4:2471514 5:47426 6:218 7:2
+class 137: max nullity 7 (pattern f4b53c4bc), 1.8s; histogram 2:38734299 3:25860996 4:2465996 5:47377 6:195 7:1
+class 138: max nullity 6 (pattern 680026978), 1.8s; histogram 2:38734319 3:25856532 4:2470219 5:47588 6:206
+class 139: max nullity 6 (pattern fbc0b1b1a), 1.8s; histogram 2:38738110 3:25850251 4:2472872 5:47420 6:211
+class 140: max nullity 6 (pattern 3a40a5b0a), 1.8s; histogram 2:38734585 3:25856460 4:2470459 5:47116 6:244
+class 141: max nullity 6 (pattern e5811266e), 1.8s; histogram 2:38738946 3:25854300 4:2468261 5:47122 6:235
+class 142: max nullity 6 (pattern 2a60a73c6), 1.8s; histogram 2:38739370 3:25854495 4:2467483 5:47304 6:212
+class 143: max nullity 7 (pattern cbe1919f0), 2.0s; histogram 2:38745155 3:25851182 4:2464991 5:47330 6:205 7:1
+class 144: max nullity 7 (pattern 4253851ae), 1.8s; histogram 2:38735592 3:25854757 4:2471040 5:47248 6:225 7:2
+class 145: max nullity 6 (pattern a9c092a32), 1.8s; histogram 2:38738254 3:25853141 4:2469978 5:47271 6:220
+class 146: max nullity 7 (pattern 52b937148), 2.0s; histogram 2:38740487 3:25853343 4:2467871 5:46951 6:211 7:1
+class 147: max nullity 7 (pattern ad14e0c96), 1.8s; histogram 2:38740768 3:25854555 4:2466392 5:46953 6:194 7:2
+class 148: max nullity 7 (pattern 223825900), 1.8s; histogram 2:38735894 3:25857196 4:2468484 5:47096 6:193 7:1
+class 149: max nullity 7 (pattern f305493e6), 1.8s; histogram 2:38737832 3:25855815 4:2467162 5:47813 6:241 7:1
+class 150: max nullity 6 (pattern 2e608742c), 1.8s; histogram 2:38738316 3:25855620 4:2467753 5:46948 6:227
+class 151: max nullity 6 (pattern caa017210), 1.8s; histogram 2:38743052 3:25852060 4:2466324 5:47211 6:217
+class 152: max nullity 6 (pattern 798152a1e), 1.8s; histogram 2:38741023 3:25854117 4:2466506 5:47018 6:200
+class 153: max nullity 7 (pattern edd9b0cd4), 1.8s; histogram 2:38739029 3:25855260 4:2467303 5:47053 6:218 7:1
+class 154: max nullity 6 (pattern 5260ed90a), 1.8s; histogram 2:38736143 3:25859533 4:2465669 5:47320 6:199
+class 155: max nullity 6 (pattern b3c011134), 1.8s; histogram 2:38751256 3:25843722 4:2466324 5:47340 6:222
+class 156: max nullity 6 (pattern 7c200ec0c), 1.8s; histogram 2:38745311 3:25847194 4:2468930 5:47225 6:204
+class 157: max nullity 6 (pattern ef6083c4c), 2.1s; histogram 2:38746946 3:25849332 4:2465087 5:47281 6:218
+class 158: max nullity 6 (pattern 7d20aaeaa), 1.8s; histogram 2:38746315 3:25850124 4:2465118 5:47071 6:236
+class 159: max nullity 6 (pattern 8260afb7e), 1.8s; histogram 2:38746008 3:25851122 4:2464692 5:46829 6:213
+class 160: max nullity 6 (pattern 3700218f0), 1.8s; histogram 2:38726185 3:25862585 4:2472465 5:47415 6:214
+class 161: max nullity 7 (pattern 8902e0700), 1.8s; histogram 2:38735871 3:25854564 4:2470858 5:47364 6:206 7:1
+class 162: max nullity 6 (pattern 77c01305a), 1.8s; histogram 2:38730289 3:25859920 4:2471073 5:47341 6:241
+class 163: max nullity 7 (pattern bd3c00b7c), 1.8s; histogram 2:38731582 3:25859317 4:2470475 5:47287 6:202 7:1
+class 164: max nullity 7 (pattern ec6bd19a), 2.0s; histogram 2:38728475 3:25864011 4:2468921 5:47249 6:207 7:1
+class 165: max nullity 6 (pattern e4c0f402c), 1.8s; histogram 2:38739496 3:25853564 4:2468218 5:47346 6:240
+class 166: max nullity 6 (pattern 56012d2f0), 1.8s; histogram 2:38739641 3:25851313 4:2470536 5:47178 6:196
+class 167: max nullity 7 (pattern c7b5f9012), 1.8s; histogram 2:38754837 3:25841957 4:2464473 5:47363 6:232 7:2
+class 168: max nullity 7 (pattern 5f4e89326), 1.8s; histogram 2:38732158 3:25861301 4:2467884 5:47308 6:212 7:1
+class 169: max nullity 6 (pattern 8d4042360), 1.8s; histogram 2:38743304 3:25849954 4:2467907 5:47496 6:203
+class 170: max nullity 7 (pattern 1724698ac), 1.8s; histogram 2:38747050 3:25847486 4:2467075 5:47033 6:218 7:2
+class 171: max nullity 7 (pattern 8faed9964), 1.8s; histogram 2:38740714 3:25856309 4:2464251 5:47370 6:219 7:1
+class 172: max nullity 6 (pattern 5604a8f2), 1.8s; histogram 2:38740980 3:25851984 4:2468556 5:47098 6:246
+class 173: max nullity 7 (pattern a1b5f246a), 1.8s; histogram 2:38745826 3:25848613 4:2467146 5:47069 6:209 7:1
+class 174: max nullity 6 (pattern 296160f46), 1.8s; histogram 2:38748088 3:25845413 4:2467760 5:47389 6:214
+class 175: max nullity 6 (pattern f80144708), 2.1s; histogram 2:38749378 3:25846987 4:2465158 5:47115 6:226
+class 176: max nullity 6 (pattern 48e056e26), 1.9s; histogram 2:38735623 3:25857304 4:2468338 5:47365 6:234
+class 177: max nullity 6 (pattern cec0b7a84), 1.8s; histogram 2:38740383 3:25853170 4:2467901 5:47185 6:225
+class 178: max nullity 6 (pattern 26410f996), 1.8s; histogram 2:38743213 3:25851165 4:2467226 5:47045 6:215
+class 179: max nullity 6 (pattern 83602bdac), 1.8s; histogram 2:38739201 3:25855465 4:2466696 5:47277 6:225
+class 180: max nullity 6 (pattern 6a00a760e), 1.8s; histogram 2:38737846 3:25856969 4:2466640 5:47190 6:219
+class 181: max nullity 7 (pattern c0a55cfb4), 1.8s; histogram 2:38750664 3:25842857 4:2468009 5:47141 6:192 7:1
+class 182: max nullity 7 (pattern 7b202b4c2), 2.0s; histogram 2:38739020 3:25854581 4:2468221 5:46830 6:211 7:1
+class 183: max nullity 7 (pattern f45684368), 1.8s; histogram 2:38750487 3:25846927 4:2464114 5:47131 6:203 7:2
+class 184: max nullity 6 (pattern 6720a9156), 1.8s; histogram 2:38745372 3:25849037 4:2467099 5:47129 6:227
+class 185: max nullity 6 (pattern 84801cb68), 1.8s; histogram 2:38744282 3:25852694 4:2464635 5:47045 6:208
+class 186: max nullity 6 (pattern dc0522c4), 1.8s; histogram 2:38748544 3:25846499 4:2466482 5:47102 6:237
+class 187: max nullity 6 (pattern 8f805306c), 1.8s; histogram 2:38742667 3:25855828 4:2463079 5:47087 6:203
+class 188: max nullity 6 (pattern da092a50), 2.0s; histogram 2:38745443 3:25848901 4:2467422 5:46894 6:204
+class 189: max nullity 7 (pattern ffa25900e), 1.9s; histogram 2:38745460 3:25847068 4:2468724 5:47412 6:199 7:1
+class 190: max nullity 7 (pattern 2fb1f38c6), 1.9s; histogram 2:38755940 3:25839408 4:2466055 5:47211 6:248 7:2
+class 191: max nullity 6 (pattern d0200ed38), 1.9s; histogram 2:38753130 3:25845586 4:2462995 5:46940 6:213
+class 192: max nullity 7 (pattern 5200040cc), 1.9s; histogram 2:38730350 3:25857474 4:2473250 5:47553 6:234 7:3
+class 193: max nullity 7 (pattern d2b5340cc), 1.9s; histogram 2:38732690 3:25860370 4:2468255 5:47340 6:208 7:1
+class 194: max nullity 7 (pattern 6ac4b63b2), 1.9s; histogram 2:38737592 3:25853172 4:2470366 5:47500 6:233 7:1
+class 195: max nullity 6 (pattern f0a0fd2f2), 1.8s; histogram 2:38743098 3:25849771 4:2468397 5:47373 6:225
+class 196: max nullity 6 (pattern 7ae03634e), 1.8s; histogram 2:38742070 3:25849779 4:2470031 5:46740 6:244
+class 197: max nullity 6 (pattern a0c01fa28), 1.8s; histogram 2:38736989 3:25856516 4:2468071 5:47095 6:193
+class 198: max nullity 6 (pattern 1d41637f4), 1.8s; histogram 2:38744514 3:25851311 4:2465476 5:47374 6:189
+class 199: max nullity 6 (pattern af0022da6), 1.8s; histogram 2:38747003 3:25849869 4:2465125 5:46657 6:210
+class 200: max nullity 6 (pattern 1ec014daa), 1.8s; histogram 2:38743474 3:25846747 4:2470884 5:47494 6:265
+class 201: max nullity 6 (pattern d8c03fb8c), 1.8s; histogram 2:38744801 3:25850168 4:2466546 5:47118 6:231
+class 202: max nullity 7 (pattern 17dc12e2e), 1.8s; histogram 2:38737449 3:25853133 4:2470405 5:47653 6:223 7:1
+class 203: max nullity 7 (pattern d837a7928), 1.8s; histogram 2:38752963 3:25841018 4:2467271 5:47390 6:219 7:3
+class 204: max nullity 6 (pattern 62604ca44), 1.8s; histogram 2:38742465 3:25852427 4:2466549 5:47227 6:196
+class 205: max nullity 6 (pattern eea0fcfee), 1.8s; histogram 2:38748539 3:25848539 4:2464237 5:47349 6:200
+class 206: max nullity 7 (pattern 8ae5d9d6), 1.8s; histogram 2:38745344 3:25852251 4:2464077 5:46976 6:214 7:2
+class 207: max nullity 6 (pattern ee600e5c2), 2.0s; histogram 2:38753498 3:25843801 4:2464095 5:47252 6:218
+class 208: max nullity 6 (pattern 1c000f64a), 1.9s; histogram 2:38734345 3:25858214 4:2468666 5:47446 6:193
+class 209: max nullity 6 (pattern f38012b5c), 1.8s; histogram 2:38741089 3:25855169 4:2465641 5:46755 6:210
+class 210: max nullity 7 (pattern 7343a8bd8), 1.8s; histogram 2:38742153 3:25850127 4:2469418 5:46971 6:194 7:1
+class 211: max nullity 7 (pattern d22f669e0), 1.8s; histogram 2:38741608 3:25853443 4:2466583 5:47007 6:222 7:1
+class 212: max nullity 6 (pattern 1280363fa), 1.8s; histogram 2:38740887 3:25850311 4:2470403 5:47028 6:235
+class 213: max nullity 7 (pattern a481bdd02), 1.8s; histogram 2:38744174 3:25851919 4:2465406 5:47140 6:224 7:1
+class 214: max nullity 6 (pattern 31608b34e), 1.8s; histogram 2:38739737 3:25855387 4:2466056 5:47476 6:208
+class 215: max nullity 6 (pattern f2608e968), 1.8s; histogram 2:38747423 3:25848331 4:2465871 5:47030 6:209
+class 216: max nullity 7 (pattern 27b478d58), 1.8s; histogram 2:38743315 3:25851855 4:2466291 5:47182 6:220 7:1
+class 217: max nullity 7 (pattern b44f2d7b2), 1.8s; histogram 2:38740609 3:25854852 4:2465869 5:47314 6:219 7:1
+class 218: max nullity 6 (pattern ae0bc2e6), 1.8s; histogram 2:38744422 3:25852778 4:2464207 5:47198 6:259
+class 219: max nullity 7 (pattern f4ad1f538), 1.8s; histogram 2:38752348 3:25840863 4:2468189 5:47227 6:236 7:1
+class 220: max nullity 7 (pattern 708d171a6), 1.8s; histogram 2:38749378 3:25845516 4:2466434 5:47322 6:213 7:1
+class 221: max nullity 6 (pattern 972008530), 1.8s; histogram 2:38751275 3:25846693 4:2463673 5:47008 6:215
+class 222: max nullity 6 (pattern 59202b83a), 1.8s; histogram 2:38755468 3:25840651 4:2465404 5:47134 6:207
+class 223: max nullity 6 (pattern d9204321a), 1.8s; histogram 2:38750864 3:25844335 4:2466057 5:47387 6:221
+class 224: max nullity 6 (pattern 50001000), 1.8s; histogram 2:38737165 3:25852453 4:2471596 5:47437 6:213
+class 225: max nullity 7 (pattern f05ecdc5e), 1.8s; histogram 2:38742502 3:25852463 4:2466325 5:47360 6:213 7:1
+class 226: max nullity 6 (pattern ea01c9a4), 2.0s; histogram 2:38741791 3:25851864 4:2467809 5:47209 6:191
+class 227: max nullity 6 (pattern 9420e58ce), 1.8s; histogram 2:38746965 3:25845321 4:2469071 5:47272 6:235
+class 228: max nullity 7 (pattern 5cb09fb5e), 1.8s; histogram 2:38740838 3:25850675 4:2470007 5:47119 6:224 7:1
+class 229: max nullity 7 (pattern 8104cb432), 1.8s; histogram 2:38749667 3:25846003 4:2466121 5:46843 6:229 7:1
+class 230: max nullity 7 (pattern 9ab9bfb4), 1.8s; histogram 2:38742591 3:25852180 4:2466593 5:47280 6:219 7:1
+class 231: max nullity 7 (pattern ecbb1d32a), 1.8s; histogram 2:38752270 3:25844262 4:2464976 5:47142 6:213 7:1
+class 232: max nullity 6 (pattern 7f206a39c), 1.8s; histogram 2:38735535 3:25858549 4:2467326 5:47246 6:208
+class 233: max nullity 6 (pattern d8c01d506), 1.8s; histogram 2:38743922 3:25849112 4:2468614 5:47029 6:187
+class 234: max nullity 6 (pattern 4a61c4f42), 1.8s; histogram 2:38747352 3:25853322 4:2461062 5:46902 6:226
+class 235: max nullity 6 (pattern c7c2588c8), 1.8s; histogram 2:38758587 3:25838757 4:2464096 5:47222 6:202
+class 236: max nullity 7 (pattern 3cdb171a2), 1.8s; histogram 2:38743386 3:25849357 4:2468729 5:47143 6:247 7:2
+class 237: max nullity 7 (pattern e326406e6), 1.8s; histogram 2:38754477 3:25842013 4:2464959 5:47183 6:230 7:2
+class 238: max nullity 7 (pattern 74102f028), 1.8s; histogram 2:38745988 3:25849094 4:2466289 5:47278 6:214 7:1
+class 239: max nullity 6 (pattern 8f004a1d4), 1.8s; histogram 2:38751928 3:25846953 4:2462894 5:46876 6:213
+class 240: max nullity 6 (pattern 264104312), 1.8s; histogram 2:38734638 3:25859437 4:2467431 5:47152 6:206
+class 241: max nullity 6 (pattern 9e034e242), 1.8s; histogram 2:38745248 3:25849940 4:2466339 5:47123 6:214
+class 242: max nullity 7 (pattern 26232ebb6), 1.8s; histogram 2:38751977 3:25843807 4:2465948 5:46902 6:229 7:1
+class 243: max nullity 7 (pattern a50bab33c), 2.1s; histogram 2:38747354 3:25850016 4:2464255 5:47040 6:198 7:1
+class 244: max nullity 7 (pattern 65b9f318e), 2.1s; histogram 2:38741542 3:25854359 4:2465573 5:47176 6:213 7:1
+class 245: max nullity 7 (pattern ccc057abc), 2.0s; histogram 2:38748722 3:25848135 4:2464684 5:47084 6:235 7:4
+class 246: max nullity 6 (pattern 2681563a6), 1.9s; histogram 2:38754390 3:25842281 4:2465004 5:46991 6:198
+class 247: max nullity 6 (pattern f16109de0), 1.9s; histogram 2:38750088 3:25845383 4:2465744 5:47447 6:202
+class 248: max nullity 7 (pattern 5eecfe82c), 1.9s; histogram 2:38753324 3:25842704 4:2465268 5:47359 6:208 7:1
+class 249: max nullity 6 (pattern 9a8056e08), 2.0s; histogram 2:38752449 3:25842606 4:2466617 5:47000 6:192
+class 250: max nullity 6 (pattern 4c6107268), 2.2s; histogram 2:38750643 3:25846860 4:2464040 5:47095 6:226
+class 251: max nullity 7 (pattern f452653b2), 1.9s; histogram 2:38747244 3:25849115 4:2465548 5:46778 6:177 7:2
+class 252: max nullity 6 (pattern 142007b12), 2.0s; histogram 2:38752605 3:25842425 4:2466427 5:47213 6:194
+class 253: max nullity 7 (pattern b39f50782), 2.0s; histogram 2:38753646 3:25842251 4:2465539 5:47204 6:223 7:1
+class 254: max nullity 6 (pattern 39a09bc8c), 1.9s; histogram 2:38754803 3:25842195 4:2464728 5:46910 6:228
+class 255: max nullity 6 (pattern c5e0711f0), 1.9s; histogram 2:38751603 3:25846530 4:2463444 5:47075 6:212
+class 256: max nullity 7 (pattern b0815920), 2.1s; histogram 2:38716859 3:25865914 4:2478371 5:47527 6:190 7:3
+class 257: max nullity 7 (pattern fd5ffc774), 2.0s; histogram 2:38734273 3:25856511 4:2470366 5:47483 6:230 7:1
+class 258: max nullity 6 (pattern 2f40f773e), 2.0s; histogram 2:38730269 3:25859625 4:2471275 5:47483 6:212
+class 259: max nullity 7 (pattern a40810c34), 2.0s; histogram 2:38735128 3:25855960 4:2470291 5:47277 6:207 7:1
+class 260: max nullity 7 (pattern 13ee2d878), 2.0s; histogram 2:38727725 3:25862326 4:2470891 5:47708 6:213 7:1
+class 261: max nullity 7 (pattern aed92b7aa), 2.0s; histogram 2:38732528 3:25857491 4:2471292 5:47318 6:234 7:1
+class 262: max nullity 6 (pattern 1f625f77c), 1.9s; histogram 2:38732184 3:25859060 4:2470434 5:46960 6:226
+class 263: max nullity 6 (pattern d3001d270), 2.0s; histogram 2:38740780 3:25852490 4:2468022 5:47346 6:226
+class 264: max nullity 6 (pattern 23806f050), 1.9s; histogram 2:38726670 3:25860123 4:2474456 5:47390 6:225
+class 265: max nullity 6 (pattern e4c0a2474), 1.9s; histogram 2:38734487 3:25856160 4:2470620 5:47406 6:191
+class 266: max nullity 7 (pattern 39cf26b14), 2.0s; histogram 2:38728772 3:25861162 4:2471580 5:47152 6:197 7:1
+class 267: max nullity 6 (pattern 9020308ac), 2.0s; histogram 2:38743686 3:25848370 4:2469330 5:47266 6:212
+class 268: max nullity 6 (pattern 3f013f78a), 1.9s; histogram 2:38733378 3:25859152 4:2468649 5:47471 6:214
+class 269: max nullity 7 (pattern d58b4ce16), 2.0s; histogram 2:38737413 3:25854400 4:2469809 5:47044 6:197 7:1
+class 270: max nullity 6 (pattern 49607e3d2), 1.9s; histogram 2:38743014 3:25849678 4:2468479 5:47491 6:202
+class 271: max nullity 6 (pattern f660f1482), 2.0s; histogram 2:38750740 3:25844603 4:2466311 5:46985 6:225
+class 272: max nullity 6 (pattern 420dad2a), 2.0s; histogram 2:38728395 3:25860742 4:2472153 5:47339 6:235
+class 273: max nullity 7 (pattern a038fa918), 1.9s; histogram 2:38737985 3:25854381 4:2469460 5:46801 6:236 7:1
+class 274: max nullity 6 (pattern 1c8040444), 2.1s; histogram 2:38733485 3:25857337 4:2470345 5:47514 6:183
+class 275: max nullity 6 (pattern ad808463e), 2.0s; histogram 2:38740198 3:25853389 4:2468095 5:46939 6:243
+class 276: max nullity 6 (pattern 7215f732), 2.0s; histogram 2:38732821 3:25858006 4:2470642 5:47187 6:208
+class 277: max nullity 6 (pattern fb21950ce), 2.0s; histogram 2:38742776 3:25849025 4:2469281 5:47577 6:205
+class 278: max nullity 6 (pattern c80c8e36), 2.0s; histogram 2:38748727 3:25845789 4:2467083 5:47069 6:196
+class 279: max nullity 7 (pattern d0c2c09da), 2.0s; histogram 2:38747035 3:25848040 4:2466483 5:47076 6:229 7:1
+class 280: max nullity 7 (pattern 6ea20befc), 2.3s; histogram 2:38729343 3:25863393 4:2468772 5:47174 6:181 7:1
+class 281: max nullity 7 (pattern cdaa84ecc), 2.0s; histogram 2:38738573 3:25853946 4:2468956 5:47163 6:224 7:2
+class 282: max nullity 7 (pattern 762dfd6e), 2.0s; histogram 2:38748445 3:25845078 4:2467835 5:47286 6:219 7:1
+class 283: max nullity 7 (pattern 820d5b1e6), 1.9s; histogram 2:38748662 3:25850488 4:2462560 5:46955 6:198 7:1
+class 284: max nullity 7 (pattern 624f5b14e), 2.0s; histogram 2:38738909 3:25854610 4:2468054 5:47071 6:219 7:1
+class 285: max nullity 6 (pattern 92a1eb138), 1.9s; histogram 2:38748705 3:25846231 4:2466631 5:47099 6:198
+class 286: max nullity 6 (pattern 4420307f0), 2.2s; histogram 2:38753608 3:25841485 4:2466287 5:47249 6:235
+class 287: max nullity 6 (pattern a6005376e), 2.1s; histogram 2:38742992 3:25853919 4:2464654 5:47062 6:237
+class 288: max nullity 7 (pattern 1c9822140), 2.1s; histogram 2:38723939 3:25861188 4:2475993 5:47535 6:208 7:1
+class 289: max nullity 7 (pattern ae2edb130), 2.1s; histogram 2:38724149 3:25866602 4:2470697 5:47185 6:230 7:1
+class 290: max nullity 6 (pattern 5c209a34a), 2.2s; histogram 2:38734678 3:25855915 4:2470844 5:47237 6:190
+class 291: max nullity 6 (pattern c80052500), 2.1s; histogram 2:38744351 3:25849823 4:2467445 5:46994 6:251
+class 292: max nullity 6 (pattern 2221f1400), 2.1s; histogram 2:38735629 3:25856984 4:2468798 5:47251 6:202
+class 293: max nullity 6 (pattern 89001c792), 2.1s; histogram 2:38740907 3:25855019 4:2465557 5:47170 6:211
+class 294: max nullity 7 (pattern 25727c2ae), 2.1s; histogram 2:38740298 3:25850802 4:2470017 5:47516 6:230 7:1
+class 295: max nullity 6 (pattern bb800fdc4), 2.1s; histogram 2:38743259 3:25849089 4:2468755 5:47514 6:247
+class 296: max nullity 6 (pattern 3c08de42), 2.1s; histogram 2:38735428 3:25854817 4:2471189 5:47181 6:249
+class 297: max nullity 6 (pattern 93a00fe8a), 2.1s; histogram 2:38733530 3:25860257 4:2467903 5:46951 6:223
+class 298: max nullity 6 (pattern 34a00aa16), 2.1s; histogram 2:38740145 3:25853016 4:2468481 5:47009 6:213
+class 299: max nullity 6 (pattern 87802f84c), 2.2s; histogram 2:38747538 3:25851457 4:2462810 5:46861 6:198
+class 300: max nullity 6 (pattern 5c0ae072), 2.2s; histogram 2:38741766 3:25852726 4:2467167 5:46982 6:223
+class 301: max nullity 7 (pattern 8b6c17d58), 2.1s; histogram 2:38753406 3:25841284 4:2466441 5:47500 6:231 7:2
+class 302: max nullity 7 (pattern 59bae4f1a), 2.2s; histogram 2:38747198 3:25847439 4:2466614 5:47422 6:190 7:1
+class 303: max nullity 6 (pattern e26013c62), 2.0s; histogram 2:38751603 3:25846067 4:2463732 5:47234 6:228
+class 304: max nullity 6 (pattern 100098d48), 2.0s; histogram 2:38737105 3:25853377 4:2470498 5:47675 6:209
+class 305: max nullity 6 (pattern 922013760), 2.0s; histogram 2:38741597 3:25854358 4:2465567 5:47130 6:212
+class 306: max nullity 6 (pattern 7420f0bd0), 2.1s; histogram 2:38744944 3:25847173 4:2469304 5:47248 6:195
+class 307: max nullity 7 (pattern 9b05774ee), 2.0s; histogram 2:38750975 3:25845262 4:2465681 5:46746 6:199 7:1
+class 308: max nullity 7 (pattern 2c3118088), 2.0s; histogram 2:38742550 3:25851960 4:2466867 5:47256 6:228 7:3
+class 309: max nullity 7 (pattern 8113f4d92), 2.0s; histogram 2:38746342 3:25849139 4:2465645 5:47513 6:224 7:1
+class 310: max nullity 6 (pattern 71e0c6f4a), 2.0s; histogram 2:38743413 3:25853976 4:2463853 5:47384 6:238
+class 311: max nullity 7 (pattern 9ba4c7cd6), 2.0s; histogram 2:38747509 3:25845935 4:2467823 5:47395 6:200 7:2
+class 312: max nullity 6 (pattern 3e2051298), 2.0s; histogram 2:38738109 3:25853006 4:2470046 5:47492 6:211
+class 313: max nullity 6 (pattern a760d7170), 2.0s; histogram 2:38750059 3:25847173 4:2464335 5:47076 6:221
+class 314: max nullity 7 (pattern 39f6acc14), 1.9s; histogram 2:38745048 3:25851301 4:2464929 5:47362 6:223 7:1
+class 315: max nullity 6 (pattern d0e0e2782), 1.9s; histogram 2:38751617 3:25846814 4:2462816 5:47391 6:226
+class 316: max nullity 7 (pattern 72c5e1f24), 2.1s; histogram 2:38752100 3:25843742 4:2465376 5:47445 6:199 7:2
+class 317: max nullity 6 (pattern b4826a90a), 2.1s; histogram 2:38755763 3:25843287 4:2462522 5:47056 6:236
+class 318: max nullity 7 (pattern 7d01dc82a), 2.2s; histogram 2:38752031 3:25842796 4:2466854 5:46956 6:225 7:2
+class 319: max nullity 6 (pattern c320777d0), 2.1s; histogram 2:38748424 3:25848754 4:2464545 5:46949 6:192
+class 320: max nullity 6 (pattern 6bc0c433e), 1.9s; histogram 2:38725520 3:25862462 4:2473345 5:47342 6:195
+class 321: max nullity 7 (pattern bf1db4d50), 2.0s; histogram 2:38733962 3:25856032 4:2471124 5:47538 6:207 7:1
+class 322: max nullity 6 (pattern 3d800fdde), 1.9s; histogram 2:38732254 3:25858598 4:2470656 5:47122 6:234
+class 323: max nullity 6 (pattern 8301362a4), 1.9s; histogram 2:38737594 3:25855960 4:2467773 5:47315 6:222
+class 324: max nullity 6 (pattern 7ee1c8fc4), 2.0s; histogram 2:38737936 3:25855551 4:2467711 5:47435 6:231
+class 325: max nullity 7 (pattern 9b4f54370), 1.9s; histogram 2:38743958 3:25849423 4:2467897 5:47393 6:192 7:1
+class 326: max nullity 7 (pattern 64ef2614), 2.0s; histogram 2:38739238 3:25854509 4:2467807 5:47071 6:238 7:1
+class 327: max nullity 7 (pattern 8c071bd16), 1.9s; histogram 2:38743329 3:25852891 4:2465543 5:46858 6:242 7:1
+class 328: max nullity 6 (pattern 35a087410), 2.0s; histogram 2:38725734 3:25864085 4:2471389 5:47459 6:197
+class 329: max nullity 6 (pattern 904019a28), 2.1s; histogram 2:38746687 3:25845386 4:2469117 5:47469 6:205
+class 330: max nullity 6 (pattern da04554c), 2.2s; histogram 2:38735093 3:25856947 4:2469507 5:47082 6:235
+class 331: max nullity 6 (pattern b1a06d234), 2.1s; histogram 2:38741145 3:25856144 4:2464219 5:47119 6:237
+class 332: max nullity 6 (pattern 6c2059f64), 2.1s; histogram 2:38739482 3:25852131 4:2470020 5:47048 6:183
+class 333: max nullity 6 (pattern daa0a2196), 2.1s; histogram 2:38746124 3:25848455 4:2466814 5:47260 6:211
+class 334: max nullity 6 (pattern 1c4059736), 2.1s; histogram 2:38752474 3:25842496 4:2466730 5:46939 6:225
+class 335: max nullity 6 (pattern b5e0074a6), 2.2s; histogram 2:38751472 3:25846808 4:2463433 5:46946 6:205
+class 336: max nullity 7 (pattern 8a00b820), 2.2s; histogram 2:38737875 3:25851979 4:2470888 5:47897 6:224 7:1
+class 337: max nullity 7 (pattern d31fb43cc), 2.1s; histogram 2:38741015 3:25852165 4:2467945 5:47513 6:224 7:2
+class 338: max nullity 7 (pattern b820c824), 2.0s; histogram 2:38736795 3:25854541 4:2470205 5:47086 6:235 7:2
+class 339: max nullity 6 (pattern 9f6254c46), 2.0s; histogram 2:38740046 3:25855617 4:2466005 5:46997 6:199
+class 340: max nullity 6 (pattern 65e0edf0e), 2.0s; histogram 2:38741353 3:25848288 4:2471887 5:47128 6:208
+class 341: max nullity 6 (pattern bc8009c68), 2.0s; histogram 2:38752706 3:25844176 4:2464236 5:47546 6:200
+class 342: max nullity 7 (pattern 1149bd3f4), 2.0s; histogram 2:38747202 3:25849867 4:2464731 5:46842 6:221 7:1
+class 343: max nullity 6 (pattern f220b21e0), 1.9s; histogram 2:38748478 3:25848632 4:2464800 5:46723 6:231
+class 344: max nullity 7 (pattern 48e043044), 1.9s; histogram 2:38741072 3:25851990 4:2468179 5:47397 6:222 7:4
+class 345: max nullity 7 (pattern b0e56b992), 1.9s; histogram 2:38747919 3:25850402 4:2462919 5:47405 6:218 7:1
+class 346: max nullity 7 (pattern 51b8e710a), 1.9s; histogram 2:38747256 3:25849851 4:2464295 5:47252 6:209 7:1
+class 347: max nullity 7 (pattern eeb9a0472), 1.9s; histogram 2:38743551 3:25855333 4:2462866 5:46902 6:211 7:1
+class 348: max nullity 6 (pattern 4480215de), 1.9s; histogram 2:38745240 3:25852324 4:2463925 5:47169 6:206
+class 349: max nullity 6 (pattern d2e062b9e), 2.0s; histogram 2:38745344 3:25850977 4:2465228 5:47110 6:205
+class 350: max nullity 7 (pattern 2993c78ce), 2.0s; histogram 2:38750146 3:25844566 4:2467305 5:46603 6:242 7:2
+class 351: max nullity 7 (pattern a4675176c), 1.9s; histogram 2:38753713 3:25846591 4:2461057 5:47274 6:227 7:2
+class 352: max nullity 6 (pattern 7aa0e075e), 1.9s; histogram 2:38730418 3:25860644 4:2470604 5:46984 6:214
+class 353: max nullity 6 (pattern e400f929c), 1.9s; histogram 2:38743248 3:25853450 4:2464697 5:47275 6:194
+class 354: max nullity 6 (pattern f4034b86), 1.9s; histogram 2:38740027 3:25855759 4:2465581 5:47276 6:221
+class 355: max nullity 6 (pattern c740bca20), 1.9s; histogram 2:38751655 3:25843297 4:2466643 5:47058 6:211
+class 356: max nullity 7 (pattern 3f19fc962), 2.0s; histogram 2:38741146 3:25851587 4:2468552 5:47346 6:232 7:1
+class 357: max nullity 7 (pattern d46af1874), 2.0s; histogram 2:38748069 3:25847898 4:2465623 5:47057 6:216 7:1
+class 358: max nullity 6 (pattern 4c40b391a), 2.0s; histogram 2:38750331 3:25845840 4:2465474 5:47003 6:216
+class 359: max nullity 6 (pattern e1e005c80), 2.0s; histogram 2:38746809 3:25849164 4:2465749 5:46922 6:220
+class 360: max nullity 7 (pattern 6a2330fd6), 1.9s; histogram 2:38730044 3:25864498 4:2466964 5:47152 6:205 7:1
+class 361: max nullity 7 (pattern 96deeaa02), 1.9s; histogram 2:38747090 3:25845962 4:2468439 5:47176 6:196 7:1
+class 362: max nullity 6 (pattern 2500152fc), 2.0s; histogram 2:38749181 3:25847533 4:2464586 5:47328 6:236
+class 363: max nullity 7 (pattern 9aa942fa6), 2.0s; histogram 2:38751793 3:25844824 4:2465238 5:46783 6:225 7:1
+class 364: max nullity 6 (pattern 780033f2e), 2.1s; histogram 2:38740622 3:25853904 4:2466947 5:47172 6:219
+class 365: max nullity 6 (pattern 918027c38), 2.1s; histogram 2:38748741 3:25849090 4:2463595 5:47211 6:227
+class 366: max nullity 7 (pattern 5101df43a), 2.2s; histogram 2:38753671 3:25843209 4:2464791 5:46979 6:213 7:1
+class 367: max nullity 7 (pattern 8686c82de), 2.1s; histogram 2:38760359 3:25837705 4:2463704 5:46878 6:217 7:1
+class 368: max nullity 6 (pattern 3e00ed28), 2.1s; histogram 2:38738720 3:25854021 4:2468571 5:47321 6:231
+class 369: max nullity 7 (pattern a80d53eb0), 2.1s; histogram 2:38748494 3:25848653 4:2464238 5:47250 6:228 7:1
+class 370: max nullity 6 (pattern 63c024d90), 2.1s; histogram 2:38742762 3:25852253 4:2466463 5:47169 6:217
+class 371: max nullity 6 (pattern f7e026bf8), 2.1s; histogram 2:38743836 3:25852977 4:2464804 5:47040 6:207
+class 372: max nullity 6 (pattern 6ea00a004), 2.1s; histogram 2:38745768 3:25851036 4:2464340 5:47497 6:223
+class 373: max nullity 7 (pattern 91b4475da), 2.1s; histogram 2:38755318 3:25842481 4:2463711 5:47140 6:213 7:1
+class 374: max nullity 6 (pattern 23a086d26), 2.2s; histogram 2:38751938 3:25844757 4:2464789 5:47183 6:197
+class 375: max nullity 7 (pattern 930fd47d6), 2.1s; histogram 2:38749251 3:25848509 4:2463900 5:46989 6:212 7:3
+class 376: max nullity 6 (pattern 4ec0a006e), 2.1s; histogram 2:38749182 3:25846856 4:2465726 5:46886 6:214
+class 377: max nullity 7 (pattern 9bc18468a), 2.1s; histogram 2:38755255 3:25840511 4:2466051 5:46824 6:222 7:1
+class 378: max nullity 7 (pattern 1fa844aa6), 2.1s; histogram 2:38748680 3:25846501 4:2466191 5:47290 6:201 7:1
+class 379: max nullity 7 (pattern ece461a5a), 2.1s; histogram 2:38765441 3:25832110 4:2464125 5:46972 6:215 7:1
+class 380: max nullity 6 (pattern 520070d94), 2.1s; histogram 2:38750065 3:25846991 4:2464355 5:47235 6:218
+class 381: max nullity 6 (pattern e3c0a6f4c), 2.1s; histogram 2:38754251 3:25843330 4:2464004 5:47019 6:260
+class 382: max nullity 6 (pattern 1b0016434), 2.1s; histogram 2:38753730 3:25843732 4:2464112 5:47082 6:208
+class 383: max nullity 7 (pattern a6fa0a9cc), 2.0s; histogram 2:38754626 3:25842585 4:2464444 5:46999 6:208 7:2
+class 384: max nullity 7 (pattern 76015f4fe), 2.0s; histogram 2:38726970 3:25860969 4:2473158 5:47560 6:206 7:1
+class 385: max nullity 7 (pattern aef785d32), 2.1s; histogram 2:38737055 3:25852937 4:2471613 5:47055 6:203 7:1
+class 386: max nullity 6 (pattern 67401be3a), 2.1s; histogram 2:38730336 3:25860731 4:2470390 5:47186 6:221
+class 387: max nullity 7 (pattern 9fffabde4), 2.1s; histogram 2:38741578 3:25852597 4:2467155 5:47335 6:198 7:1
+class 388: max nullity 6 (pattern 6c0ade32), 2.1s; histogram 2:38741236 3:25852857 4:2467725 5:46845 6:201
+class 389: max nullity 7 (pattern d215df8d6), 2.1s; histogram 2:38738359 3:25851745 4:2471040 5:47512 6:207 7:1
+class 390: max nullity 7 (pattern 38a2cc9c6), 2.1s; histogram 2:38742205 3:25854166 4:2464606 5:47692 6:194 7:1
+class 391: max nullity 6 (pattern ac40165ae), 2.1s; histogram 2:38744995 3:25846541 4:2469560 5:47561 6:207
+class 392: max nullity 6 (pattern 4ea065fcc), 2.1s; histogram 2:38730676 3:25859743 4:2471062 5:47154 6:229
+class 393: max nullity 6 (pattern 820015aea), 2.1s; histogram 2:38740918 3:25850042 4:2470099 5:47553 6:252
+class 394: max nullity 7 (pattern 74e90ec3a), 2.1s; histogram 2:38738052 3:25853445 4:2469765 5:47393 6:208 7:1
+class 395: max nullity 6 (pattern 8e80ed7ee), 2.1s; histogram 2:38754508 3:25840082 4:2466956 5:47090 6:228
+class 396: max nullity 6 (pattern 7ce04e706), 2.1s; histogram 2:38743400 3:25850622 4:2467818 5:46806 6:218
+class 397: max nullity 7 (pattern da115f91c), 2.1s; histogram 2:38751648 3:25843226 4:2466813 5:46969 6:207 7:1
+class 398: max nullity 6 (pattern 408006258), 2.1s; histogram 2:38741503 3:25855380 4:2464538 5:47221 6:222
+class 399: max nullity 6 (pattern b78061626), 2.1s; histogram 2:38743421 3:25851950 4:2466513 5:46748 6:232
+class 400: max nullity 6 (pattern 6e603f61c), 2.1s; histogram 2:38732603 3:25859534 4:2468864 5:47655 6:208
+class 401: max nullity 6 (pattern c7605bd0c), 2.1s; histogram 2:38741583 3:25851144 4:2468535 5:47374 6:228
+class 402: max nullity 7 (pattern 650bd071a), 2.1s; histogram 2:38745876 3:25848751 4:2467034 5:46959 6:243 7:1
+class 403: max nullity 7 (pattern 847634d0c), 2.1s; histogram 2:38753843 3:25842126 4:2465383 5:47301 6:210 7:1
+class 404: max nullity 6 (pattern 420055196), 2.1s; histogram 2:38747979 3:25847481 4:2466330 5:46869 6:205
+class 405: max nullity 7 (pattern dd0498c7e), 2.1s; histogram 2:38744952 3:25850267 4:2466463 5:46975 6:205 7:2
+class 406: max nullity 6 (pattern 6140dab82), 2.1s; histogram 2:38743660 3:25852811 4:2465074 5:47109 6:210
+class 407: max nullity 6 (pattern e2810f1a8), 2.1s; histogram 2:38748915 3:25845054 4:2467654 5:47026 6:215
+class 408: max nullity 6 (pattern 5be081006), 2.1s; histogram 2:38740583 3:25851491 4:2469335 5:47220 6:235
+class 409: max nullity 6 (pattern ebc08b876), 2.1s; histogram 2:38740628 3:25856051 4:2465275 5:46688 6:222
+class 410: max nullity 7 (pattern 4be1a18ca), 2.1s; histogram 2:38758361 3:25839536 4:2463509 5:47235 6:221 7:2
+class 411: max nullity 7 (pattern a71dfb5f6), 1.9s; histogram 2:38756647 3:25839159 4:2465790 5:47038 6:229 7:1
+class 412: max nullity 6 (pattern 36071150), 2.0s; histogram 2:38748910 3:25844775 4:2467856 5:47109 6:214
+class 413: max nullity 7 (pattern e8908e0e6), 2.0s; histogram 2:38756043 3:25841837 4:2463658 5:47109 6:216 7:1
+class 414: max nullity 7 (pattern 3aa66f22c), 1.9s; histogram 2:38745978 3:25851035 4:2464766 5:46873 6:211 7:1
+class 415: max nullity 7 (pattern bd3c32c86), 1.9s; histogram 2:38753512 3:25842656 4:2465512 5:46963 6:220 7:1
+class 416: max nullity 6 (pattern 22a08d6ba), 1.9s; histogram 2:38737774 3:25854755 4:2468935 5:47192 6:208
+class 417: max nullity 6 (pattern d4c02eace), 1.9s; histogram 2:38741093 3:25851779 4:2468787 5:47002 6:203
+class 418: max nullity 6 (pattern 7c20bc970), 1.9s; histogram 2:38744139 3:25848175 4:2468832 5:47478 6:240
+class 419: max nullity 6 (pattern 8e802fb2c), 2.0s; histogram 2:38748002 3:25846822 4:2466904 5:46923 6:213
+class 420: max nullity 6 (pattern c4136b98), 2.0s; histogram 2:38745494 3:25848263 4:2467592 5:47276 6:239
+class 421: max nullity 6 (pattern cd20929b6), 1.9s; histogram 2:38746295 3:25850736 4:2464258 5:47339 6:236
+class 422: max nullity 6 (pattern 2dc0601a6), 2.0s; histogram 2:38746413 3:25848852 4:2466090 5:47295 6:214
+class 423: max nullity 6 (pattern aaa00d5a4), 1.9s; histogram 2:38744869 3:25851363 4:2465360 5:47054 6:218
+class 424: max nullity 7 (pattern 3826d47ba), 2.0s; histogram 2:38741636 3:25849946 4:2469781 5:47273 6:227 7:1
+class 425: max nullity 6 (pattern c781890c4), 2.0s; histogram 2:38739270 3:25856296 4:2466230 5:46855 6:213
+class 426: max nullity 7 (pattern 69369ad70), 2.0s; histogram 2:38745631 3:25852486 4:2463051 5:47491 6:204 7:1
+class 427: max nullity 6 (pattern 942016a06), 2.0s; histogram 2:38746901 3:25847868 4:2466890 5:46975 6:230
+class 428: max nullity 7 (pattern 7c091c9ac), 2.0s; histogram 2:38745126 3:25849387 4:2467017 5:47155 6:178 7:1
+class 429: max nullity 7 (pattern bb6079788), 2.0s; histogram 2:38752387 3:25846568 4:2463033 5:46677 6:197 7:2
+class 430: max nullity 7 (pattern 64a5c6aea), 2.0s; histogram 2:38753072 3:25843499 4:2464926 5:47170 6:194 7:3
+class 431: max nullity 6 (pattern a8c1e676c), 2.0s; histogram 2:38757559 3:25840248 4:2463516 5:47324 6:217
+class 432: max nullity 6 (pattern 4e005502c), 2.0s; histogram 2:38744546 3:25848372 4:2468291 5:47437 6:218
+class 433: max nullity 7 (pattern f388895fe), 2.0s; histogram 2:38742091 3:25854303 4:2465038 5:47210 6:220 7:2
+class 434: max nullity 6 (pattern 242056316), 2.0s; histogram 2:38750178 3:25846260 4:2464770 5:47442 6:214
+class 435: max nullity 6 (pattern c8812462a), 2.0s; histogram 2:38750174 3:25847992 4:2463428 5:47060 6:210
+class 436: max nullity 7 (pattern 651bb038c), 2.0s; histogram 2:38738189 3:25857076 4:2466232 5:47138 6:227 7:2
+class 437: max nullity 6 (pattern b160387ca), 2.0s; histogram 2:38742250 3:25856154 4:2463489 5:46762 6:209
+class 438: max nullity 6 (pattern 3fa1238cc), 2.0s; histogram 2:38748136 3:25846181 4:2467230 5:47096 6:221
+class 439: max nullity 7 (pattern 994230efe), 2.0s; histogram 2:38754720 3:25844212 4:2462399 5:47336 6:196 7:1
+class 440: max nullity 7 (pattern 5ad32fea4), 2.0s; histogram 2:38747203 3:25848568 4:2465780 5:47119 6:191 7:3
+class 441: max nullity 6 (pattern 9120d0580), 2.0s; histogram 2:38753298 3:25843748 4:2464525 5:47109 6:184
+class 442: max nullity 7 (pattern 42199dd68), 2.0s; histogram 2:38749853 3:25846242 4:2465371 5:47171 6:226 7:1
+class 443: max nullity 6 (pattern 9b20594a4), 2.0s; histogram 2:38753506 3:25845554 4:2462336 5:47262 6:206
+class 444: max nullity 6 (pattern 4562b2376), 2.2s; histogram 2:38750208 3:25846704 4:2464868 5:46875 6:209
+class 445: max nullity 6 (pattern 9d8102032), 2.0s; histogram 2:38751459 3:25844013 4:2466171 5:46984 6:237
+class 446: max nullity 7 (pattern 3099b5f4), 2.0s; histogram 2:38750680 3:25846845 4:2463932 5:47189 6:216 7:2
+class 447: max nullity 7 (pattern 842ff4356), 2.0s; histogram 2:38758457 3:25837529 4:2465761 5:46893 6:222 7:2
+class 448: max nullity 6 (pattern 2620bc49a), 2.0s; histogram 2:38732104 3:25860277 4:2469135 5:47156 6:192
+class 449: max nullity 6 (pattern 838002888), 2.0s; histogram 2:38746635 3:25849468 4:2465447 5:47077 6:237
+class 450: max nullity 7 (pattern 4d9d21522), 2.0s; histogram 2:38747735 3:25848016 4:2466163 5:46733 6:216 7:1
+class 451: max nullity 7 (pattern d0ca4f262), 2.0s; histogram 2:38752025 3:25845105 4:2464353 5:47174 6:206 7:1
+class 452: max nullity 6 (pattern 26096a12), 1.9s; histogram 2:38754379 3:25839466 4:2467773 5:47026 6:220
+class 453: max nullity 6 (pattern f000558ec), 2.0s; histogram 2:38747659 3:25848230 4:2465171 5:47592 6:212
+class 454: max nullity 7 (pattern 5b093a178), 2.0s; histogram 2:38743870 3:25852151 4:2465409 5:47212 6:220 7:2
+class 455: max nullity 7 (pattern ee8eacd80), 2.0s; histogram 2:38752152 3:25844116 4:2464996 5:47388 6:211 7:1
+class 456: max nullity 7 (pattern 63c56a07e), 2.0s; histogram 2:38735237 3:25858765 4:2467265 5:47384 6:211 7:2
+class 457: max nullity 7 (pattern a7b4e0452), 2.0s; histogram 2:38746363 3:25850346 4:2464738 5:47174 6:242 7:1
+class 458: max nullity 7 (pattern 737e5a890), 2.0s; histogram 2:38741606 3:25853231 4:2466907 5:46899 6:220 7:1
+class 459: max nullity 6 (pattern 9600fecae), 2.0s; histogram 2:38741553 3:25853852 4:2466034 5:47224 6:201
+class 460: max nullity 6 (pattern 39605bba0), 2.0s; histogram 2:38746806 3:25849120 4:2465636 5:47104 6:198
+class 461: max nullity 7 (pattern abad8abe2), 2.0s; histogram 2:38749831 3:25844260 4:2467696 5:46888 6:188 7:1
+class 462: max nullity 6 (pattern 346017eac), 1.9s; histogram 2:38752238 3:25844623 4:2464744 5:47034 6:225
+class 463: max nullity 7 (pattern 88a30f15c), 2.0s; histogram 2:38756017 3:25839946 4:2465528 5:47180 6:192 7:1
+class 464: max nullity 6 (pattern 434098ba4), 2.0s; histogram 2:38740894 3:25853535 4:2466993 5:47197 6:245
+class 465: max nullity 7 (pattern a50fdb732), 2.0s; histogram 2:38748276 3:25846788 4:2466337 5:47244 6:217 7:2
+class 466: max nullity 6 (pattern 24c107d1e), 2.0s; histogram 2:38751365 3:25845315 4:2464525 5:47459 6:200
+class 467: max nullity 6 (pattern a0e00533c), 2.0s; histogram 2:38747387 3:25848171 4:2466098 5:46979 6:229
+class 468: max nullity 6 (pattern 472018f36), 2.0s; histogram 2:38753019 3:25843746 4:2464972 5:46910 6:217
+class 469: max nullity 6 (pattern 90201f1f8), 2.0s; histogram 2:38750821 3:25842558 4:2467801 5:47482 6:202
+class 470: max nullity 7 (pattern 651e9b7a0), 2.0s; histogram 2:38756249 3:25838416 4:2466689 5:47300 6:209 7:1
+class 471: max nullity 7 (pattern e7cdc0502), 2.0s; histogram 2:38754973 3:25842739 4:2463646 5:47302 6:203 7:1
+class 472: max nullity 6 (pattern 6a40948d6), 1.9s; histogram 2:38747278 3:25848197 4:2465802 5:47368 6:219
+class 473: max nullity 6 (pattern ca40362cc), 1.9s; histogram 2:38747482 3:25847763 4:2466066 5:47328 6:225
+class 474: max nullity 7 (pattern 309d01c6), 1.9s; histogram 2:38748792 3:25846971 4:2465800 5:47087 6:213 7:1
+class 475: max nullity 6 (pattern f3c06211a), 1.8s; histogram 2:38757125 3:25842582 4:2461605 5:47337 6:215
+class 476: max nullity 7 (pattern 39aea9f2), 1.8s; histogram 2:38745428 3:25852381 4:2463700 5:47113 6:241 7:1
+class 477: max nullity 7 (pattern a58d0bf62), 1.8s; histogram 2:38756958 3:25840083 4:2464482 5:47150 6:190 7:1
+class 478: max nullity 6 (pattern c609de7e), 1.8s; histogram 2:38739502 3:25858567 4:2463379 5:47199 6:217
+class 479: max nullity 6 (pattern 83c0201f6), 1.8s; histogram 2:38762547 3:25833373 4:2465481 5:47238 6:225
+class 480: max nullity 6 (pattern 678008a96), 1.8s; histogram 2:38746237 3:25849393 4:2465572 5:47424 6:238
+class 481: max nullity 6 (pattern c3c040c2e), 1.8s; histogram 2:38745745 3:25850571 4:2465488 5:46827 6:233
+class 482: max nullity 7 (pattern 254f7189e), 1.8s; histogram 2:38746505 3:25851725 4:2463345 5:47070 6:218 7:1
+class 483: max nullity 7 (pattern d4b20fae2), 1.8s; histogram 2:38755385 3:25841493 4:2464903 5:46859 6:222 7:2
+class 484: max nullity 7 (pattern 4e74d6334), 1.8s; histogram 2:38755150 3:25842729 4:2463754 5:47019 6:211 7:1
+class 485: max nullity 6 (pattern b9603bfca), 1.8s; histogram 2:38754384 3:25845635 4:2461542 5:47113 6:190
+class 486: max nullity 6 (pattern 18c06777c), 1.8s; histogram 2:38755875 3:25841293 4:2464387 5:47090 6:219
+class 487: max nullity 6 (pattern 8f0010b3c), 1.8s; histogram 2:38761099 3:25838114 4:2462663 5:46770 6:218
+class 488: max nullity 6 (pattern 7c215799c), 1.8s; histogram 2:38741483 3:25851410 4:2468695 5:47098 6:178
+class 489: max nullity 6 (pattern 968066a8a), 1.8s; histogram 2:38751649 3:25845764 4:2464158 5:47080 6:213
+class 490: max nullity 6 (pattern 37435a2b4), 1.8s; histogram 2:38750410 3:25847092 4:2464034 5:47120 6:208
+class 491: max nullity 7 (pattern 860ede0ee), 1.8s; histogram 2:38746723 3:25848004 4:2466642 5:47278 6:216 7:1
+class 492: max nullity 6 (pattern 7f20b2126), 1.8s; histogram 2:38750343 3:25846114 4:2464955 5:47235 6:217
+class 493: max nullity 6 (pattern bb60785a2), 1.8s; histogram 2:38750067 3:25850713 4:2460972 5:46897 6:215
+class 494: max nullity 7 (pattern 2fb8e89e6), 1.8s; histogram 2:38762051 3:25839284 4:2460509 5:46823 6:196 7:1
+class 495: max nullity 7 (pattern d81d3fd38), 1.8s; histogram 2:38759279 3:25841162 4:2461013 5:47185 6:221 7:4
+class 496: max nullity 7 (pattern 6df0630bc), 1.8s; histogram 2:38746540 3:25847614 4:2467560 5:46940 6:209 7:1
+class 497: max nullity 6 (pattern 95003bbea), 1.8s; histogram 2:38755324 3:25840123 4:2466338 5:46852 6:227
+class 498: max nullity 7 (pattern 580d37cea), 1.8s; histogram 2:38749985 3:25847426 4:2464233 5:46999 6:219 7:2
+class 499: max nullity 7 (pattern e84f37690), 1.8s; histogram 2:38752285 3:25842826 4:2466802 5:46737 6:213 7:1
+class 500: max nullity 7 (pattern 7ea204acc), 1.8s; histogram 2:38743929 3:25850913 4:2466552 5:47224 6:245 7:1
+class 501: max nullity 7 (pattern c9a68bebc), 1.8s; histogram 2:38755171 3:25842067 4:2464618 5:46775 6:231 7:2
+class 502: max nullity 6 (pattern 3560193ec), 1.8s; histogram 2:38752019 3:25844891 4:2464837 5:46899 6:218
+class 503: max nullity 6 (pattern baa0e6c4e), 1.9s; histogram 2:38759511 3:25838384 4:2463469 5:47294 6:206
+class 504: max nullity 6 (pattern 294111eda), 1.8s; histogram 2:38749192 3:25847212 4:2465296 5:46954 6:210
+class 505: max nullity 6 (pattern 87e060968), 1.8s; histogram 2:38752101 3:25845375 4:2463848 5:47302 6:238
+class 506: max nullity 6 (pattern 78e04deb2), 1.8s; histogram 2:38757657 3:25838605 4:2465405 5:46981 6:216
+class 507: max nullity 7 (pattern 94295f18c), 1.8s; histogram 2:38754201 3:25844613 4:2462736 5:47116 6:196 7:2
+class 508: max nullity 7 (pattern 3cb22fa20), 1.8s; histogram 2:38747227 3:25851475 4:2462745 5:47204 6:212 7:1
+class 509: max nullity 7 (pattern cba4c8cfe), 1.8s; histogram 2:38753429 3:25845793 4:2462204 5:47232 6:204 7:2
+class 510: max nullity 6 (pattern 77a0283a0), 1.8s; histogram 2:38754929 3:25845446 4:2460966 5:47294 6:229
+class 511: max nullity 7 (pattern cbd6804fa), 1.8s; histogram 2:38757002 3:25843011 4:2461286 5:47364 6:200 7:1
+RESULT classes=512 patterns=34359738368 max_nullity=7 seconds=983 histogram 2:19836371585 3:13235805333 4:1263281751 5:24168873 6:110520 7:306

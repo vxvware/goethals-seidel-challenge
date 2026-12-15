@@ -1,0 +1,1 @@
+RESULT n=73 pairs=2801 systems=22408 verdicts={'T': 13662, 'C': 8644, 'I': 102} consistent_nullity={2: 6354, 3: 2186, 4: 103, 5: 1} engine_candidates=11146 mismatches=0

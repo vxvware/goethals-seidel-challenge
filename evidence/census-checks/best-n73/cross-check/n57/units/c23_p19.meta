@@ -1,0 +1,18 @@
+n 57
+H 28
+qb 6
+class 23
+piece 19
+pieces 64
+nhalf 134217728
+ncomb 8
+maxfree 20
+k 20
+seed 7
+nforce 1
+rho 0 8000001
+rho 1 4000004
+rho 2 2000010
+rho 3 1000040
+rho 4 800100
+rho 5 400400

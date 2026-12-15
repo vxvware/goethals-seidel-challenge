@@ -1,0 +1,85 @@
+== n=73 unit class 0 piece 0 08:27:17
+COUNTERS identical:  pairs (A, D) past the index: 13244741, past the 256-level test: 8496258 (0.76 per D row, 2.26e-07 of all pairs)  patterns 67970064, past the consistency table 26798948 (39.43%), consistent systems 26476546 (38.953%), candidates verified 33992953 
+RESULT pairs_exact=7937669 engine_pairs=8496258 common=7937669 missing_from_engine=0 engine_extra=558589 extra_max_excess=1.1422 min_margin=-2.239655e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=2801 systems=22408 verdicts={'T': 13662, 'C': 8644, 'I': 102} consistent_nullity={2: 6354, 3: 2186, 4: 103, 5: 1} engine_candidates=11146 mismatches=0
+== n=73 unit class 364 piece 289 08:29:49
+COUNTERS identical:  pairs (A, D) past the index: 0, past the 256-level test: 0 (0 per D row, 0 of all pairs)  patterns 0, past the consistency table 0 (0.00%), consistent systems 0 (0.000%), candidates verified 0 
+RESULT pairs_exact=0 engine_pairs=0 common=0 missing_from_engine=0 engine_extra=0 extra_max_excess=0.0000 min_margin=0.000000e+00 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=0 systems=0 verdicts={} consistent_nullity={} engine_candidates=0 mismatches=0
+== n=73 unit class 123 piece 46 08:31:17
+COUNTERS identical:  pairs (A, D) past the index: 0, past the 256-level test: 0 (0 per D row, 0 of all pairs)  patterns 0, past the consistency table 0 (0.00%), consistent systems 0 (0.000%), candidates verified 0 
+RESULT pairs_exact=0 engine_pairs=0 common=0 missing_from_engine=0 engine_extra=0 extra_max_excess=0.0000 min_margin=0.000000e+00 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=0 systems=0 verdicts={} consistent_nullity={} engine_candidates=0 mismatches=0
+== n=73 unit class 496 piece 254 08:32:31
+COUNTERS identical:  pairs (A, D) past the index: 89457854, past the 256-level test: 58985612 (5.28 per D row, 1.21e-06 of all pairs)  patterns 471884896, past the consistency table 186086613 (39.43%), consistent systems 183855082 (38.962%), candidates verified 235949207 
+RESULT pairs_exact=55360352 engine_pairs=58985612 common=55360352 missing_from_engine=0 engine_extra=3625260 extra_max_excess=1.1436 min_margin=-9.004095e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=19593 systems=156744 verdicts={'T': 95180, 'C': 60860, 'I': 704} consistent_nullity={2: 45225, 3: 14913, 4: 714, 5: 8} engine_candidates=77971 mismatches=0
+== n=73 unit class 274 piece 111 08:41:04
+COUNTERS identical:  pairs (A, D) past the index: 96553730, past the 256-level test: 63653533 (5.69 per D row, 1.23e-06 of all pairs)  patterns 509228264, past the consistency table 200788859 (39.43%), consistent systems 198376314 (38.956%), candidates verified 254617014 
+RESULT pairs_exact=59739962 engine_pairs=63653533 common=59739962 missing_from_engine=0 engine_extra=3913571 extra_max_excess=1.1441 min_margin=-9.082149e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=21168 systems=169344 verdicts={'T': 102509, 'C': 66057, 'I': 778} consistent_nullity={2: 49094, 3: 16226, 4: 730, 5: 7} engine_candidates=84522 mismatches=0
+== n=73 unit class 337 piece 541 08:50:32
+COUNTERS identical:  pairs (A, D) past the index: 32064209, past the 256-level test: 20604123 (1.84 per D row, 5.49e-07 of all pairs)  patterns 164832984, past the consistency table 65001819 (39.43%), consistent systems 64221389 (38.961%), candidates verified 82416304 
+RESULT pairs_exact=19265092 engine_pairs=20604123 common=19265092 missing_from_engine=0 engine_extra=1339031 extra_max_excess=1.1437 min_margin=-4.523376e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=7021 systems=56168 verdicts={'T': 33821, 'C': 22082, 'I': 265} consistent_nullity={2: 16404, 3: 5401, 4: 276, 5: 1} engine_candidates=28318 mismatches=0
+== n=73 unit class 137 piece 421 08:55:53
+COUNTERS identical:  pairs (A, D) past the index: 60410031, past the 256-level test: 39673066 (3.55 per D row, 8.37e-07 of all pairs)  patterns 317384528, past the consistency table 125137125 (39.43%), consistent systems 123635366 (38.954%), candidates verified 158680509 
+RESULT pairs_exact=37194388 engine_pairs=39673066 common=37194388 missing_from_engine=0 engine_extra=2478678 extra_max_excess=1.1443 min_margin=-8.479974e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=13263 systems=106104 verdicts={'T': 64362, 'C': 41204, 'I': 538} consistent_nullity={2: 30531, 3: 10142, 4: 524, 5: 7} engine_candidates=52967 mismatches=0
+== n=73 unit class 236 piece 493 09:02:55
+COUNTERS identical:  pairs (A, D) past the index: 0, past the 256-level test: 0 (0 per D row, 0 of all pairs)  patterns 0, past the consistency table 0 (0.00%), consistent systems 0 (0.000%), candidates verified 0 
+RESULT pairs_exact=0 engine_pairs=0 common=0 missing_from_engine=0 engine_extra=0 extra_max_excess=0.0000 min_margin=0.000000e+00 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=0 systems=0 verdicts={} consistent_nullity={} engine_candidates=0 mismatches=0
+== n=73 unit class 67 piece 152 09:04:23
+COUNTERS identical:  pairs (A, D) past the index: 0, past the 256-level test: 0 (0 per D row, 0 of all pairs)  patterns 0, past the consistency table 0 (0.00%), consistent systems 0 (0.000%), candidates verified 0 
+RESULT pairs_exact=0 engine_pairs=0 common=0 missing_from_engine=0 engine_extra=0 extra_max_excess=0.0000 min_margin=0.000000e+00 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=0 systems=0 verdicts={} consistent_nullity={} engine_candidates=0 mismatches=0
+== n=73 unit class 264 piece 459 09:05:43
+COUNTERS identical:  pairs (A, D) past the index: 0, past the 256-level test: 0 (0 per D row, 0 of all pairs)  patterns 0, past the consistency table 0 (0.00%), consistent systems 0 (0.000%), candidates verified 0 
+RESULT pairs_exact=0 engine_pairs=0 common=0 missing_from_engine=0 engine_extra=0 extra_max_excess=0.0000 min_margin=0.000000e+00 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=0 systems=0 verdicts={} consistent_nullity={} engine_candidates=0 mismatches=0
+== n=73 unit class 95 piece 336 09:07:16
+COUNTERS identical:  pairs (A, D) past the index: 109237533, past the 256-level test: 48931222 (4.38 per D row, 8.94e-07 of all pairs)  patterns 391449776, past the consistency table 154358934 (39.43%), consistent systems 152508277 (38.960%), candidates verified 195703530 
+RESULT pairs_exact=45901320 engine_pairs=48931222 common=45901320 missing_from_engine=0 engine_extra=3029902 extra_max_excess=1.1438 min_margin=-8.380548e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=16411 systems=131288 verdicts={'T': 79454, 'C': 51205, 'I': 629} consistent_nullity={2: 38101, 3: 12466, 4: 632, 5: 6} engine_candidates=65609 mismatches=0
+== n=73 unit class 288 piece 256 09:15:49
+COUNTERS identical:  pairs (A, D) past the index: 151584611, past the 256-level test: 68007834 (6.08 per D row, 1.24e-06 of all pairs)  patterns 544062672, past the consistency table 214490218 (39.42%), consistent systems 211907472 (38.949%), candidates verified 272004396 
+RESULT pairs_exact=63825605 engine_pairs=68007834 common=63825605 missing_from_engine=0 engine_extra=4182229 extra_max_excess=1.1443 min_margin=-9.364966e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=22755 systems=182040 verdicts={'T': 110412, 'C': 70803, 'I': 825} consistent_nullity={2: 52437, 3: 17509, 4: 847, 5: 10} engine_candidates=90923 mismatches=0
+== n=73 unit class 489 piece 477 09:28:45
+COUNTERS identical:  pairs (A, D) past the index: 77086909, past the 256-level test: 50766543 (4.54 per D row, 1.01e-06 of all pairs)  patterns 406132344, past the consistency table 160175566 (39.44%), consistent systems 158256922 (38.967%), candidates verified 203068329 
+RESULT pairs_exact=47634764 engine_pairs=50766543 common=47634764 missing_from_engine=0 engine_extra=3131779 extra_max_excess=1.1441 min_margin=-9.648752e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=16787 systems=134296 verdicts={'T': 81139, 'C': 52492, 'I': 665} consistent_nullity={2: 38924, 3: 12945, 4: 620, 5: 3} engine_candidates=67318 mismatches=0
+== n=73 unit class 149 piece 300 09:38:52
+COUNTERS identical:  pairs (A, D) past the index: 96775021, past the 256-level test: 63915680 (5.72 per D row, 1.19e-06 of all pairs)  patterns 511325440, past the consistency table 201627054 (39.43%), consistent systems 199208924 (38.959%), candidates verified 255665649 
+RESULT pairs_exact=60004347 engine_pairs=63915680 common=60004347 missing_from_engine=0 engine_extra=3911333 extra_max_excess=1.1436 min_margin=-7.987472e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=21398 systems=171184 verdicts={'T': 103482, 'C': 66897, 'I': 805} consistent_nullity={2: 49644, 3: 16503, 4: 740, 5: 10} engine_candidates=85690 mismatches=0
+== n=73 unit class 57 piece 455 09:50:49
+COUNTERS identical:  pairs (A, D) past the index: 111567820, past the 256-level test: 50048775 (4.48 per D row, 8.68e-07 of all pairs)  patterns 400390200, past the consistency table 157878198 (39.43%), consistent systems 155985222 (38.958%), candidates verified 200186712 
+RESULT pairs_exact=46959720 engine_pairs=50048775 common=46959720 missing_from_engine=0 engine_extra=3089055 extra_max_excess=1.1440 min_margin=-8.697642e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=16550 systems=132400 verdicts={'T': 80195, 'C': 51622, 'I': 583} consistent_nullity={2: 38376, 3: 12609, 4: 630, 5: 7} engine_candidates=66170 mismatches=0
+== n=73 unit class 263 piece 482 09:59:46
+COUNTERS identical:  pairs (A, D) past the index: 66076455, past the 256-level test: 43299207 (3.87 per D row, 8.74e-07 of all pairs)  patterns 346393656, past the consistency table 136595892 (39.43%), consistent systems 134957371 (38.961%), candidates verified 173197734 
+RESULT pairs_exact=40603598 engine_pairs=43299207 common=40603598 missing_from_engine=0 engine_extra=2695609 extra_max_excess=1.1441 min_margin=-3.772212e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=14440 systems=115520 verdicts={'T': 69930, 'C': 45064, 'I': 526} consistent_nullity={2: 33427, 3: 11140, 4: 491, 5: 6} engine_candidates=57719 mismatches=0
+== n=73 unit class 502 piece 164 10:08:00
+COUNTERS identical:  pairs (A, D) past the index: 112434621, past the 256-level test: 50319229 (4.5 per D row, 9.1e-07 of all pairs)  patterns 402553832, past the consistency table 158743534 (39.43%), consistent systems 156843837 (38.962%), candidates verified 201267034 
+RESULT pairs_exact=47216211 engine_pairs=50319229 common=47216211 missing_from_engine=0 engine_extra=3103018 extra_max_excess=1.1441 min_margin=-6.447823e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=16583 systems=132664 verdicts={'T': 80501, 'C': 51527, 'I': 636} consistent_nullity={2: 37914, 3: 13002, 4: 605, 5: 6} engine_candidates=66386 mismatches=0
+== n=73 unit class 280 piece 180 10:17:23
+COUNTERS identical:  pairs (A, D) past the index: 33565828, past the 256-level test: 28084689 (2.51 per D row, 1.29e-06 of all pairs)  patterns 224677512, past the consistency table 88580552 (39.43%), consistent systems 87518067 (38.953%), candidates verified 112322921 
+RESULT pairs_exact=26311140 engine_pairs=28084689 common=26311140 missing_from_engine=0 engine_extra=1773549 extra_max_excess=1.1439 min_margin=-6.166688e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=9325 systems=74600 verdicts={'T': 45256, 'C': 28975, 'I': 369} consistent_nullity={2: 21446, 3: 7187, 4: 341, 5: 1} engine_candidates=37192 mismatches=0
+== n=73 unit class 461 piece 481 10:23:02
+COUNTERS identical:  pairs (A, D) past the index: 90016892, past the 256-level test: 59446740 (5.32 per D row, 1.3e-06 of all pairs)  patterns 475573920, past the consistency table 187535371 (39.43%), consistent systems 185284933 (38.960%), candidates verified 237765661 
+RESULT pairs_exact=55802520 engine_pairs=59446740 common=55802520 missing_from_engine=0 engine_extra=3644220 extra_max_excess=1.1441 min_margin=-8.133832e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=19846 systems=158768 verdicts={'T': 96111, 'C': 61877, 'I': 780} consistent_nullity={2: 45842, 3: 15274, 4: 757, 5: 4} engine_candidates=79450 mismatches=0
+== n=73 unit class 150 piece 268 10:32:00
+COUNTERS identical:  pairs (A, D) past the index: 60593292, past the 256-level test: 39608502 (3.54 per D row, 7.65e-07 of all pairs)  patterns 316868016, past the consistency table 124968985 (39.44%), consistent systems 123470928 (38.966%), candidates verified 158462360 
+RESULT pairs_exact=37128283 engine_pairs=39608502 common=37128283 missing_from_engine=0 engine_extra=2480219 extra_max_excess=1.1438 min_margin=-9.560029e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=13182 systems=105456 verdicts={'T': 63809, 'C': 41104, 'I': 543} consistent_nullity={2: 30397, 3: 10222, 4: 482, 5: 3} engine_candidates=52793 mismatches=0
+== n=73 unit class 31 piece 464 10:41:31
+COUNTERS identical:  pairs (A, D) past the index: 86432863, past the 256-level test: 56992286 (5.1 per D row, 1.26e-06 of all pairs)  patterns 455938288, past the consistency table 179788321 (39.43%), consistent systems 177633217 (38.960%), candidates verified 227954476 
+RESULT pairs_exact=53484482 engine_pairs=56992286 common=53484482 missing_from_engine=0 engine_extra=3507804 extra_max_excess=1.1442 min_margin=-9.598517e-07 d_ties=0 pass_with_tie=0
+RESULT n=73 pairs=19056 systems=152448 verdicts={'T': 92143, 'C': 59549, 'I': 756} consistent_nullity={2: 44215, 3: 14608, 4: 720, 5: 6} engine_candidates=76359 mismatches=0
+ALL DONE 10:51:12

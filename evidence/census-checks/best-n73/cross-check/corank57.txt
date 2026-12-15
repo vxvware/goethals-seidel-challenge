@@ -1,0 +1,66 @@
+n=57 m=28 q=6: 2097152 patterns per class (t_1 = 0), 64 classes to scan
+class 0: max nullity 7 (pattern 920120), 0.0s; histogram 2:1144564 3:847885 4:101083 5:3477 6:135 7:8
+class 1: max nullity 7 (pattern b857372), 0.0s; histogram 2:1148734 3:844735 4:100144 5:3399 6:135 7:5
+class 2: max nullity 8 (pattern 3c735de), 0.1s; histogram 2:1148078 3:844482 4:100916 5:3519 6:146 7:10 8:1
+class 3: max nullity 7 (pattern fc03ff8), 0.0s; histogram 2:1150744 3:843349 4:99326 5:3580 6:140 7:13
+class 4: max nullity 7 (pattern 7759cee), 0.0s; histogram 2:1147063 3:846835 4:99709 5:3404 6:135 7:6
+class 5: max nullity 7 (pattern c63e6be), 0.0s; histogram 2:1149672 3:844389 4:99652 5:3288 6:141 7:10
+class 6: max nullity 8 (pattern 7835142), 0.0s; histogram 2:1150493 3:843621 4:99310 5:3580 6:141 7:6 8:1
+class 7: max nullity 7 (pattern c30e230), 0.0s; histogram 2:1152091 3:842045 4:99436 5:3415 6:156 7:9
+class 8: max nullity 7 (pattern 1501488), 0.0s; histogram 2:1147987 3:844962 4:100718 5:3352 6:123 7:10
+class 9: max nullity 8 (pattern e4726fe), 0.0s; histogram 2:1149940 3:844041 4:99664 5:3371 6:128 7:7 8:1
+class 10: max nullity 7 (pattern 1011806), 0.0s; histogram 2:1149895 3:844099 4:99596 5:3430 6:127 7:5
+class 11: max nullity 7 (pattern d121a00), 0.0s; histogram 2:1152886 3:842146 4:98420 5:3549 6:141 7:10
+class 12: max nullity 7 (pattern 2950942), 0.0s; histogram 2:1148658 3:844938 4:99984 5:3423 6:139 7:10
+class 13: max nullity 7 (pattern a930362), 0.0s; histogram 2:1151436 3:843206 4:98918 5:3451 6:131 7:10
+class 14: max nullity 7 (pattern 5803930), 0.0s; histogram 2:1153654 3:840823 4:99016 5:3507 6:143 7:9
+class 15: max nullity 7 (pattern a378a46), 0.0s; histogram 2:1153959 3:840790 4:98802 5:3455 6:140 7:6
+class 16: max nullity 7 (pattern 4800024), 0.0s; histogram 2:1149426 3:844053 4:99885 5:3598 6:181 7:9
+class 17: max nullity 7 (pattern 8a28200), 0.0s; histogram 2:1150743 3:842650 4:100143 5:3491 6:117 7:8
+class 18: max nullity 7 (pattern 804824), 0.0s; histogram 2:1150497 3:843916 4:99026 5:3527 6:178 7:8
+class 19: max nullity 7 (pattern c834a02), 0.0s; histogram 2:1153122 3:842225 4:98115 5:3541 6:144 7:5
+class 20: max nullity 7 (pattern 3821040), 0.0s; histogram 2:1150035 3:844148 4:99391 5:3455 6:119 7:4
+class 21: max nullity 7 (pattern c71e79e), 0.0s; histogram 2:1152319 3:841813 4:99413 5:3480 6:120 7:7
+class 22: max nullity 8 (pattern 422dbc), 0.0s; histogram 2:1153687 3:840610 4:99209 5:3493 6:145 7:7 8:1
+class 23: max nullity 7 (pattern b219b66), 0.0s; histogram 2:1153974 3:841024 4:98516 5:3508 6:126 7:4
+class 24: max nullity 7 (pattern 1209900), 0.0s; histogram 2:1150447 3:843501 4:99640 5:3437 6:123 7:4
+class 25: max nullity 8 (pattern a76a7f8), 0.0s; histogram 2:1152271 3:842461 4:98825 5:3464 6:122 7:8 8:1
+class 26: max nullity 7 (pattern 6d364da), 0.0s; histogram 2:1153390 3:841309 4:98876 5:3429 6:144 7:4
+class 27: max nullity 7 (pattern 9d51eae), 0.0s; histogram 2:1155109 3:840156 4:98258 5:3502 6:122 7:5
+class 28: max nullity 7 (pattern 2b0c040), 0.0s; histogram 2:1152658 3:841664 4:99181 5:3511 6:130 7:8
+class 29: max nullity 7 (pattern e318b46), 0.0s; histogram 2:1154519 3:840497 4:98423 5:3580 6:123 7:10
+class 30: max nullity 7 (pattern 1c07cbc), 0.0s; histogram 2:1154710 3:840934 4:97734 5:3613 6:150 7:11
+class 31: max nullity 7 (pattern e114b42), 0.0s; histogram 2:1155998 3:840066 4:97422 5:3517 6:139 7:10
+class 32: max nullity 7 (pattern 7153cf6), 0.1s; histogram 2:1147695 3:845043 4:100963 5:3322 6:124 7:5
+class 33: max nullity 7 (pattern c420a0c), 0.1s; histogram 2:1149468 3:844755 4:99353 5:3449 6:119 7:8
+class 34: max nullity 7 (pattern 3003cd4), 0.0s; histogram 2:1150045 3:843694 4:99718 5:3562 6:123 7:10
+class 35: max nullity 7 (pattern 8e4cb0c), 0.1s; histogram 2:1151764 3:842480 4:99233 5:3539 6:131 7:5
+class 36: max nullity 7 (pattern 49365b6), 0.1s; histogram 2:1149238 3:845172 4:99183 5:3430 6:122 7:7
+class 37: max nullity 7 (pattern 8912f92), 0.1s; histogram 2:1152639 3:842337 4:98693 5:3349 6:129 7:5
+class 38: max nullity 7 (pattern 755506a), 0.1s; histogram 2:1153534 3:841150 4:98846 5:3496 6:120 7:6
+class 39: max nullity 8 (pattern 81266b4), 0.1s; histogram 2:1155135 3:840361 4:98059 5:3453 6:136 7:7 8:1
+class 40: max nullity 7 (pattern 1015482), 0.1s; histogram 2:1150081 3:844260 4:99271 5:3405 6:124 7:11
+class 41: max nullity 7 (pattern a912fd2), 0.1s; histogram 2:1152038 3:842733 4:98880 5:3349 6:147 7:5
+class 42: max nullity 7 (pattern 555502a), 0.1s; histogram 2:1152297 3:842225 4:99048 5:3451 6:127 7:4
+class 43: max nullity 7 (pattern d70d228), 0.0s; histogram 2:1154256 3:840889 4:98440 5:3427 6:132 7:8
+class 44: max nullity 8 (pattern 6c1016e), 0.0s; histogram 2:1152063 3:842907 4:98726 5:3306 6:141 7:8 8:1
+class 45: max nullity 7 (pattern d34beb4), 0.0s; histogram 2:1153267 3:841523 4:98809 5:3409 6:134 7:10
+class 46: max nullity 7 (pattern 29005c4), 0.0s; histogram 2:1153881 3:841525 4:98136 5:3482 6:116 7:12
+class 47: max nullity 7 (pattern d9037b0), 0.1s; histogram 2:1156534 3:839073 4:97931 5:3485 6:120 7:9
+class 48: max nullity 7 (pattern 4b5c486), 0.1s; histogram 2:1149716 3:843955 4:99794 5:3538 6:138 7:11
+class 49: max nullity 8 (pattern 8b28ea0), 0.1s; histogram 2:1152869 3:841576 4:99047 5:3491 6:155 7:13 8:1
+class 50: max nullity 7 (pattern 3e1f87e), 0.1s; histogram 2:1153676 3:841170 4:98593 5:3575 6:134 7:4
+class 51: max nullity 7 (pattern 8804ea4), 0.1s; histogram 2:1154218 3:841279 4:97947 5:3533 6:165 7:10
+class 52: max nullity 7 (pattern 771916e), 0.1s; histogram 2:1153685 3:840580 4:99189 5:3553 6:137 7:8
+class 53: max nullity 7 (pattern b449b68), 0.1s; histogram 2:1153877 3:841524 4:98273 5:3364 6:105 7:9
+class 54: max nullity 7 (pattern 760d968), 0.1s; histogram 2:1153907 3:840659 4:98930 5:3489 6:157 7:10
+class 55: max nullity 7 (pattern 8c06a3c), 0.1s; histogram 2:1156051 3:839858 4:97656 5:3448 6:130 7:9
+class 56: max nullity 8 (pattern 652215c), 0.1s; histogram 2:1151923 3:842888 4:98718 5:3500 6:117 7:5 8:1
+class 57: max nullity 7 (pattern dc2520c), 0.1s; histogram 2:1153819 3:841251 4:98442 5:3494 6:138 7:8
+class 58: max nullity 7 (pattern 5911ca2), 0.1s; histogram 2:1154015 3:841151 4:98365 5:3474 6:138 7:9
+class 59: max nullity 7 (pattern d319782), 0.1s; histogram 2:1157046 3:838054 4:98304 5:3571 6:166 7:11
+class 60: max nullity 7 (pattern 6b1ace6), 0.1s; histogram 2:1155210 3:840085 4:98186 5:3506 6:157 7:8
+class 61: max nullity 7 (pattern da1b6b6), 0.1s; histogram 2:1155729 3:840106 4:97683 5:3468 6:157 7:9
+class 62: max nullity 7 (pattern 58074b0), 0.1s; histogram 2:1156551 3:839129 4:97811 5:3502 6:150 7:9
+class 63: max nullity 7 (pattern d8236b0), 0.1s; histogram 2:1157495 3:838654 4:97301 5:3564 6:121 7:17
+RESULT classes=64 patterns=134217728 max_nullity=8 seconds=3 histogram 2:73746481 3:53905419 4:6334279 5:222330 6:8694 7:516 8:9

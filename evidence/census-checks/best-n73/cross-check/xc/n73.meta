@@ -1,0 +1,23 @@
+n 73
+H 36
+qb 9
+class 0
+piece 0
+pieces 542
+nhalf 34359738368
+ncomb 8
+maxfree 20
+k 300
+seed 11
+nforce 0
+lo 0
+shift 26
+rho 0 800000001
+rho 1 400000004
+rho 2 200000010
+rho 3 100000040
+rho 4 80000100
+rho 5 40000400
+rho 6 20001000
+rho 7 10004000
+rho 8 8010000

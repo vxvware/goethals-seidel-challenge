@@ -1,0 +1,20 @@
+== corank n=57, all 64 classes 10:51:21
+RESULT classes=64 patterns=134217728 max_nullity=8 seconds=3 histogram 2:73746481 3:53905419 4:6334279 5:222330 6:8694 7:516 8:9
+== cross-check n=57 10:51:24
+n=57: 448158 distinct (pattern, engine nullity) pairs; joined 448158; disagreeing with the scan: 0; max engine nullity cf18b2e 6
+== cross-check n=73 10:51:30
+n=73: 87933 distinct (pattern, engine nullity) pairs; joined 87933; disagreeing with the scan: 0; max engine nullity 7ce0b0ffe 5
+== mutA on n=73 class 496 piece 254 10:51:50
+   DUMP: 58985603 pairs, 0 sampled pairs, 0 systems
+   pairs (A, D) past the index: 89457843, past the 256-level test: 58985603 (5.28 per D row, 1.21e-06 of all pairs)
+RESULT pairs_exact=55360352 engine_pairs=58985603 common=55360352 missing_from_engine=0 engine_extra=3625251 extra_max_excess=1.1436 min_margin=-9.004095e-07 d_ties=0 pass_with_tie=0
+== mutB on n=73 class 496 piece 254 10:56:30
+   DUMP: 58876557 pairs, 0 sampled pairs, 0 systems
+   pairs (A, D) past the index: 88968867, past the 256-level test: 58876557 (5.27 per D row, 1.21e-06 of all pairs)
+MISSING from the engine: a 783202af6 d f10a68ac (d ties 0)
+MISSING from the engine: a 784c82ad6 d f10a68ac (d ties 0)
+MISSING from the engine: a 7856022d6 d f10a68ac (d ties 0)
+MISSING from the engine: a 785900a5c d f10a68ac (d ties 0)
+== corank n=73, all 512 classes 11:01:07
+RESULT classes=512 patterns=34359738368 max_nullity=7 seconds=983 histogram 2:19836371585 3:13235805333 4:1263281751 5:24168873 6:110520 7:306
+POST DONE 11:17:31

@@ -1,0 +1,8 @@
+n=57 m=28: M1 corank 4, unit class 62 of 64, A piece 42 of 64 (half-codes [88080384, 90177536))
+A codes in the piece: 2097152; past the loose prefilter: 236696; A signatures seen: 1
+D rows in the list: 141954 (0 over the D ceiling 4n-3); with an A signature: 13762; with psd_d minimal at two frequencies within 1e-9: 0
+pairs of the unit tested: 122650623; passing the exact test: 1000149 (0 with a tied k*)
+smallest margin to the bounds among passing pairs: -8.526513e-14 (a a84da30, d 12d41b1)
+engine pairs: 1049794 (0 duplicated, 0 outside the unit, 0 of the rest not in the unit's class/signature)
+solutions whose (a, d) passes the exact test: 1 of 1
+RESULT pairs_exact=1000149 engine_pairs=1049794 common=1000149 missing_from_engine=0 engine_extra=49645 extra_max_excess=0.8886 min_margin=-8.526513e-14 d_ties=0 pass_with_tie=0

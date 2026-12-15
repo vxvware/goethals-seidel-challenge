@@ -1,0 +1,18 @@
+n=57: H=28, row sum of D 15, stage-1 corank 4 (16 signatures, 8 patterns per pair), 18 multipliers up to sign
+   D rows: d_0 = -1 with 10 entries -1 among d_1..d_H
+   D rows: 13123110 with the row sum, 2550573 under the ceiling, 141954 kept as orbit minima (read from $WORK/n57/dlist.bin)
+   stage-2 corank over 4096 random patterns: 2:54.3% 3:40.8% 4:4.6% 5:0.2% 6:0.0%
+   consistency table: 2 words per pattern, 64 classes of 32.0 MB
+   D rows with the signature of a skew row (R6): 13762 of 141954
+   UNIT of a census: class 26 of 64 A piece 46 of 64 (0-based)
+   DUMP to $WORK/n57/units/c26_p46: 1 pair in 20 sampled (seed 7), 1 forced
+   class 27 of 64: consistency table built in 0.3s
+   A piece 47 of 64: 298670 rows, 256 levels, 273.5 MB, built in 0.1s
+   DUMP: 1117779 pairs, 55991 sampled pairs, 447928 systems
+   A rows under the ceiling: 298670 of 134217728 (0.0022)
+   pairs (A, D) past the index: 1117779, past the 256-level test: 1117779 (7.87 per D row, 2.64e-05 of all pairs)
+   patterns 8942232, past the consistency table 3464516 (38.74%), consistent systems 3408927 (38.122%), candidates verified 4470259
+   thread-seconds: A table 0.13 (wall) | consistency table 0.30 (wall) | index scan 0.05 | test and solve 0.78; 700 ns per pair, 88 ns per pattern
+   nullity-capped systems: 0
+   peak RSS 	  319876 kB
+n=57: 1 solutions written (representatives, not classes), 0.72s
