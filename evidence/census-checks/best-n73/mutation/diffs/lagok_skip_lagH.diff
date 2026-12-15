@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (lagok_skip_lagH)
+@@ -1184,7 +1184,7 @@
+ }
+ static inline int lag_ok(cw a, cw v, cw c, const int *uD) {
+     const cw za = revH(a), zv = revH(v), zc = revH(c);
+-    for (int k = 1; k <= H; k++)
++    for (int k = 1; k < H; k++)
+         if (lagf(a, za, k) + lagf(v, zv, k) + lagf(c, zc, k) != 2 * (N - uD[k] - 3 * k)) return 0;
+     return 1;
+ }

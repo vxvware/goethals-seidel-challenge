@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (piece_gap)
+@@ -1837,7 +1837,7 @@
+             if (only_piece >= 0 && pc != only_piece) continue;
+             ATable T = {0};
+             double tb = wnow();
+-            atable_build(&T, nhalf * pc / pieces, nhalf * (pc + 1) / pieces, alist, probeA, mem_mb);
++            atable_build(&T, nhalf * pc / pieces, nhalf * (pc + 1) / pieces - 1, alist, probeA, mem_mb);
+             t_table += wnow() - tb;
+             if (first_beta) arows += T.n;
+             nlev_used = T.nlev;

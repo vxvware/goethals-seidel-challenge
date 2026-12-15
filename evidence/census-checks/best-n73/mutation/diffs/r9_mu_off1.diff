@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r9_mu_off1)
+@@ -1108,7 +1108,7 @@
+     int n;
+ } Batch;
+ static int HS_;                                  /* H - 2 */
+-static inline int msb_of(cw t) { return CWB - 1 - (CWB == 64 ? __builtin_clzll((uint64_t)t) : __builtin_clz((uint32_t)t)); }
++static inline int msb_of(cw t) { return CWB - 2 - (CWB == 64 ? __builtin_clzll((uint64_t)t) : __builtin_clz((uint32_t)t)); }
+ static inline void batch_fill(Batch *B, int l, const cw *lc, const cw *ck, cw bb, cw t, cw acode) {
+     const int hs = HS_, mu = msb_of(t);
+     for (int s = 0; s < hs; s++) B->col[s].w[l] = lc[s + 1] ^ ck[s + 1];

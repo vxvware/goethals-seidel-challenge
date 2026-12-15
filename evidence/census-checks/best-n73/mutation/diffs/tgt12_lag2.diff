@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (tgt12_lag2)
+@@ -1240,7 +1240,7 @@
+        only the few that need more work are visited again. */
+     int hit[VB / sizeof(cw)], nh = 0;
+     /* uA + uB + uC = n - uD at lags 1 and 2, in the packed form of dis12 */
+-    const int tgt12 = (N - 3 - uD[1]) + 256 * (N - 6 - uD[2]);
++    const int tgt12 = (N - 3 - uD[1]) + 256 * (N - 5 - uD[2]);
+     for (int l = 0; l < B->n; l++) {
+         const cw t = B->t[l], pl = B->p.w[l];
+         const int cons = (B->col[hs].w[l] & ~pl) == 0, uniq = cons & (popc(pl) == hs);

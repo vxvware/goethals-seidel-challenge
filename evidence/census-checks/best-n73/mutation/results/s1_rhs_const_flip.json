@@ -1,0 +1,146 @@
+{
+ "mid": "s1_rhs_const_flip",
+ "target": "stage 1",
+ "intent": "stage-1 right side of D without the constant 1 (tD = tmap(ud0) instead of tmap(not ud0))",
+ "dies": [
+  "unit73: a pattern is outside the class of its consistency table"
+ ],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_def:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_wide:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  }
+ },
+ "SO_caught": true,
+ "pl": {
+  "0": {
+   "rc": 0,
+   "planted": 40,
+   "recovered": 40,
+   "capped": 0,
+   "ok": true
+  },
+  "85": {
+   "rc": 0,
+   "planted": 40,
+   "recovered": 40,
+   "capped": 0,
+   "ok": true
+  },
+  "511": {
+   "rc": 0,
+   "planted": 40,
+   "recovered": 40,
+   "capped": 0,
+   "ok": true
+  }
+ },
+ "PL_caught": false,
+ "unit": {
+  "d_adm": 3796297200,
+  "d_ceil": 402420258,
+  "d_kept": 11178678,
+  "d_sig": 1400391,
+  "piece_rows": 3707776,
+  "rc": 1,
+  "die": "a pattern is outside the class of its consistency table",
+  "cv_fail": [
+   "rc=1"
+  ]
+ },
+ "CV_caught": true,
+ "SC_caught": false,
+ "REF_same": false
+}

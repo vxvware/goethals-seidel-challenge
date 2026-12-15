@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (lagf_wrong_lag5)
+@@ -1178,7 +1178,7 @@
+    confirmed by verify_bc, and a disagreement between the two stops the run. */
+ static inline int lagf(cw y, cw z, int k) {
+     const cw one = 1;
+-    return 2 * popc((y ^ (y >> k)) & ((one << (H - k)) - 1))
++    return (k == 5 ? 2 : 0) + 2 * popc((y ^ (y >> k)) & ((one << (H - k)) - 1))
+          - popc(((y >> (H - k)) ^ z) & ((one << k) - 1))
+          - popc((y ^ (z >> (H - k + 1))) & ((one << (k - 1)) - 1));
+ }

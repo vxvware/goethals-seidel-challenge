@@ -1,0 +1,152 @@
+{
+ "mid": "cls_key_off1",
+ "target": "C6 class",
+ "intent": "D row scans the A range of class key ^ 1",
+ "dies": [
+  "plant class 0: a pattern is outside the class of its consistency table"
+ ],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_def:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  },
+  "e_wide:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 0,
+   "valid": true,
+   "classes": 0,
+   "ok": false
+  }
+ },
+ "SO_caught": true,
+ "pl": {
+  "0": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "a pattern is outside the class of its consistency table",
+   "ok": false
+  },
+  "85": {
+   "rc": 1,
+   "planted": 40,
+   "recovered": 0,
+   "capped": 0,
+   "ok": false
+  },
+  "511": {
+   "rc": 1,
+   "planted": 40,
+   "recovered": 0,
+   "capped": 0,
+   "ok": false
+  }
+ },
+ "PL_caught": true,
+ "unit": {
+  "d_adm": 3796297200,
+  "d_ceil": 402420258,
+  "d_kept": 11178678,
+  "d_sig": 1400391,
+  "piece_rows": 3707776,
+  "pairs0": 0,
+  "pairs": 0,
+  "tc": 0,
+  "ccpass": 0,
+  "cons": 0,
+  "cands": 0,
+  "capped": 0,
+  "found": 0,
+  "rc": 0,
+  "cv_fail": []
+ },
+ "CV_caught": false,
+ "SC_caught": false,
+ "REF_same": false
+}

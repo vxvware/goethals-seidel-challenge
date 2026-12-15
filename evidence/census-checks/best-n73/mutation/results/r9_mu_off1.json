@@ -1,0 +1,131 @@
+{
+ "mid": "r9_mu_off1",
+ "target": "R9",
+ "intent": "highest set bit of t off by one (mu - 1) in the reduced solve",
+ "dies": [
+  "e_def n=21: reduced solve: a solution is not the R8/R9 representative",
+  "e_def n=31: reduced solve: a solution is not the R8/R9 representative",
+  "e_def n=43: reduced solve: a solution is not the R8/R9 representative",
+  "e_wide n=7: reduced solve disagrees on consistency",
+  "e_wide n=21: reduced solve: a solution is not the R8/R9 representative",
+  "e_wide n=31: reduced solve: a solution is not the R8/R9 representative",
+  "e_wide n=43: reduced solve: a solution is not the R8/R9 representative",
+  "plant class 0: reduced solve disagrees on the nullity",
+  "plant class 85: reduced solve disagrees on the nullity",
+  "plant class 511: reduced solve disagrees on the nullity",
+  "unit73: reduced solve disagrees on the nullity"
+ ],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_def:7": {
+   "rc": -11,
+   "capped": null,
+   "ok": false
+  },
+  "e_def:13": {
+   "rc": -11,
+   "capped": null,
+   "ok": false
+  },
+  "e_def:21": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:31": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:43": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_wide:7": {
+   "rc": 1,
+   "die": "reduced solve disagrees on consistency",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:13": {
+   "rc": -11,
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:21": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:31": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:43": {
+   "rc": 1,
+   "die": "reduced solve: a solution is not the R8/R9 representative",
+   "capped": null,
+   "ok": false
+  }
+ },
+ "SO_caught": true,
+ "pl": {
+  "0": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "reduced solve disagrees on the nullity",
+   "ok": false
+  },
+  "85": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "reduced solve disagrees on the nullity",
+   "ok": false
+  },
+  "511": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "reduced solve disagrees on the nullity",
+   "ok": false
+  }
+ },
+ "PL_caught": true,
+ "unit": {
+  "rc": 1,
+  "die": "reduced solve disagrees on the nullity",
+  "cv_fail": [
+   "rc=1"
+  ]
+ },
+ "CV_caught": true,
+ "SC_caught": true,
+ "REF_same": false
+}

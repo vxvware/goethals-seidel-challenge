@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r2_wrong_fold)
+@@ -684,7 +684,7 @@
+         if (gcd_int(t, N) != 1) continue;
+         cw dest[HMAX]; memset(dest, 0, sizeof dest);
+         for (int j = 1; j <= H; j++) {
+-            int m = (int)(((long long)t * j) % N); if (m > H) m = N - m;
++            int m = (int)(((long long)t * j) % N); if (m >= H) m = N - m; if (m < 1) m = 1;
+             dest[m - 1] |= (cw)1 << (j - 1);       /* new bit j-1 = old bit m-1 */
+         }
+         for (int b = 0; b < NBY_; b++)

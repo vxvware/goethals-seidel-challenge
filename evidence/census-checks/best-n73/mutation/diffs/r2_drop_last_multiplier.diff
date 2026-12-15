@@ -1,0 +1,16 @@
+--- best_hkt2.c
++++ best_hkt2.c (r2_drop_last_multiplier)
+@@ -676,11 +676,11 @@
+ static int gcd_int(int a, int b) { while (b) { int q = a % b; a = b; b = q; } return a; }
+ static void dec_init(void) {
+     int cnt = 0;
+-    for (int t = 2; t <= H; t++) if (gcd_int(t, N) == 1) cnt++;
++    for (int t = 2; t <= H - 1; t++) if (gcd_int(t, N) == 1) cnt++;
+     NDEC_ = cnt;
+     DBYTE_ = calloc((size_t)(cnt + 1) * NBY_ * 256, sizeof(cw));
+     int d = 0;
+-    for (int t = 2; t <= H; t++) {
++    for (int t = 2; t <= H - 1; t++) {
+         if (gcd_int(t, N) != 1) continue;
+         cw dest[HMAX]; memset(dest, 0, sizeof dest);
+         for (int j = 1; j <= H; j++) {

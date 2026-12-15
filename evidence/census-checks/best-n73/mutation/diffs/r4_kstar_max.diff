@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r4_kstar_max)
+@@ -1383,7 +1383,7 @@
+        nondecreasing function, so a row that meets the real inequalities
+        (against the relaxed bounds) always passes */
+     uint8_t capL[HMAX + 8]; int thrL = 0;
+-    for (int k = 1; k < H; k++) if (psd[k] < psd[kstar]) kstar = k;
++    for (int k = 1; k < H; k++) if (psd[k] > psd[kstar]) kstar = k;
+     for (int k = 0; k < H; k++) capL[k] = (uint8_t)lev_of(4.0 * N - 2.0 - psd[k] + 1e-6, FLEV);
+     if (!NOMAX_) thrL = lev_of((4.0 * N - psd[kstar]) / 3.0 - 1e-6, FLEV);
+     for (int k = 0; k < H; k++) {

@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r1_negative_sum)
+@@ -1648,7 +1648,7 @@
+     /* admissible (d_0, q): d_0 + 2H - 4q = root, q = number of -1 among d_1..d_H */
+     int nadm = 0, adm_d0[2], adm_q[2];
+     for (int d0 = 1; d0 >= -1; d0 -= 2) {
+-        int num = 2 * H + d0 - root;
++        int num = 2 * H + d0 + root;
+         if (num < 0 || (num & 3) || num / 4 > H) continue;
+         adm_d0[nadm] = d0; adm_q[nadm] = num / 4; nadm++;
+     }

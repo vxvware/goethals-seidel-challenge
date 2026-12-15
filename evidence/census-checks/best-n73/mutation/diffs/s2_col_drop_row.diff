@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (s2_col_drop_row)
+@@ -344,7 +344,7 @@
+         uw su = (uw)0 - ((S >> u) & 1);
+         uw P = S >> u, Q = rotl(S, u);
+         uw X = (~(su ^ P) & EA_[u]) ^ (~(su ^ Q) & EB_[u]);
+-        col[u - 1] = (cw)(X >> 1) & MASKH;
++        col[u - 1] = (cw)(X >> 1) & (MASKH >> 1);
+     }
+ }
+ static inline cw tmap(cw r) {

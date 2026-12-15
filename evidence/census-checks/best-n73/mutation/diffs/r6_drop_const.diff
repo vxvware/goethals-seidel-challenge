@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r6_drop_const)
+@@ -1751,7 +1751,7 @@
+         int uD[HMAX + 1]; cw ud0, ud1;
+         uvals(sym_word(D.v[i]), uD, &ud0, &ud1);
+         if (probe_cls) { if (cls_r((cw)(~ud0 & MASKH)) >= probe_cls) continue; d_all++; }
+-        if ((sig_of(ud0) ^ sig_of(MASKH)) != ASIG_) continue;
++        if (sig_of(ud0) != ASIG_) continue;
+         DRec *r = &DR[nDR++];
+         r->code = D.v[i]; r->ud0 = ud0;
+         r->tD = tmap((cw)(~ud0 & MASKH));

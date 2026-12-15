@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r3_aceil_neg_relax)
+@@ -795,7 +795,7 @@
+     nth = omp_get_max_threads();
+ #endif
+     CVec *vec = calloc(nth, sizeof(CVec));
+-    const double ceil_a = 4.0 * N - 2.0 + 1e-6;
++    const double ceil_a = 4.0 * N - 2.0 - 1e-6;
+     long long lo = list ? 0 : ilo, hi = list ? nlist : ihi;
+ #pragma omp parallel num_threads(nth)
+     {

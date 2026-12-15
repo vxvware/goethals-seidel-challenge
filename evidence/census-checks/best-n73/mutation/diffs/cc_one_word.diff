@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (cc_one_word)
+@@ -1498,7 +1498,7 @@
+                         int bad = 0;
+                         if (CC_) {
+                             const cw *e2 = CC_ + (size_t)(ibuf[s & (RING - 1)] ^ CCKM_[mg]) * CCK_;
+-                            for (int i = 0; i < CCK_; i++) bad |= parc(e2[i] & bb);
++                            for (int i = 0; i < 1; i++) bad |= parc(e2[i] & bb);
+                         }
+                         pass |= (uint64_t)(!bad) << (m - m0);
+                     }

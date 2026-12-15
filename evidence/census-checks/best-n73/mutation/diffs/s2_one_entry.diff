@@ -1,0 +1,10 @@
+--- best_hkt2.c
++++ best_hkt2.c (s2_one_entry)
+@@ -384,6 +384,7 @@
+         uw a = 0, b = 0;
+         for (int k = 1; k <= H; k++) {
+             if ((E_[k] >> u) & 1) a |= (uw)1 << k;
++            if (u == 2 && k == 3) a ^= (uw)1 << k;
+             if ((E_[k] >> (((u - k) % N + N) % N)) & 1) b |= (uw)1 << k;
+         }
+         EA_[u] = a; EB_[u] = b;

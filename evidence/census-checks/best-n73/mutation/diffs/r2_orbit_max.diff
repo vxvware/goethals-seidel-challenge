@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r2_orbit_max)
+@@ -712,7 +712,7 @@
+         const cw *t = DBYTE_ + (size_t)d * NBY_ * 256;
+         cw r = 0;
+         for (int b = 0; b < NBY_; b++) r |= t[(size_t)b * 256 + ((c >> (8 * b)) & 0xff)];
+-        if (r < c) return 0;
++        if (r > c) return 0;
+     }
+     return 1;
+ }

@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r4_index_neg_off1)
+@@ -1399,7 +1399,7 @@
+     }
+     if (!NOMAX_) {
+         int l = lev_of((4.0 * N - psd[kstar]) / 3.0 - 1e-6, nlev);
+-        if (l > 0) bneg = T->bmp + ((size_t)kstar * nlev + (l - 1)) * cwd;
++        if (l > 0) bneg = T->bmp + ((size_t)kstar * nlev + l) * cwd;
+     }
+     /* per-D tables, built at the first surviving pair.
+        d_e completes a row with (ta & 1) = e to a pattern with t_1 = 0 (R7) */

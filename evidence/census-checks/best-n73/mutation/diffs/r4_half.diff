@@ -1,0 +1,20 @@
+--- best_hkt2.c
++++ best_hkt2.c (r4_half)
+@@ -1385,7 +1385,7 @@
+     uint8_t capL[HMAX + 8]; int thrL = 0;
+     for (int k = 1; k < H; k++) if (psd[k] < psd[kstar]) kstar = k;
+     for (int k = 0; k < H; k++) capL[k] = (uint8_t)lev_of(4.0 * N - 2.0 - psd[k] + 1e-6, FLEV);
+-    if (!NOMAX_) thrL = lev_of((4.0 * N - psd[kstar]) / 3.0 - 1e-6, FLEV);
++    if (!NOMAX_) thrL = lev_of((4.0 * N - psd[kstar]) / 2.0 - 1e-6, FLEV);
+     for (int k = 0; k < H; k++) {
+         double cap = 4.0 * N - 2.0 - psd[k] + 1e-6;
+         if (cap < 1.0) return;
+@@ -1398,7 +1398,7 @@
+         blev[i] = l; bp[i] = b;
+     }
+     if (!NOMAX_) {
+-        int l = lev_of((4.0 * N - psd[kstar]) / 3.0 - 1e-6, nlev);
++        int l = lev_of((4.0 * N - psd[kstar]) / 2.0 - 1e-6, nlev);
+         if (l > 0) bneg = T->bmp + ((size_t)kstar * nlev + (l - 1)) * cwd;
+     }
+     /* per-D tables, built at the first surviving pair.

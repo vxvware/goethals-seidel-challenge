@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r5_last_block)
+@@ -818,7 +818,7 @@
+             const double thr2 = (ceil_a - 1.0) / 4.0;
+             const int h = H;
+ #pragma omp for schedule(static)
+-            for (long long blk = lo >> 7; blk <= (hi - 1) >> 7; blk++) {
++            for (long long blk = lo >> 7; blk < (hi - 1) >> 7; blk++) {
+                 double sh[HMAX];
+                 cw yh = (cw)((uint64_t)blk << 8);
+                 for (int k = 0; k < h; k++) sh[k] = SBASE_[k];

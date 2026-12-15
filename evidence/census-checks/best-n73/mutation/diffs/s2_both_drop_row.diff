@@ -1,0 +1,20 @@
+--- best_hkt2.c
++++ best_hkt2.c (s2_both_drop_row)
+@@ -323,7 +323,7 @@
+     cw gg = 0;
+     for (int k = 1; k <= H; k++) {
+         uw F = ~(S ^ rotr(S, k)) & E_[k];
+-        row[k - 1] = (cw)((F ^ rotl(F, k)) >> 1) & MASKH;
++        row[k - 1] = (cw)((F ^ rotl(F, k)) >> 1) & (k == H ? 0 : MASKH);
+         int K = popu(F) >> 1, hx = popu(F & HX_[k]) >> 1;
+         gg |= (cw)((((K + H) >> 1) ^ hx) & 1) << (k - 1);
+     }
+@@ -344,7 +344,7 @@
+         uw su = (uw)0 - ((S >> u) & 1);
+         uw P = S >> u, Q = rotl(S, u);
+         uw X = (~(su ^ P) & EA_[u]) ^ (~(su ^ Q) & EB_[u]);
+-        col[u - 1] = (cw)(X >> 1) & MASKH;
++        col[u - 1] = (cw)(X >> 1) & (MASKH >> 1);
+     }
+ }
+ static inline cw tmap(cw r) {

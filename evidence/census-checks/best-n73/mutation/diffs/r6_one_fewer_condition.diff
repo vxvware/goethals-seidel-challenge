@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (r6_one_fewer_condition)
+@@ -359,7 +359,7 @@
+ }
+ static inline int sig_of(cw u0) {
+     int s = 0;
+-    for (int c = 0; c < NNULL_; c++) s |= parc(LN_[c] & u0) << c;
++    for (int c = 0; c < NNULL_ - 1; c++) s |= parc(LN_[c] & u0) << c;
+     return s;
+ }
+ static uint64_t rng_state = 0x9E3779B97F4A7C15ULL;

@@ -1,0 +1,137 @@
+{
+ "mid": "dis12_mask",
+ "target": "C4 shortcut",
+ "intent": "dis12 lag-2 mask MASKH >> 1 instead of >> 2",
+ "dies": [
+  "e_def n=7: lag-2 shortcut disagrees with the PAF",
+  "e_def n=13: lag-2 shortcut disagrees with the PAF",
+  "e_def n=21: lag-2 shortcut disagrees with the PAF",
+  "e_def n=31: lag-2 shortcut disagrees with the PAF",
+  "e_def n=43: lag-2 shortcut disagrees with the PAF",
+  "e_wide n=7: lag-2 shortcut disagrees with the PAF",
+  "e_wide n=13: lag-2 shortcut disagrees with the PAF",
+  "e_wide n=21: lag-2 shortcut disagrees with the PAF",
+  "e_wide n=31: lag-2 shortcut disagrees with the PAF",
+  "e_wide n=43: lag-2 shortcut disagrees with the PAF",
+  "plant class 0: lag-2 shortcut disagrees with the PAF",
+  "plant class 85: lag-2 shortcut disagrees with the PAF",
+  "plant class 511: lag-2 shortcut disagrees with the PAF",
+  "unit73: lag-2 shortcut disagrees with the PAF"
+ ],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_def:7": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:13": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:21": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:31": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:43": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_wide:7": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:13": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:21": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:31": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:43": {
+   "rc": 1,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "capped": null,
+   "ok": false
+  }
+ },
+ "SO_caught": true,
+ "pl": {
+  "0": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "ok": false
+  },
+  "85": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "ok": false
+  },
+  "511": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "lag-2 shortcut disagrees with the PAF",
+   "ok": false
+  }
+ },
+ "PL_caught": true,
+ "unit": {
+  "rc": 1,
+  "die": "lag-2 shortcut disagrees with the PAF",
+  "cv_fail": [
+   "rc=1"
+  ]
+ },
+ "CV_caught": true,
+ "SC_caught": true,
+ "REF_same": false
+}

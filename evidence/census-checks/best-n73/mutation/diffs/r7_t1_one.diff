@@ -1,0 +1,20 @@
+--- best_hkt2.c
++++ best_hkt2.c (r7_t1_one)
+@@ -1438,7 +1438,7 @@
+             }
+             for (int i = 0; i < H; i++) lin2[i] = lin[i] ^ LSTAR_[i];
+             for (int e = 0; e < 2; e++) {
+-                const int same = (int)(tD & 1) == e;
++                const int same = (int)(tD & 1) != e;
+                 dE[e] = same ? tD : (tD ^ NBSTAR_);
+                 nib_build(bld[e], same ? lin : lin2);
+             }
+@@ -1757,7 +1757,7 @@
+         r->tD = tmap((cw)(~ud0 & MASKH));
+         r->cls = cls_r((cw)(~ud0 & MASKH));
+         for (int e = 0; e < 2; e++) {
+-            cw de = ((int)(r->tD & 1) == e) ? r->tD : (r->tD ^ NBSTAR_);
++            cw de = ((int)(r->tD & 1) != e) ? r->tD : (r->tD ^ NBSTAR_);
+             r->gD[e] = s2_G(symh_word(de)) ^ G0_ ^ ud1;
+         }
+         r->uD[0] = 0;

@@ -1,0 +1,137 @@
+{
+ "mid": "r2_wrong_fold",
+ "target": "R2",
+ "intent": "multiplier table folds m = H wrongly (m >= H)",
+ "dies": [
+  "e_def n=7: multiplier table disagrees with the row form",
+  "e_def n=13: multiplier table disagrees with the row form",
+  "e_def n=21: multiplier table disagrees with the row form",
+  "e_def n=31: multiplier table disagrees with the row form",
+  "e_def n=43: multiplier table disagrees with the row form",
+  "e_wide n=7: multiplier table disagrees with the row form",
+  "e_wide n=13: multiplier table disagrees with the row form",
+  "e_wide n=21: multiplier table disagrees with the row form",
+  "e_wide n=31: multiplier table disagrees with the row form",
+  "e_wide n=43: multiplier table disagrees with the row form",
+  "plant class 0: multiplier table disagrees with the row form",
+  "plant class 85: multiplier table disagrees with the row form",
+  "plant class 511: multiplier table disagrees with the row form",
+  "unit73: multiplier table disagrees with the row form"
+ ],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_def:7": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:13": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:21": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:31": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_def:43": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_wide:7": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:13": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:21": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:31": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  },
+  "e_wide:43": {
+   "rc": 1,
+   "die": "multiplier table disagrees with the row form",
+   "capped": null,
+   "ok": false
+  }
+ },
+ "SO_caught": true,
+ "pl": {
+  "0": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "multiplier table disagrees with the row form",
+   "ok": false
+  },
+  "85": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "multiplier table disagrees with the row form",
+   "ok": false
+  },
+  "511": {
+   "rc": 1,
+   "planted": null,
+   "recovered": null,
+   "capped": null,
+   "die": "multiplier table disagrees with the row form",
+   "ok": false
+  }
+ },
+ "PL_caught": true,
+ "unit": {
+  "rc": 1,
+  "die": "multiplier table disagrees with the row form",
+  "cv_fail": [
+   "rc=1"
+  ]
+ },
+ "CV_caught": true,
+ "SC_caught": true,
+ "REF_same": false
+}

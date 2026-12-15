@@ -1,0 +1,20 @@
+--- best_hkt2.c
++++ best_hkt2.c (cap_silent)
+@@ -1217,7 +1217,7 @@
+         for (int c2 = 0; c2 < H; c2++) if (col[f] & pivb[c2]) w |= (cw)1 << c2;
+         basis[nf++] = w;
+     }
+-    if (nf > MAXFREE) { st->capped++; return; }
++    if (nf > MAXFREE) { return; }
+     const uw wa = skew_word(acode);
+     cw v = part;
+     for (uint64_t g = 0; g < (1ULL << nf); g++) {
+@@ -1259,7 +1259,7 @@
+             accept_bc(acode, v, c, dcode, uD, st);
+             continue;
+         }
+-        if (nf + 2 > MAXFREE) { st->capped++; continue; }      /* nullity of the full system */
++        if (nf + 2 > MAXFREE) { continue; }      /* nullity of the full system */
+         cw basis[HMAX];
+         lane_kernel(B, l, basis);
+         cw x = B->part.w[l];

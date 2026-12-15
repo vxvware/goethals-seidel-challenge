@@ -1,0 +1,10 @@
+--- best_hkt2.c
++++ best_hkt2.c (r9_mu_slot_dropped)
+@@ -1112,7 +1112,6 @@
+ static inline void batch_fill(Batch *B, int l, const cw *lc, const cw *ck, cw bb, cw t, cw acode) {
+     const int hs = HS_, mu = msb_of(t);
+     for (int s = 0; s < hs; s++) B->col[s].w[l] = lc[s + 1] ^ ck[s + 1];
+-    if (mu < H - 1) B->col[mu - 1].w[l] = lc[H - 1] ^ ck[H - 1];
+     B->col[hs].w[l] = bb;
+     B->t[l] = t; B->acode[l] = acode;
+ }

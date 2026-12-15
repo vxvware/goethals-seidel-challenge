@@ -1,0 +1,149 @@
+{
+ "mid": "r3_fine_level_off1",
+ "target": "R3",
+ "intent": "fine-test cap level one too low (level(cap) - 1)",
+ "dies": [],
+ "so": {
+  "e_def:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_def:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 2,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_def:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 3,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_def:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 13,
+   "valid": true,
+   "classes": 7,
+   "ok": true
+  },
+  "e_def:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 2,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_def:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 8,
+   "valid": true,
+   "classes": 5,
+   "ok": true
+  },
+  "e_wide:3": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 1,
+   "valid": true,
+   "classes": 1,
+   "ok": true
+  },
+  "e_wide:7": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 2,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_wide:13": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 3,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_wide:21": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 13,
+   "valid": true,
+   "classes": 7,
+   "ok": true
+  },
+  "e_wide:31": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 2,
+   "valid": true,
+   "classes": 2,
+   "ok": true
+  },
+  "e_wide:43": {
+   "rc": 0,
+   "capped": 0,
+   "quads": 8,
+   "valid": true,
+   "classes": 5,
+   "ok": true
+  }
+ },
+ "SO_caught": false,
+ "pl": {
+  "0": {
+   "rc": 0,
+   "planted": 40,
+   "recovered": 40,
+   "capped": 0,
+   "ok": true
+  },
+  "85": {
+   "rc": 0,
+   "planted": 40,
+   "recovered": 40,
+   "capped": 0,
+   "ok": true
+  },
+  "511": {
+   "rc": 1,
+   "planted": 40,
+   "recovered": 39,
+   "capped": 0,
+   "ok": false
+  }
+ },
+ "PL_caught": true,
+ "unit": {
+  "d_adm": 3796297200,
+  "d_ceil": 402420258,
+  "d_kept": 11178678,
+  "d_sig": 1400391,
+  "piece_rows": 3707776,
+  "pairs0": 184419326,
+  "pairs": 30338793,
+  "tc": 242710344,
+  "ccpass": 95704731,
+  "cons": 94555046,
+  "cands": 121352856,
+  "capped": 0,
+  "found": 0,
+  "rc": 0,
+  "cv_fail": []
+ },
+ "CV_caught": false,
+ "SC_caught": false,
+ "REF_same": false
+}

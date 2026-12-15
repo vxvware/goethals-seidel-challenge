@@ -1,0 +1,11 @@
+--- best_hkt2.c
++++ best_hkt2.c (s2_G_bit)
+@@ -1758,7 +1758,7 @@
+         r->cls = cls_r((cw)(~ud0 & MASKH));
+         for (int e = 0; e < 2; e++) {
+             cw de = ((int)(r->tD & 1) == e) ? r->tD : (r->tD ^ NBSTAR_);
+-            r->gD[e] = s2_G(symh_word(de)) ^ G0_ ^ ud1;
++            r->gD[e] = s2_G(symh_word(de)) ^ G0_ ^ ud1 ^ 1;
+         }
+         r->uD[0] = 0;
+         for (int k = 1; k <= H; k++) r->uD[k] = (uint8_t)uD[k];

@@ -1,0 +1,29 @@
+--- best_hkt2.c
++++ best_hkt2.c (cls_both_shift)
+@@ -809,7 +809,7 @@
+             for (long long i = lo; i < hi; i++) {
+                 cw y = list[i];
+                 if (psd_skew(y, psd) > ceil_a) continue;
+-                cvec_push(&vec[th], y, cls_r(gf2_mul(M1ROW_, y) ^ U0C_));
++                cvec_push(&vec[th], y, cls_r(gf2_mul(M1ROW_, y) ^ U0C_) ^ (QB_ ? 1 : 0));
+             }
+         } else {
+             /* codes 2i in blocks of 128: the sine sums of the upper bytes are
+@@ -835,7 +835,7 @@
+                     for (int k = 0; k < h; k++) { double x = sh[k] + t[k]; bad |= (x * x > thr2); }
+                     if (bad) continue;
+                     cw y = (cw)((uint64_t)i << 1);
+-                    cvec_push(&vec[th], y, cls_r(gf2_mul(M1ROW_, y) ^ U0C_));
++                    cvec_push(&vec[th], y, cls_r(gf2_mul(M1ROW_, y) ^ U0C_) ^ (QB_ ? 1 : 0));
+                 }
+             }
+         }
+@@ -1755,7 +1755,7 @@
+         DRec *r = &DR[nDR++];
+         r->code = D.v[i]; r->ud0 = ud0;
+         r->tD = tmap((cw)(~ud0 & MASKH));
+-        r->cls = cls_r((cw)(~ud0 & MASKH));
++        r->cls = cls_r((cw)(~ud0 & MASKH)) ^ (QB_ ? 1 : 0);
+         for (int e = 0; e < 2; e++) {
+             cw de = ((int)(r->tD & 1) == e) ? r->tD : (r->tD ^ NBSTAR_);
+             r->gD[e] = s2_G(symh_word(de)) ^ G0_ ^ ud1;
