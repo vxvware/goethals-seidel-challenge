@@ -6,7 +6,7 @@
     ".github/workflows/submissions.yml": "82a7bd3f9885b8e242e347d11828ab16229cb00d6767428317c313563d228884",
     "baselines/census_replays.json": "ac6956dfb484f2c1a0a29e510f7ca25671d3fefadc78f8190488dea582f2fe16",
     "baselines/contributions.json": "65159488caf717b671fca5e9b89fec02f58af60ffff972ac06119c4dd54a2336",
-    "baselines/formal.json": "2a95fde0084ad3b1d5d133535965eeca17fd686502567f8c70883456c84f0851",
+    "baselines/formal.json": "b03da3f915af7d2318508ded748c131f37377ba60a1698c1bc173ce4e7c6ba22",
     "baselines/hadamard-orders.json": "43455cd1afd8b467fe70872c93dfc0261c8ce94701741701057811405eb35cad",
     "baselines/order-status.json": "da8f9ba158cfdb73e1d5a23c3bcd599ac2d3e4acdebc0b1dc3270ab1bf3dfac8",
     "baselines/participant-seed-manifest.json": "8bcb082b5f9102f110eb675a85b3d6c81fd78da972a5b166183e65dd1809e335",
