@@ -1,0 +1,15 @@
+n=21: H=10, row sum of D 9, stage-1 corank 3 (8 signatures, 4 patterns per pair), 6 multipliers up to sign
+   D rows: d_0 = +1 with 3 entries -1 among d_1..d_H
+   D rows: 120 with the row sum, 98 under the ceiling, 19 kept as orbit minima (0.0s)
+   stage-2 corank over 4096 random patterns: 2:62.1% 3:31.2% 4:6.2% 5:0.5%
+   consistency table: 2 words per pattern, 1 classes of 0.0 MB
+   D rows with the signature of a skew row (R6): 6 of 19
+   class 1 of 1: consistency table built in 0.0s
+   A piece 1 of 1: 276 rows, 256 levels, 0.1 MB, built in 0.0s
+   A rows under the ceiling: 276 of 512 (0.5391)
+   pairs (A, D) past the index: 377, past the 256-level test: 377 (19.8 per D row, 0.0719 of all pairs)
+   patterns 1508, past the consistency table 583 (38.66%), consistent systems 580 (38.462%), candidates verified 744
+   thread-seconds: A table 0.00 (wall) | consistency table 0.00 (wall) | index scan 0.00 | test and solve 0.00; 182 ns per pair, 45 ns per pattern
+   nullity-capped systems: 0
+   peak RSS 	    3672 kB
+n=21: 13 solutions written (representatives, not classes), 0.01s
