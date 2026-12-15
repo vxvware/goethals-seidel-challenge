@@ -85,6 +85,12 @@
       "theorem": "GoethalsSeidel.Census.stage2_best_code",
       "file": "formal/GoethalsSeidel/Census/StageSkewCode.lean",
       "statement": "the stage-2 equation in the bit-coded form best_hkt2.c builds, so every best quadruple solves the program's stage-2 system for its pattern."
+    },
+    {
+      "entry_id": "best-n73",
+      "theorem": "GoethalsSeidel.Census.exists_normalForm_of_rule",
+      "file": "formal/GoethalsSeidel/Census/Normalize.lean",
+      "statement": "every best quadruple is carried by negating D, a multiplier, permutations of the skew sequences and reversals to one that meets the normalizations R1, R2, R4, R5, R7, R8 and R9 of best_hkt2.c, for any rule that picks the R4 frequency from D alone, so the census misses no class by normalizing."
     }
   ]
 }
