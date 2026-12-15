@@ -8,3 +8,4 @@ import GoethalsSeidel.Census.Spectral
 import GoethalsSeidel.Census.Compress
 import GoethalsSeidel.Census.Join
 import GoethalsSeidel.Census.Order35
+import GoethalsSeidel.Census.Normalize

@@ -69,6 +69,10 @@ open GoethalsSeidel GoethalsSeidel.Census
 #print axioms best_psd_max_ge
 #print axioms IsQuadruple.psd_pair_le
 #print axioms IsQuadruple.gmat_psd_cd_le
+#print axioms Move.isBestQ
+#print axioms Reach.isBestQ
+#print axioms exists_normalForm_of_rule
+#print axioms exists_normalForm
 #print axioms paf_compress
 #print axioms compress_paf_zero
 #print axioms compress_paf_zero_shift
