@@ -153,7 +153,7 @@ def test_states_follow_the_data_file(data, states):
     assert states[544]["skew-hadamard"]["state"] == "verified"
     assert states[712]["skew-hadamard"]["state"] == states[820]["skew-hadamard"]["state"] == "verified"
     # A stored skew-Hadamard matrix is a Hadamard matrix of the same order.
-    assert states[532]["hadamard"]["state"] == "verified"
+    assert states[536]["hadamard"]["state"] == "verified"
     assert states[404]["skew-hadamard"]["state"] == "open"
     assert states[668]["hadamard"]["state"] == "known"
     # n = 94 is reached by none of the constructions of Williamson quadruples at even n; the
