@@ -106,9 +106,10 @@ def test_found_matrix_is_listed_among_the_existence_results(board):
     listed = [x["href"] for x in found]
     assert listed[:14] == [
         f"orders/skew-{order}.html"
-        for order in (808, 856, 1416, 1712, 2360, 2696, 3352, 5336, 5392, 7496, 9672, 10376, 10440, 12360)
+        for order in (808, 856, 1416, 1712, 2360, 2696, 3352, 3880, 5336, 5392, 7416, 7496, 8536, 9640)
     ]
     assert {f"orders/skew-{order}.html" for order in (14792, 16712, 17096, 18248, 18632, 20936, 22088)} <= set(listed)
+    assert {f"orders/skew-{order}.html" for order in (9944, 13192, 14344, 15368, 23504, 29488, 38800)} <= set(listed)
     item = found[0]
     assert item["qualifier"] is None
     assert (item["n"], item["href"]) == (202, "orders/skew-808.html")

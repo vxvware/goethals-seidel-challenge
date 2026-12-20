@@ -1,7 +1,7 @@
 {
   "id": "skew-matrices-2026-11-25",
   "compiled": "2026-11-25",
-  "description": "One skew-Hadamard matrix for each order from 4 to 1200 that is not open in baselines/hadamard-orders.json and that the board does not hold as a verified quadruple; for the orders the board holds, the site derives the matrix from an entry. After these come found matrices of orders above 1200, which the orders file and the grid do not cover. Each record gives the order, the file, the sha256 of the uncompressed text, the construction and its parameters, the keys of the sources in baselines/references.bib, the origin of the file and how it was generated. A file is the matrix as text, one row per line, + for 1 and - for -1, compressed with xz. For a doubled order the sources are those of the doubling construction followed by those of the matrix that is doubled, and the doubling of H is the block matrix with rows (H, H) and (-H^T, H^T). The files of origin sagemath were generated on 2026-11-24 with passagemath-combinat 10.8.14, a modular distribution of SageMath, on CPython 3.12 by the call skew_hadamard_matrix(n, check=False, skew_normalize=False) after set_random_seed(n), followed by the skew normalisation D M D with D the diagonal matrix of the first row of M; the function named in a record is the builder that call reached. The files of origin repository come from the software repository cited as kishan2026skew, which is not peer reviewed. The files of origin board are doublings of the Goethals-Seidel array of the named board entry, with its skew block first and in the block layout of site/skew.py; a test rebuilds them from the entry. A matrix of origin found is one found by a search run for this board that is not a board quadruple: its record gives the date, the contributors, the array (williamson8 for the 8-Williamson array, bordered for the bordered array of Wallis and Whiteman, bordered8 for the bordered eight-block array), the rows, the multiplier that fixes every row, the row sums, the search and the checks made before it was stored. A record may have credits, sentences with citations that say where parts of its search method were used before; the page prints them after the search. A williamson8 record has eight rows of one length and the sign of each block. A bordered record has the moduli of the group Z_m1 x ... x Z_mk and four rows indexed by its elements in lexicographic order, the last component fastest; its multiplier acts componentwise. A bordered record may have a tie: a multiplier, chains of rows in which the multiplier carries each row to the next and the last back to the first or to the first read backwards, and fixed rows that it carries to themselves or to themselves read backwards; a row x carried by the multiplier t is the row y with y(tz) = x(z), and the build checks the tie on the rows. A bordered8 record is for the bordered eight-block array, which we did not find in the sources we read: it has eight rows of one length, the first of skew type and the others symmetric, and a sentence on how the array was derived. The build rebuilds a found matrix from the rows with site/skew.py and compares it with the file. A found matrix of an order above 1200 has no file: its sha256 is that of the rebuilt text, one row per line as in a file. Up to order 8000 the build rebuilds the matrix, compares the sha256 and runs the same exact check. Above order 8000 the build checks in integers what the array asks of the rows and does not rebuild; the tests marked slow rebuild the matrix, compare the sha256 and run the exact check. The files of origin sagemath and repository were not produced by this repository's code. The site build decompresses each file, compares its sha256 with the one recorded here, and checks exactly that the matrix H of order n has entries 1 and -1 and satisfies H H^T = nI and H + H^T = 2I. A note says where a source that a construction goes back to is not cited. A matrix of origin product is built from two matrices by the construction of the source cited first in its record: the record names the outer skew-Hadamard matrix H = I + T of order h, the Goethals–Seidel array of a board entry with its skew block first or the stored matrix of order from_order, and the field of q = p^k elements by p and the coefficients of a monic irreducible modulus of degree k, the constant first, from which the amicable Hadamard matrices M and N of order q + 1 are built as site/skew.py states; the matrix is K = I ⊗ M + T ⊗ N, of order h(q + 1), and has no file. Its sha256 is that of the rebuilt text. The build checks H, M and N exactly and rebuilds K up to order 8000; above that order the tests marked slow rebuild K, compare the sha256 and run the exact check.",
+  "description": "One skew-Hadamard matrix for each order from 4 to 1200 that is not open in baselines/hadamard-orders.json and that the board does not hold as a verified quadruple; for the orders the board holds, the site derives the matrix from an entry. After these come found matrices of orders above 1200, which the orders file and the grid do not cover. Each record gives the order, the file, the sha256 of the uncompressed text, the construction and its parameters, the keys of the sources in baselines/references.bib, the origin of the file and how it was generated. A file is the matrix as text, one row per line, + for 1 and - for -1, compressed with xz. For a doubled order the sources are those of the doubling construction followed by those of the matrix that is doubled, and the doubling of H is the block matrix with rows (H, H) and (-H^T, H^T). The files of origin sagemath were generated on 2026-11-24 with passagemath-combinat 10.8.14, a modular distribution of SageMath, on CPython 3.12 by the call skew_hadamard_matrix(n, check=False, skew_normalize=False) after set_random_seed(n), followed by the skew normalisation D M D with D the diagonal matrix of the first row of M; the function named in a record is the builder that call reached. The files of origin repository come from the software repository cited as kishan2026skew, which is not peer reviewed. The files of origin board are doublings of the Goethals-Seidel array of the named board entry, with its skew block first and in the block layout of site/skew.py; a test rebuilds them from the entry. A matrix of origin found is one found by a search run for this board or by a participant that is not a board quadruple: its record gives the date, the contributors, the array (williamson8 for the 8-Williamson array, bordered for the bordered array of Wallis and Whiteman, bordered8 for the bordered eight-block array, quaternary for the construction of Kline), the rows, the multiplier that fixes every row, the row sums, the search and the checks made before it was stored. A record may have credits, sentences with citations that say where parts of its search method were used before; the page prints them after the search. A williamson8 record has eight rows of one length and the sign of each block. A bordered record has the moduli of the group Z_m1 x ... x Z_mk and four rows indexed by its elements in lexicographic order, the last component fastest; its multiplier acts componentwise. A bordered record may have a tie: a multiplier, chains of rows in which the multiplier carries each row to the next and the last back to the first or to the first read backwards, and fixed rows that it carries to themselves or to themselves read backwards; a row x carried by the multiplier t is the row y with y(tz) = x(z), and the build checks the tie on the rows. A bordered8 record is for the bordered eight-block array, which we did not find in the sources we read: it has eight rows of one length, the first of skew type and the others symmetric, and a sentence on how the array was derived. A quaternary record has four rows of one odd length t, the first two of skew type, the parameters conference_order, which is 2t, and q, a prime congruent to 3 modulo 4, and the deposit, the key in baselines/references.bib of the published record of its rows and matrix; its sources are the two releases of Kline and the census that states the construction. Its matrix, of order 2t(q + 1), is built from the rows as site/skew.py states, and the build checks the quaternary conference matrix of the rows and the three matrices of order q + 1 exactly. The build rebuilds a found matrix from the rows with site/skew.py and compares it with the file. A found matrix of an order above 1200 has no file: its sha256 is that of the rebuilt text, one row per line as in a file. Up to order 8000 the build rebuilds the matrix, compares the sha256 and runs the same exact check. Above order 8000 the build checks in integers what the array asks of the rows and does not rebuild; the tests marked slow rebuild the matrix, compare the sha256 and run the exact check. The files of origin sagemath and repository were not produced by this repository's code. The site build decompresses each file, compares its sha256 with the one recorded here, and checks exactly that the matrix H of order n has entries 1 and -1 and satisfies H H^T = nI and H + H^T = 2I. A note says where a source that a construction goes back to is not cited. A matrix of origin product is built from two matrices by the construction of the source cited first in its record: the record names the outer skew-Hadamard matrix H = I + T of order h, the Goethals–Seidel array of a board entry with its skew block first or the stored matrix of order from_order, and the field of q = p^k elements by p and the coefficients of a monic irreducible modulus of degree k, the constant first, from which the amicable Hadamard matrices M and N of order q + 1 are built as site/skew.py states; the matrix is K = I ⊗ M + T ⊗ N, of order h(q + 1), and has no file. Its sha256 is that of the rebuilt text. The build checks H, M and N exactly and rebuilds K up to order 8000; above that order the tests marked slow rebuild K, compare the sha256 and run the exact check.",
   "matrices": [
     {
       "order": 8,
@@ -3925,6 +3925,50 @@
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-25 found no earlier skew-Hadamard matrix of order 3352; this reports the search and does not claim priority. The sources checked were the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, which gives t = 4 for m = 419, while 3352 = 2³ × 419; the skew directory of the repository [@kishan2026skew]; and a plain web search. Sources read on 2026-11-26 agree: the table in [@seberry1992hadamard] of the least t for which a skew-Hadamard matrix of order 2ᵗq is known gives t = 4 for q = 419; the census [@djokovic2025census] lists v = 419 among the 737 odd v below 2500 for which a skew-Hadamard matrix of order 4v is undecided, and does not cover orders 8v or 16v; and the note [@kumar2026skew] constructs skew-Hadamard matrices of order 4v for 106 of those v, of order 2ᵗv with t = 3 or 4 for twelve odd v, and of order 3(q + 1) for every prime power q congruent to 3 modulo 4, none of them of order 3352. Two more tables were read on 2026-11-26: the table in [@koukouvinos2008skew] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, for odd m below 500, gives t = 4 for m = 419, and the table in [@seberry2020hadamard], for odd q up to 999, gives t = 4 for q = 419. Neither has a skew-Hadamard matrix of order 3352 = 2³ × 419 or of a smaller order with this odd part. Other tables of skew-Hadamard orders in books were not read. A search of zbMATH Open [@zbmath2026open] on 2026-11-26 found no published skew-Hadamard matrix of order 3352 or of order 1676 = 4 × 419. The infinite families we know of were checked by arithmetic and none gives order 3352: the constructions from a prime power q need 3352 − 1, 3352/2 − 1 or 3352/4 − 1 to be a prime power of a suitable form, and 3351 = 3 × 1117, 1675 = 5² × 67 and 837 = 3³ × 31 are not prime powers, so the finite-field families of [@momihara2019constructions] do not apply. The other families in the list of skew-Hadamard orders in [@seberry1992hadamard] were tested by arithmetic on 2026-11-26: (p − 1)ᵘ + 1 for p the order of a skew-Hadamard matrix and u odd, (|t| + 1)(q + 1) for a prime power q = s² + 4t² congruent to 5 modulo 8, 4(q² + q + 1) for a prime power q [@spence1975skew], and mn(n − 1) from orthogonal designs [@seberry1978skew]. None gives order 3352. The family 3(q + 1) of [@kumar2026skew] and the other closed-form families we tested do not give order 3352 either. This check covers the families named in the sources above and is not a proof that no published construction applies."
     },
     {
+      "order": 3880,
+      "sha256": "7ebe8c5b272ca69eb6593d89bbdb72bcf9f0d14d6b2893355a141bdf8609ea0c",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 194,
+        "q": 19
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+---+-++--+++---+-++---+--+++++++++-++-+-+-+-+--+-++-+-+-+-+--+---------++-+++--+-+++---++--+-+++",
+        "+-+++--++++-++-+-+-+--+++++-++--+-+-++-+++++-+---+++-+-----+--+-+-++--+-----++-+-+-+--+----++---+",
+        "+++++--+++++-+---+--++++++-+++---+-++--+-+-+-++--+++---+++++-++-+-++--+-++--++-+-++---+-++++--+++",
+        "-++++---+--++--+---++++--+++----+-++-++-+-++--++--+--++++++-++-+-----++++--------+++--++-+++++++-"
+      ],
+      "multiplier": {
+        "generator": 35,
+        "order": 3
+      },
+      "row_sums": [
+        1,
+        1,
+        19,
+        5
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy, exactly, that the matrix plus its transpose is twice the identity and that the matrix times its transpose is n times the identity. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it exactly in the same way.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 19, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t97.json, and the matrix text is its file matrices/skew-3880.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000. Its table of one source for each order 4v gives t = 4 for v = 485: a skew-Hadamard matrix of order 2⁴ × 485 = 7760 is known to it, and by the rule stated with the table the orders 2ˢ × 485 with 2 ≤ s < 4 are open, among them 3880 = 2³ × 485. Its table of orders settled since the census does not list 3880. The deposit [@demessieres2026skew] reports a search of further sources, among them the releases of Kline, that found no earlier skew-Hadamard matrix of order 3880. That search was not repeated here, and this record does not claim priority."
+    },
+    {
       "order": 5336,
       "sha256": "3214df7815c6633a5eac3eb6ff6061f5d3b61ecc0002968a445af7db67103500",
       "construction": "Wallis–Whiteman bordered array",
@@ -4027,6 +4071,50 @@
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-25 found no earlier skew-Hadamard matrix of order 5392; this reports the search and does not claim priority. The sources checked were the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, which gives t = 18 for m = 337, while 5392 = 2⁴ × 337; the skew directory of the repository [@kishan2026skew]; and a plain web search. Order 5392 is also twice 2696: doubling the matrix of order 2696 found for this board on the same day, by the construction of [@wallis1971skew], gives another skew-Hadamard matrix of order 5392. Sources read on 2026-11-26 agree: the table in [@seberry1992hadamard] of the least t for which a skew-Hadamard matrix of order 2ᵗq is known gives t = 18 for q = 337; the census [@djokovic2025census] lists v = 337 among the 737 odd v below 2500 for which a skew-Hadamard matrix of order 4v is undecided, and does not cover orders 8v or 16v; and the note [@kumar2026skew] constructs skew-Hadamard matrices of order 4v for 106 of those v, of order 2ᵗv with t = 3 or 4 for twelve odd v, and of order 3(q + 1) for every prime power q congruent to 3 modulo 4, none of them of order 5392. Two more tables were read on 2026-11-26: the table in [@koukouvinos2008skew] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, for odd m below 500, gives t = 18 for m = 337, and the table in [@seberry2020hadamard], for odd q up to 999, gives t = 18 for q = 337. Neither has a skew-Hadamard matrix of order 5392 = 2⁴ × 337 or of a smaller order with this odd part. Other tables of skew-Hadamard orders in books were not read. A search of zbMATH Open [@zbmath2026open] on 2026-11-26 found no published skew-Hadamard matrix of order 1348 = 4 × 337 or 2696 = 2³ × 337. The infinite families we know of were checked by arithmetic and none gives order 5392: the constructions from a prime power q need 5392 − 1, 5392/2 − 1 or 5392/4 − 1 to be a prime power of a suitable form, and 5391 = 9 × 599, 2695 = 5 × 7² × 11 and 1347 = 3 × 449 are not prime powers; and 673 = 2 × 337 − 1 is a prime congruent to 1 modulo 16, which the two-block and four-block finite-field families of [@momihara2019constructions] do not cover. The other families in the list of skew-Hadamard orders in [@seberry1992hadamard] were tested by arithmetic on 2026-11-26: (p − 1)ᵘ + 1 for p the order of a skew-Hadamard matrix and u odd, (|t| + 1)(q + 1) for a prime power q = s² + 4t² congruent to 5 modulo 8, 4(q² + q + 1) for a prime power q [@spence1975skew], and mn(n − 1) from orthogonal designs [@seberry1978skew]. None gives order 5392. The family 3(q + 1) of [@kumar2026skew] and the other closed-form families we tested do not give order 5392 either. This check covers the families named in the sources above and is not a proof that no published construction applies."
     },
     {
+      "order": 7416,
+      "sha256": "9cfee2c8503f96a82eacc467f8bbb85fdbf2654d3c394ce5b6907cc1f9dc0078",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 618,
+        "q": 11
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+-+++-++--+----+----+-+-+-++-+-+-+-+++-++++-+---+---+-+--+++--++---++++--+++-++-+-+++--+++++--++-----++---+------+-+--+++-++++-++-++--+++-+++++--+++++--+++---++-----++-----+---++--+--+----+---++-+-++++++-+++--+++++--++-----++---+-+--+---++----+++--++---++-+-+++-+++-+----+---+-+-+-+--+-+-+-++++-++++-++--+---+",
+        "++---++--+++-+-+-+--+-+-------+++++++++----++--++-+--++-++---++++++----+++++++++-+--++++----+++---+-++----++-++++----+--+--+--++--+--+-+--+--+++-+++---+-+-+-+-+++---+---++-++-+-++-++--++-++-++-++++----+--++++--+-+++---++++----++-+---------++++------+++--+--++-+--++--++++---------+++++++-+-++-+-+-+---++--+++-",
+        "++-+-+--+-+++++---+-+++++--+---+--++-+-++-+-++-+---+-+------+++-++-+-+++-++-++-+------+-+-+---+-+--++++++++-+---+-+++-------+--+-++-++---+----+++++-+-+---+-+-----+-+--+++++++++---+--+++-+-++-+++--+-++--++-++----++-+++++-+-+--+-+++-+--+-++-----+--+----+++++-+-+++-+-------+++--++++-+--+-++--+-++++---+++++-+---",
+        "+--++--+++----+-+++++--+++-++-+-+--+--+++-+-+-+--++-+--++-+-+-+---++-++-+-+--+--+++-----++++++-+-++--++-++-+--++-+-++++--+--+++--+--+-+-++-++---+-+-+-----++-----++++-++---+----+--+--++-++-+---+-+--+++--++--++++-++--+++-+-+++-+--+-+++++++++++-++++-++---+++++--+++++-+-+-++++-++-+++-++-++-+-++-++--+-+++--++-+-+"
+      ],
+      "multiplier": {
+        "generator": 13,
+        "order": 17
+      },
+      "row_sums": [
+        1,
+        1,
+        3,
+        35
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy, exactly, that the matrix plus its transpose is twice the identity and that the matrix times its transpose is n times the identity. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it exactly in the same way.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 11, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t309.json, and the matrix text is its file matrices/skew-7416.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000. Its table of one source for each order 4v gives t = 4 for v = 927, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 927. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 927 up to 10,000 is known to it, and 7416 = 2³ × 927 is one of these orders. Its table of orders settled since the census does not list 7416. The deposit [@demessieres2026skew] reports a search of further sources, among them the releases of Kline, that found no earlier skew-Hadamard matrix of order 7416. That search was not repeated here, and this record does not claim priority."
+    },
+    {
       "order": 7496,
       "sha256": "399f8677bbf0bb33875438084d61ede744c4c684dc9a4f4ce8f8cf129a055162",
       "construction": "Wallis–Whiteman bordered array",
@@ -4090,6 +4178,94 @@
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-25 found no earlier skew-Hadamard matrix of order 7496; this reports the search and does not claim priority. The sources checked were the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, which gives t = 5 for m = 937, while 7496 = 2³ × 937; the skew directory of the repository [@kishan2026skew]; and a plain web search. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v for odd v below 2500 lists v = 937 as undecided. Two more tables were read on 2026-11-26: the table in [@koukouvinos2008skew] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known, for odd m below 500, stops below m = 937, and the table in [@seberry2020hadamard], for odd q up to 999, gives t = 5 for q = 937. Neither has a skew-Hadamard matrix of order 7496 = 2³ × 937 or of a smaller order with this odd part. Other tables of skew-Hadamard orders in books were not read. A search of zbMATH Open [@zbmath2026open] on 2026-11-26 found no published skew-Hadamard matrix of order 7496 or of order 3748 = 4 × 937. The infinite families we know of were checked by arithmetic and none gives order 7496: the constructions from a prime power q need 7496 − 1, 7496/2 − 1 or 7496/4 − 1 to be a prime power of a suitable form; 7495 = 5 × 1499 and 3747 = 3 × 1249 are not prime powers, and 1873 is a prime congruent to 1 modulo 16, which is neither 5 modulo 8 nor 9 modulo 16, so the two-block and four-block finite-field families of [@momihara2019constructions] do not apply. The prime 1873 is congruent to 17 modulo 32, and the release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices of orders 4040, 5192, 5960 and 6216 by this same bordered array from unions of classes of sixteenth powers in the fields of 1009, 1297, 1489 and 1553 elements, all primes of that kind, with a test for four fixed patterns of such unions; order 7496 is not among its orders, and 1873 is not among the primes below 250,000 that its test selects. Here the first row is constant on the classes of sixteenth powers and the other three are not. This check covers the families named in the sources above and is not a proof that no published construction applies."
     },
     {
+      "order": 8536,
+      "sha256": "111d541d5224c5cb915878c5d4f2685044fa2cf63169b416bff97bd03834c9e6",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 194,
+        "q": 43
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+---+-++--+++---+-++---+--+++++++++-++-+-+-+-+--+-++-+-+-+-+--+---------++-+++--+-+++---++--+-+++",
+        "+-+++--++++-++-+-+-+--+++++-++--+-+-++-+++++-+---+++-+-----+--+-+-++--+-----++-+-+-+--+----++---+",
+        "+++++--+++++-+---+--++++++-+++---+-++--+-+-+-++--+++---+++++-++-+-++--+-++--++-+-++---+-++++--+++",
+        "-++++---+--++--+---++++--+++----+-++-++-+-++--++--+--++++++-++-+-----++++--------+++--++-+++++++-"
+      ],
+      "multiplier": {
+        "generator": 35,
+        "order": 3
+      },
+      "row_sums": [
+        1,
+        1,
+        19,
+        5
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy, exactly, that the matrix plus its transpose is twice the identity and that the matrix times its transpose is n times the identity. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it exactly in the same way.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 43, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t97.json, and the matrix text is its file matrices/skew-8536.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000. Its table of one source for each order 4v gives t = 16 for v = 1067, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1067. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1067 up to 10,000 is known to it, and 8536 = 2³ × 1067 is one of these orders. Its table of orders settled since the census does not list 8536. The deposit [@demessieres2026skew] reports a search of further sources, among them the releases of Kline, that found no earlier skew-Hadamard matrix of order 8536. That search was not repeated here, and this record does not claim priority."
+    },
+    {
+      "order": 9640,
+      "sha256": "5b61907e2d8c2a2bbcd75e1a04ac2e79a8732ecc8f3cb3f0ea0aee46e809ed9d",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 482,
+        "q": 19
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+--+--++--+-+++-++-++----+-+----++-++--+++++++-+-+++++--++++--+-+--+++-++---+---++++------+-+--+---+-+-+-++---++----+++--++---++++--+++--+-+-+-+++-++-+-++++++----+++-+++--+---++-+-++----++-----+-+-------++--+--++++-+-++++--+--+---+-++--++-++",
+        "+++-++-+++---+++-+++----+----++--+-+---+--+++---+--++-+-++--+++-----++-+---+++-+-------+---++-++++++++-+-+-++-++-+---+-++--+-+++-+--+--+-+-+--------+--+++-+++++++-+---+++-+--+++++---++--+-+--++-+++---++-+++-+-++--++++-++++---+---+++---+--+--",
+        "++-+--+----+-+++-+--+++++++-+--++++--++-++---++------+++---+---+++++-++++++---+---++++++++++-+++--+-+++-+-+--+-++-+++-++----+-----++-++-+-+-+-+-+++--+--+-------+-+--+-+--+-++-----+-+-+++---++--+-+-+++--+--++-+-++-------++-+-++-++--++-+--+-+-",
+        "++-----+--+-++++++---++-+-+++--+-++++-+----+--++-++-+-+++++----+--+-++-+--+-+-+-++--+--+++-+-+++--+-+++--+---+++---+-+-+-++-+-+++++-+----+++++++--++-++-++++++--+--++-+++-++++--+--++--+++++-++----+-+++--+++++-+-+-+----++++-+++++++-++-+--+---+"
+      ],
+      "multiplier": {
+        "generator": 24,
+        "order": 15
+      },
+      "row_sums": [
+        1,
+        1,
+        1,
+        31
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy, exactly, that the matrix plus its transpose is twice the identity and that the matrix times its transpose is n times the identity. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it exactly in the same way.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 19, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t241.json, and the matrix text is its file matrices/skew-9640.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000. Its table of one source for each order 4v gives t = 22 for v = 1205, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1205. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1205 up to 10,000 is known to it, and 9640 = 2³ × 1205 is one of these orders. Its table of orders settled since the census does not list 9640. The deposit [@demessieres2026skew] reports a search of further sources, among them the releases of Kline, that found no earlier skew-Hadamard matrix of order 9640. That search was not repeated here, and this record does not claim priority."
+    },
+    {
       "order": 9672,
       "sha256": "82ee4e6a263e98b1aa725490654574208e66c9709f9fa7c65f6fbcc09f6dbbd8",
       "construction": "Wallis–Whiteman bordered array",
@@ -4136,6 +4312,50 @@
       "checked": "Before the record was stored, the matrix was also checked by two programs that share no code with the build: a script that rebuilds it row by row from a list of the group elements and the four rows and compares its rows as Python integers, and a C program that reads the matrix file and compares its rows by exclusive or and bit counts. The exact check of the build was run on the rebuilt matrix on 2026-11-26.",
       "generated": "bordered array of the four rows of this record; the rows are solution 0 of the search output solutions_orbit_masks.txt (sha256 06300e31f4556e7c3474a96f72fd37d587e92ce84001f04f65aa21b716da655f), written from the orbit file orbits.spec (sha256 81bcd1529d67fcf6941d823535cbce323b716df184f440e6575a01f26f277dae), and the matrix text is the file skew9672.txt of the search directory",
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-26 found no earlier skew-Hadamard matrix of order 9672; this reports the search and does not claim priority. The check is weaker than for the smaller orders on this board: 9672 = 2³ × 1209, and the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known stops at m = 999, so no table of known skew-Hadamard orders that we read covers this odd part at this order. What was checked is the following. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v for odd v below 2500 lists v = 1209 as undecided, so order 9672 is not the double of an order that census has, and neither 9672 nor its half 4836 is among the orders of the skew directory of the repository [@kishan2026skew] or of the release [@kline2026skew]. The infinite families we know of were checked by arithmetic: the constructions from a prime power q need 9672 − 1, 9672/2 − 1 or 9672/4 − 1 to be a prime power of a suitable form; 9671 = 19 × 509 and 4835 = 5 × 967 are not prime powers, and 2417 is a prime congruent to 1 modulo 16, which is neither 5 modulo 8 nor 9 modulo 16, so the two-block and four-block finite-field families of [@momihara2019constructions] do not apply. The release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices by this same array from rows of this same kind, constant on the classes of sixteenth powers in a field of p elements with p a prime congruent to 17 modulo 32, at p = 1009, 1297, 1489 and 1553, with a test for four fixed patterns of such rows. 2417 is such a prime; it is not one of those four and not among the primes below 250,000 that the test selects, so that release does not give order 9672, but the method used here is the one it describes. A web search for the order found nothing. Products of a smaller skew-Hadamard matrix with amicable matrices were not checked beyond the doubling above. This check is not a proof that no published construction applies."
+    },
+    {
+      "order": 9944,
+      "sha256": "86a000e96ef883c96de347d3ee41e2c2c07db97d332be4f075c4e83b95443aa9",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 226,
+        "q": 43
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "++++--+----+-+--+---+-+--+--+-+-+++++--++-------++-+---++--+++-+--+++++++--++-----+-+-++-++-+-+++-++-+-++++-++---",
+        "+-+++--+---+-----++-+---+-------+++++--++++--++-+---+---+-+++-+++-+--++----++-----+++++++-+++-+--+++++-+++-++---+",
+        "+++-++-+--++-+--++-++-+-++-++-+-++-++++---++-+++-+-+--+-+-+-++-++----+--+++-+-+-+-++-+++-----+++-+++----++++++--+",
+        "+-+-++++++---+++--++--+--+++---++----+-+++--+-----++++-+++-++++-+-+++-+++--+-++-++-+-+--++-+-+-++++++-++-+-----++"
+      ],
+      "multiplier": {
+        "generator": 16,
+        "order": 7
+      },
+      "row_sums": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy, exactly, that the matrix plus its transpose is twice the identity and that the matrix times its transpose is n times the identity. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it exactly in the same way.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 43, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t113.json, and the matrix text is its file matrices/skew-9944.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000. Its table of one source for each order 4v gives t = 27 for v = 1243, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1243. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1243 up to 10,000 is known to it, and 9944 = 2³ × 1243 is one of these orders. Its table of orders settled since the census does not list 9944. The deposit [@demessieres2026skew] reports a search of further sources, among them the releases of Kline, that found no earlier skew-Hadamard matrix of order 9944. That search was not repeated here, and this record does not claim priority."
     },
     {
       "order": 10376,
@@ -4296,6 +4516,94 @@
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-26 found no earlier skew-Hadamard matrix of order 12360; this reports the search and does not claim priority. The check is weaker than for the smaller orders on this board: 12360 = 2³ × 1545, and the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known stops at m = 999, so no table of known skew-Hadamard orders that we read covers this odd part at this order. What was checked is the following. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v for odd v below 2500 lists v = 1545 as undecided, so order 12360 is not the double of an order that census has, and neither 12360 nor its half 6180 is among the orders of the skew directory of the repository [@kishan2026skew] or of the release [@kline2026skew]. The infinite families we know of were checked by arithmetic: the constructions from a prime power q need 12360 − 1, 12360/2 − 1 or 12360/4 − 1 to be a prime power of a suitable form; 12359 = 17 × 727 and 6179 = 37 × 167 are not prime powers, and 3089 is a prime congruent to 1 modulo 16, which is neither 5 modulo 8 nor 9 modulo 16, so the two-block and four-block finite-field families of [@momihara2019constructions] do not apply. The release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices by this same array from rows of this same kind, constant on the classes of sixteenth powers in a field of p elements with p a prime congruent to 17 modulo 32, at p = 1009, 1297, 1489 and 1553, with a test for four fixed patterns of such rows. 3089 is such a prime; it is not one of those four and not among the primes below 250,000 that the test selects, so that release does not give order 12360, but the method used here is the one it describes. A web search for the order found nothing. Products of a smaller skew-Hadamard matrix with amicable matrices were not checked beyond the doubling above. This check is not a proof that no published construction applies."
     },
     {
+      "order": 13192,
+      "sha256": "9a8e6ff83e1a02f8752a8709c747ec16eb2f1b27c8fa6b76799b02083c743f8c",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 194,
+        "q": 67
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+---+-++--+++---+-++---+--+++++++++-++-+-+-+-+--+-++-+-+-+-+--+---------++-+++--+-+++---++--+-+++",
+        "+-+++--++++-++-+-+-+--+++++-++--+-+-++-+++++-+---+++-+-----+--+-+-++--+-----++-+-+-+--+----++---+",
+        "+++++--+++++-+---+--++++++-+++---+-++--+-+-+-++--+++---+++++-++-+-++--+-++--++-+-++---+-++++--+++",
+        "-++++---+--++--+---++++--+++----+-++-++-+-++--++--+--++++++-++-+-----++++--------+++--++-+++++++-"
+      ],
+      "multiplier": {
+        "generator": 35,
+        "order": 3
+      },
+      "row_sums": [
+        1,
+        1,
+        19,
+        5
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 67, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t97.json, and the matrix text is its file matrices/skew-13192.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 48 for v = 1649, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1649. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1649 up to 10,000 is known to it. Order 13192 = 2³ × 1649 is above 10,000 and below 2⁴⁸ × 1649, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 13192, and it does not claim that the order was open; neither does this record. That check was not repeated here."
+    },
+    {
+      "order": 14344,
+      "sha256": "19f3ec9f1185d01dd3032e9646556e30a19b184d6ba2da23df76fb359665624c",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 326,
+        "q": 43
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "++-+----+--++----++++-------++--+---+-+-+-+-+-++--+-++---++-++-++-+++-+-++-+---+--++-+++-+--+-+---+--+--+--+++--+-++--+-+-+-+-+-+++-++--+++++++----++++--++-++++-+-",
+        "+--+--+--+++---++-+--+++-++---+-+++++--+-+----++------++++-++++++++-+----+++-+++-+-+---+---++++-+--------+----++++++--++++-+-++-----+-+++--+---++-+--+++---++-++-++",
+        "---+-++-+--+++-+-++--+++-+-++-+++---++-+--+-+---+-+----+---+-+-++++++---++-+-+++-+----+--+--+++---++-++--+-+-++++-++----+-++-++++++-+-++++++-++++-++-++--+++-+++--+",
+        "+++++--+++-+--+++++----+----+-+-+++---+++--+-+---+---+-++-++---+--++++-+++-++-++++---++--++-+++---+--+-++++--++++++-++-+++++-+--+----++--++++++++----+-+++---+-++-+"
+      ],
+      "multiplier": {
+        "generator": 38,
+        "order": 9
+      },
+      "row_sums": [
+        1,
+        1,
+        17,
+        19
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 43, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t163.json, and the matrix text is its file matrices/skew-14344.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 4 for v = 1793, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1793. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1793 up to 10,000 is known to it. Order 14344 = 2³ × 1793 is above 10,000 and below 2⁴ × 1793, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 14344, and it does not claim that the order was open; neither does this record. That check was not repeated here."
+    },
+    {
       "order": 14792,
       "sha256": "cda1b173fafa3e3249f85ba075c3818bd45e743c16b495fe31f696cbf04211a9",
       "construction": "Wallis–Whiteman bordered array",
@@ -4420,6 +4728,50 @@
       "checked": "When the matrix was found, one program rebuilt it from the rows and checked it exactly: a C program that packs each row of the matrix into bits and compares every pair of rows. We ran that program again on 2026-11-26, and the sha256 recorded here is that of the matrix text it writes. The rows were also checked on their own by a separate program. The test of this repository that rebuilds the matrix, compares the sha256 and checks the two defining conditions exactly was run on 2026-11-26.",
       "generated": "bordered array of the four rows of this record; the rows are solution 0 of the search output solutions_orbit_masks.txt (sha256 d14a8ca106eb9c2170ce4c2fec1a5cfbf40c5adb06dcc5a00f84dbe05e09dbf0) and the rows of cert15176.json (sha256 cbeb045aeb9d2d3c2ccf6833bf89bb449855292eb89c093e6d9ce6e7c24cf3c3); the search directory holds no matrix file, and the sha256 is that of the text the program vcert writes from the certificate",
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-26 found no earlier skew-Hadamard matrix of order 15176; this reports the search and does not claim priority. The check is weaker than for the smaller orders on this board: 15176 = 2³ × 1897, and the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known stops at m = 999, so no table of known skew-Hadamard orders that we read covers this odd part at this order. What was checked is the following. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v for odd v below 2500 lists v = 1897 as undecided, so order 15176 is not the double of an order that census has. Neither 15176 nor its half 7588 is among the orders of the skew directory of the repository [@kishan2026skew] or of the release [@kline2026skew]. The infinite families we know of were checked by arithmetic: the constructions from a prime power q need 15176 − 1, 15176/2 − 1 or 15176/4 − 1 to be a prime power of a suitable form; 15175 = 5² × 607 and 7587 = 3³ × 281 are not prime powers, and 3793 is a prime congruent to 1 modulo 16, to 17 modulo 32 and to 1 modulo 48. The paper [@momihara2019constructions] states matrices for two blocks when q is congruent to 5 modulo 8 and for four blocks when q is congruent to 9 modulo 16, so its families do not apply. The release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices by this same array from rows constant on the classes of sixteenth powers in a field of p elements with p a prime congruent to 17 modulo 32, at p = 1009, 1297, 1489 and 1553, with a test for four fixed patterns of such rows. 3793 is such a prime; it is not one of those four and not among the primes below 250,000 that the test selects, so that release does not give order 15176. Here the first row is constant on the classes of sixteenth powers and the other three are not. The search that found the matrix also tested the order by program against the other closed-form families it lists: 3(q + 1) of [@kumar2026skew], 4(q² + q + 1) [@spence1975skew], (|t| + 1)(q + 1), (h − 1)ᵘ + 1, the orders mn(n − 1) from orthogonal designs [@seberry1978skew], and doubling and products of known orders with amicable orders, applied repeatedly. None gave order 15176; several of those rules were written from memory of the literature and not from the sources. The program had marked order 15176 as given by one more family, the lemma of [@wallis1973note] that gives a skew-Hadamard matrix of order m′(m′ − 1)(m − 1) from amicable Hadamard matrices of orders m and m′ when there is a skew-Hadamard matrix of order (m − 1)m′/m. We read the lemma in the paper. A Hadamard matrix has order 1, 2 or a multiple of 4, and with m and m′ such orders 15176 = 8 × 7 × 271 has this shape only for m′ = 8 and m = 272, since m′ = 2 would need the odd number m = 7589; and then (m − 1)m′/m = 271 × 8/272 is not an integer, so the condition fails and the lemma does not give order 15176; the program had left the condition out. One web query for the order found no page that mentions it. This check is not a proof that no published construction applies."
+    },
+    {
+      "order": 15368,
+      "sha256": "cb11a85a6a41250a622ace8a5ec4ab88c84a8c8ec0f791f6de7558ba86db3904",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 226,
+        "q": 67
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "++++--+----+-+--+---+-+--+--+-+-+++++--++-------++-+---++--+++-+--+++++++--++-----+-+-++-++-+-+++-++-+-++++-++---",
+        "+-+++--+---+-----++-+---+-------+++++--++++--++-+---+---+-+++-+++-+--++----++-----+++++++-+++-+--+++++-+++-++---+",
+        "+++-++-+--++-+--++-++-+-++-++-+-++-++++---++-+++-+-+--+-+-+-++-++----+--+++-+-+-+-++-+++-----+++-+++----++++++--+",
+        "+-+-++++++---+++--++--+--+++---++----+-+++--+-----++++-+++-++++-+-+++-+++--+-++-++-+-+--++-+-+-++++++-++-+-----++"
+      ],
+      "multiplier": {
+        "generator": 16,
+        "order": 7
+      },
+      "row_sums": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 67, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t113.json, and the matrix text is its file matrices/skew-15368.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 5 for v = 1921, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1921. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1921 up to 10,000 is known to it. Order 15368 = 2³ × 1921 is above 10,000 and below 2⁵ × 1921, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 15368, and it does not claim that the order was open; neither does this record. That check was not repeated here."
     },
     {
       "order": 15664,
@@ -4835,6 +5187,50 @@
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-26 found no earlier skew-Hadamard matrix of order 22088; this reports the search and does not claim priority. The check is weaker than for the smaller orders on this board: 22088 = 2³ × 2761, and the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known stops at m = 999, so no table of known skew-Hadamard orders that we read covers this odd part at this order. What was checked is the following. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v covers odd v below 2500 only and says nothing about v = 2761; no source read settles whether a skew-Hadamard matrix of order 11044 = 4 × 2761 is known, which would give order 22088 by doubling. Neither 22088 nor its half 11044 is among the orders of the skew directory of the repository [@kishan2026skew] or of the release [@kline2026skew]. The infinite families we know of were checked by arithmetic: the constructions from a prime power q need 22088 − 1, 22088/2 − 1 or 22088/4 − 1 to be a prime power of a suitable form; 22087 = 13 × 1699 and 11043 = 3³ × 409 are not prime powers, and 5521 is a prime congruent to 1 modulo 16, to 17 modulo 32 and to 1 modulo 48. The paper [@momihara2019constructions] states matrices for two blocks when q is congruent to 5 modulo 8 and for four blocks when q is congruent to 9 modulo 16, so its families do not apply. The release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices by this same array from rows constant on the classes of sixteenth powers in a field of p elements with p a prime congruent to 17 modulo 32, at p = 1009, 1297, 1489 and 1553, with a test for four fixed patterns of such rows. 5521 is such a prime; it is not one of those four and not among the primes below 250,000 that the test selects, so that release does not give order 22088. Here the first row is constant on the classes of sixteenth powers and the other three are not. The search that found the matrix also tested the order by program against the other closed-form families it lists: 3(q + 1) of [@kumar2026skew], 4(q² + q + 1) [@spence1975skew], (|t| + 1)(q + 1), (h − 1)ᵘ + 1, the orders mn(n − 1) from orthogonal designs [@seberry1978skew], and doubling and products of known orders with amicable orders, applied repeatedly. None gave order 22088; several of those rules were written from memory of the literature and not from the sources. One web query for the order found no page that mentions it. This check is not a proof that no published construction applies."
     },
     {
+      "order": 23504,
+      "sha256": "1b4951d734e89583454e4c528e7cfc7d450b77705d7bdcd0106ee0fb1f2b65bd",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 226,
+        "q": 103
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "++++--+----+-+--+---+-+--+--+-+-+++++--++-------++-+---++--+++-+--+++++++--++-----+-+-++-++-+-+++-++-+-++++-++---",
+        "+-+++--+---+-----++-+---+-------+++++--++++--++-+---+---+-+++-+++-+--++----++-----+++++++-+++-+--+++++-+++-++---+",
+        "+++-++-+--++-+--++-++-+-++-++-+-++-++++---++-+++-+-+--+-+-+-++-++----+--+++-+-+-+-++-+++-----+++-+++----++++++--+",
+        "+-+-++++++---+++--++--+--+++---++----+-+++--+-----++++-+++-++++-+-+++-+++--+-++-++-+-+--++-+-+-++++++-++-+-----++"
+      ],
+      "multiplier": {
+        "generator": 16,
+        "order": 7
+      },
+      "row_sums": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 103, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t113.json, and the matrix text is its file matrices/skew-23504.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 8 for v = 1469, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1469. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1469 up to 10,000 is known to it. Order 23504 = 2⁴ × 1469 is above 10,000 and below 2⁸ × 1469, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 23504, and it does not claim that the order was open; neither does this record. That check was not repeated here."
+    },
+    {
       "order": 23968,
       "sha256": "fd636d582befad34478d0ea5fa011b9c89cfda4a2ff65fa9b6fb87b2fde3e6d8",
       "construction": "Amicable product",
@@ -4996,6 +5392,94 @@
       "checked": "When the matrix was found, one program rebuilt it from the rows and checked it exactly: a C program that packs each row of the matrix into bits and compares every pair of rows. We ran that program again on 2026-11-26, and the sha256 recorded here is that of the matrix text it writes. The rows were also checked on their own by a separate program. The test of this repository that rebuilds the matrix, compares the sha256 and checks the two defining conditions exactly was run on 2026-11-26.",
       "generated": "bordered array of the four rows of this record; the rows are solution 0 of the search output solutions_orbit_masks.txt (sha256 cc1920862c7d02ab20b2ae8edece230f3cd79f4515107753b64b51c37b84d425) and the rows of cert28232.json (sha256 e6d0769b2e9b6d774b370e90e73d193a35869d06258615d8770555d9fb3a0dd9); the search directory holds no matrix file, and the sha256 is that of the text the program vcert writes from the certificate",
       "note": "The result has not been reviewed. A search of the sources named in this note on 2026-11-26 found no earlier skew-Hadamard matrix of order 28232; this reports the search and does not claim priority. The check is weaker than for the smaller orders on this board: 28232 = 2³ × 3529, and the table in [@cati2024database] of the least t for which a skew-Hadamard matrix of order 2ᵗm is known stops at m = 999, so no table of known skew-Hadamard orders that we read covers this odd part at this order. What was checked is the following. The census [@djokovic2025census] of skew-Hadamard matrices of order 4v covers odd v below 2500 only and says nothing about v = 3529; no source read settles whether a skew-Hadamard matrix of order 14116 = 4 × 3529 is known, which would give order 28232 by doubling. Neither 28232 nor its half 14116 is among the orders of the skew directory of the repository [@kishan2026skew] or of the release [@kline2026skew]. The infinite families we know of were checked by arithmetic: the constructions from a prime power q need 28232 − 1, 28232/2 − 1 or 28232/4 − 1 to be a prime power of a suitable form; 28231 = 7 × 37 × 109 and 14115 = 3 × 5 × 941 are not prime powers, and 7057 is a prime congruent to 1 modulo 16, to 17 modulo 32 and to 1 modulo 48. The paper [@momihara2019constructions] states matrices for two blocks when q is congruent to 5 modulo 8 and for four blocks when q is congruent to 9 modulo 16, so its families do not apply. The release [@kline2026skew] of 2026-11-19 gives skew-Hadamard matrices by this same array from rows constant on the classes of sixteenth powers in a field of p elements with p a prime congruent to 17 modulo 32, at p = 1009, 1297, 1489 and 1553, with a test for four fixed patterns of such rows. 7057 is such a prime; it is not one of those four and not among the primes below 250,000 that the test selects, so that release does not give order 28232. Here the first row is constant on the classes of sixteenth powers and the other three are not. The search that found the matrix also tested the order by program against the other closed-form families it lists: 3(q + 1) of [@kumar2026skew], 4(q² + q + 1) [@spence1975skew], (|t| + 1)(q + 1), (h − 1)ᵘ + 1, the orders mn(n − 1) from orthogonal designs [@seberry1978skew], and doubling and products of known orders with amicable orders, applied repeatedly. None gave order 28232; several of those rules were written from memory of the literature and not from the sources. One web query for the order found no page that mentions it. This check is not a proof that no published construction applies."
+    },
+    {
+      "order": 29488,
+      "sha256": "a887a301d04bcf022c3df3aaaa0a9da850c7d67df6f4e01add9175ce2190c331",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 194,
+        "q": 151
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+---+-++--+++---+-++---+--+++++++++-++-+-+-+-+--+-++-+-+-+-+--+---------++-+++--+-+++---++--+-+++",
+        "+-+++--++++-++-+-+-+--+++++-++--+-+-++-+++++-+---+++-+-----+--+-+-++--+-----++-+-+-+--+----++---+",
+        "+++++--+++++-+---+--++++++-+++---+-++--+-+-+-++--+++---+++++-++-+-++--+-++--++-+-++---+-++++--+++",
+        "-++++---+--++--+---++++--+++----+-++-++-+-++--++--+--++++++-++-+-----++++--------+++--++-+++++++-"
+      ],
+      "multiplier": {
+        "generator": 35,
+        "order": 3
+      },
+      "row_sums": [
+        1,
+        1,
+        19,
+        5
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 151, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t97.json, and the matrix text is its file matrices/skew-29488.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 19 for v = 1843, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 1843. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 1843 up to 10,000 is known to it. Order 29488 = 2⁴ × 1843 is above 10,000 and below 2¹⁹ × 1843, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 29488, and it does not claim that the order was open; neither does this record. That check was not repeated here."
+    },
+    {
+      "order": 38800,
+      "sha256": "a44a937c9bd87bafa6f7af32b3a262c63bac5dc5a3f80b4be36d28870fa2e780",
+      "construction": "Kline's construction",
+      "parameters": {
+        "conference_order": 194,
+        "q": 199
+      },
+      "sources": [
+        "kline2026real",
+        "kline2026odd",
+        "djokovic2026skew"
+      ],
+      "origin": "found",
+      "array": "quaternary",
+      "date": "2026-12-20",
+      "contributors": [
+        {
+          "name": "Michel de Messieres",
+          "github": "MicheldeMessieres"
+        }
+      ],
+      "deposit": "demessieres2026skew",
+      "rows": [
+        "+---+-++--+++---+-++---+--+++++++++-++-+-+-+-+--+-++-+-+-+-+--+---------++-+++--+-+++---++--+-+++",
+        "+-+++--++++-++-+-+-+--+++++-++--+-+-++-+++++-+---+++-+-----+--+-+-++--+-----++-+-+-+--+----++---+",
+        "+++++--+++++-+---+--++++++-+++---+-++--+-+-+-++--+++---+++++-++-+-++--+-++--++-+-++---+-++++--+++",
+        "-++++---+--++--+---++++--+++----+-++-++-+-++--++--+--++++++-++-+-----++++--------+++--++-+++++++-"
+      ],
+      "multiplier": {
+        "generator": 35,
+        "order": 3
+      },
+      "row_sums": [
+        1,
+        1,
+        19,
+        5
+      ],
+      "search": "The contributor found the rows with Primus, a search system of Transformer Lab, among rows that are constant on the orbits of a subgroup of multipliers. The search code is not published, and the deposit does not say how much of the space of such rows was searched.",
+      "checked": "Before the record was stored, two programs that share no code with the build checked the matrix. The first read the matrix file of this order in the deposit, which has the sha256 recorded here, and checked with numpy that the matrix plus its transpose is twice the identity, exactly, and that the matrix times its transpose is n times the identity on 40 random vectors of 1 and −1. The second built a skew-Hadamard matrix of this order from the same rows by the same construction in other conventions, after exact checks of its conference matrix and of its three matrices of order q + 1, and checked it in the same way, on 24 random vectors.",
+      "generated": "Kline's construction applied to the four rows of this record with q = 199, in the conventions of the deposit doi:10.5281/zenodo.25436071 (version 2); the rows are the sequences of its file sequences/t97.json, and the matrix text is its file matrices/skew-38800.txt.gz, uncompressed",
+      "note": "The result has not been reviewed. The census [@djokovic2026skew] covers the orders up to 10,000 only. Its table of one source for each order 4v gives t = 27 for v = 2425, the least t for which the constructions named with the table give a matrix of order 2ᵗ × 2425. Since that order is above 10,000, by the rule stated with the table no skew-Hadamard matrix of order 2ˢ × 2425 up to 10,000 is known to it. Order 38800 = 2⁴ × 2425 is above 10,000 and below 2²⁷ × 2425, and no table we read covers it. The deposit [@demessieres2026skew] reports that the constructions listed in the census, applied up to order 40,000 together with doubling, give no matrix of order 38800, and it does not claim that the order was open; neither does this record. That check was not repeated here."
     }
   ]
 }

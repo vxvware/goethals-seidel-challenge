@@ -518,6 +518,27 @@ TIED = {
 # Each joins the orders of the bordered array, with 48 orbits of a multiplier of order (w - 1)/48, so that
 # the tests of that array, the slow ones among them, cover it. A further order of this kind is one line above.
 BORDERED |= {order: ([w], [g], (w - 1) // 48, 48) for order, (w, g, *_) in TIED.items()}
+# The found matrices from Kline's construction: order -> (t, q, the sha256 of the matrix file of that order in
+# the deposit demessieres2026skew, as its README lists it). The rows of length t up to 300 are board entries.
+QUATERNARY = {
+    3880: (97, 19, "7ebe8c5b272ca69eb6593d89bbdb72bcf9f0d14d6b2893355a141bdf8609ea0c"),
+    7416: (309, 11, "9cfee2c8503f96a82eacc467f8bbb85fdbf2654d3c394ce5b6907cc1f9dc0078"),
+    8536: (97, 43, "111d541d5224c5cb915878c5d4f2685044fa2cf63169b416bff97bd03834c9e6"),
+    9640: (241, 19, "5b61907e2d8c2a2bbcd75e1a04ac2e79a8732ecc8f3cb3f0ea0aee46e809ed9d"),
+    9944: (113, 43, "86a000e96ef883c96de347d3ee41e2c2c07db97d332be4f075c4e83b95443aa9"),
+    13192: (97, 67, "9a8e6ff83e1a02f8752a8709c747ec16eb2f1b27c8fa6b76799b02083c743f8c"),
+    14344: (163, 43, "19f3ec9f1185d01dd3032e9646556e30a19b184d6ba2da23df76fb359665624c"),
+    15368: (113, 67, "cb11a85a6a41250a622ace8a5ec4ab88c84a8c8ec0f791f6de7558ba86db3904"),
+    23504: (113, 103, "1b4951d734e89583454e4c528e7cfc7d450b77705d7bdcd0106ee0fb1f2b65bd"),
+    29488: (97, 151, "a887a301d04bcf022c3df3aaaa0a9da850c7d67df6f4e01add9175ce2190c331"),
+    38800: (97, 199, "a44a937c9bd87bafa6f7af32b3a262c63bac5dc5a3f80b4be36d28870fa2e780"),
+}
+QUATERNARY_ENTRIES = {
+    97: "n97-3341951b2d96c540e00a",
+    113: "n113-21902e3249030b90106f",
+    163: "n163-b7c6f907a4b69d7e830b",
+    241: "n241-9714194edb843dee6dee",
+}
 
 
 def block_matrix(pattern, names):
@@ -596,7 +617,7 @@ def above_records(data):
     """The found matrices of orders above the range of the board, which have no stored file."""
     stored = orders.validate_matrices(orders.load_matrices(), data, Bibliography())
     found = {order: x for order, x in stored.items() if orders.beyond_range(data, order) and x["origin"] == "found"}
-    assert sorted(found) == sorted([*BORDERED, 3352, 5392]) and found[5392]["array"] == "bordered8"
+    assert sorted(found) == sorted([*BORDERED, 3352, 5392, *QUATERNARY]) and found[5392]["array"] == "bordered8"
     return found
 
 
@@ -1699,6 +1720,11 @@ def test_inconsistent_matrix_records_are_rejected(data):
         lambda m: of(m, 5392).update(file="matrices/skew/skew-5392.txt.xz"),
         lambda m: m[0].pop("file"),
         lambda m: next(x for x in m if x["origin"] == "found").pop("block_signs"),
+        # A matrix from Kline's construction names its deposit and has the census and Kline's releases first.
+        lambda m: of(m, 3880).pop("deposit"),
+        lambda m: of(m, 3880).update(deposit="nobody1900nothing"),
+        lambda m: of(m, 3880).update(sources=["kline2026odd", "kline2026real", "djokovic2026skew"]),
+        lambda m: of(m, 1416).update(array="quaternary", deposit="demessieres2026skew"),
     ):
         broken = copy.deepcopy(doc)
         change(broken["matrices"])
@@ -1794,7 +1820,7 @@ def test_every_written_matrix_is_skew_hadamard(board, data, states, tmp_path):
     assert not (tmp_path / skew.file_name(7496)).exists()
     assert (tmp_path / skew.rows_file_name(7496)).read_text().split() == above[7496]["rows"]
     (tmp_path / skew.rows_file_name(7496)).unlink()
-    assert {o for o in above if skew.has_download(o)} == {1416, 1712, 2360, 2696, 3352, 5336, 5392}
+    assert {o for o in above if skew.has_download(o)} == {1416, 1712, 2360, 2696, 3352, 3880, 5336, 5392}
     assert skew.has_download(7070) and not skew.has_download(7072) and skew.rebuilt_in_build(7496)
     with pytest.raises(ValueError, match="does not match its sha256"):
         module.write_above_matrix(tmp_path, above[1416] | {"sha256": "0" * 64}, quick=True)
@@ -1820,7 +1846,7 @@ def test_order_pages_cover_the_rows_without_a_board_cell(board, data, states, tm
 
     tmp_path = pages
     written = {int(p.stem.removeprefix("skew-")) for p in (tmp_path / "orders").iterdir()}
-    above = set(BORDERED) | {3352, 5392} | set(PRODUCTS)
+    above = set(BORDERED) | {3352, 5392} | set(PRODUCTS) | set(QUATERNARY)
     assert written == {4 * n for n in range(2, 301, 2)} | above and len(written) == 150 + len(above)
     is_open = set(data["types"]["skew-hadamard"]["open"])
     for order in sorted(written):
@@ -2120,4 +2146,218 @@ def test_product_is_rebuilt_and_checked_exactly(board, data, order):
     outer = site_build().product_outer(x, board[1])
     text = skew.product_text(outer, *skew.product_factors(x, outer))
     assert hashlib.sha256(text.encode()).hexdigest() == x["sha256"]
+    assert skew.check_skew_text(text) == order
+
+
+def quaternary_records(data):
+    found = {order: x for order, x in above_records(data).items() if x["array"] == "quaternary"}
+    assert sorted(found) == sorted(QUATERNARY)
+    return found
+
+
+def test_kline_records_give_the_matrices_of_the_deposit(data):
+    """Each record's rows and q give the matrix file of its order in the deposit, whose sha256 it records.
+
+    The rows of length up to 300 are the rows of the board entry of that length, and the build rebuilds the
+    matrices up to order 8000 here; the tests marked slow rebuild the others.
+    """
+    import skew
+
+    for order, x in quaternary_records(data).items():
+        t, q, digest = QUATERNARY[order]
+        assert x["sha256"] == digest and x["parameters"] == {"conference_order": 2 * t, "q": q}
+        assert order == 2 * t * (q + 1) and x["construction"] == "Kline's construction" and "file" not in x
+        assert tuple(x["sources"]) == orders.QUATERNARY_SOURCES and x["deposit"] == "demessieres2026skew"
+        assert x["date"] == "2026-12-20"
+        assert x["contributors"] == [{"name": "Michel de Messieres", "github": "MicheldeMessieres"}]
+        rows = skew.quaternary_rows(x)
+        assert x["row_sums"][:2] == [1, 1] and sum(s * s for s in x["row_sums"]) == 4 * t
+        if t in QUATERNARY_ENTRIES:
+            entry = read_json(ROOT / f"quadruples/{QUATERNARY_ENTRIES[t]}.json")
+            assert entry["n"] == t and [[1 if c == "+" else -1 for c in line] for line in rows] == entry["rows"]
+        else:
+            assert t > BOARD_MAX_N
+        if skew.rebuilt_in_build(order):
+            assert skew.stored_text(x, check=False).count("\n") == order
+    # The five orders below 10,000 have the census entry in their Before cell, the six above have none.
+    before = site_build().NEW_RESULT_BEFORE
+    assert [before["Skew-Hadamard", o] for o in sorted(QUATERNARY) if o < 10000] == [
+        "smallest known: 2⁴ × 485",
+        "smallest known: 2⁴ × 927",
+        "smallest known: 2¹⁶ × 1067",
+        "smallest known: 2²² × 1205",
+        "smallest known: 2²⁷ × 1243",
+    ]
+    assert {before["Skew-Hadamard", o] for o in QUATERNARY if o > 10000} == {"no table covers this order"}
+
+
+def test_kline_construction_gives_skew_hadamard_matrices_at_lengths_3_and_5():
+    """Every quadruple of length 3 or 5 with two rows of skew type gives skew-Hadamard matrices for q = 3, 7, 11.
+
+    The quadruples are all rows a, b of skew type and c, d whose periodic autocorrelations add to zero at
+    every nonzero shift. Each conference matrix passes its exact check, and each matrix the exact check of
+    the build.
+    """
+    import itertools
+
+    import skew
+
+    def paf(row):
+        x = [1 if c == "+" else -1 for c in row]
+        return tuple(sum(x[j] * x[(j + s) % len(x)] for j in range(len(x))) for s in range(1, len(x)))
+
+    for t in (3, 5):
+        half = (t - 1) // 2
+        skew_rows = [
+            "+" + "".join(h) + "".join(reversed("".join(h).translate(skew.SWAP)))
+            for h in itertools.product("+-", repeat=half)
+        ]
+        any_rows = ["".join(x) for x in itertools.product("+-", repeat=t)]
+        quadruples = [
+            (a, b, c, d)
+            for a, b, c, d in itertools.product(skew_rows, skew_rows, any_rows, any_rows)
+            if not any(map(sum, zip(paf(a), paf(b), paf(c), paf(d), strict=True)))
+        ]
+        assert quadruples, t
+        for rows in quadruples:
+            skew.check_conference(rows)
+            for q in (3, 7, 11):
+                assert skew.check_skew_text(skew.quaternary_text(rows, q)) == 2 * t * (q + 1)
+
+
+def test_paley_matrices_are_a_ra_and_cra_on_the_projective_line():
+    """A, S and T are Paley's matrix A, RA and CRA, as the census states them.
+
+    The points of the projective line are the vectors (x, 1) and (1, 0), in this order. A has 1 on the
+    diagonal and the character of the determinant of the two points elsewhere. A matrix g of order 2 acts by
+    the signed permutation matrix with the character of l in row p' and column p, where g p = l p'; R is the
+    one of g = (1, 0; 0, -1) and C the one of g = (0, -1; 1, 0). A single changed sign fails the check.
+    """
+    import numpy as np
+
+    import skew
+
+    for q in (3, 7, 11, 19, 23, 43, 199):
+
+        def chi(x, q=q):
+            return 0 if x % q == 0 else (1 if pow(x, (q - 1) // 2, q) == 1 else -1)
+
+        points = [(x, 1) for x in range(q)] + [(1, 0)]
+
+        def signed(g, q=q, points=points):
+            m = np.zeros((q + 1, q + 1), dtype=int)
+            for k, (x, y) in enumerate(points):
+                u, w = (g[0] * x + g[1] * y) % q, (g[2] * x + g[3] * y) % q
+                scale, image = (w, (u * pow(w, -1, q) % q, 1)) if w else (u, (1, 0))
+                m[points.index(image), k] = chi(scale)
+            return m
+
+        a = np.array([[1 if u == v else chi(u[0] * v[1] - u[1] * v[0]) for v in points] for u in points])
+        r, c = signed((1, 0, 0, -1)), signed((0, -1, 1, 0))
+        got = [np.array([[1 if ch == "+" else -1 for ch in line] for line in x]) for x in skew.paley_matrices(q)]
+        assert all(np.array_equal(x, y) for x, y in zip(got, (a, r @ a, c @ r @ a), strict=True)), q
+    a, s, t = ([[1 if ch == "+" else -1 for ch in line] for line in x] for x in skew.paley_matrices(7))
+    flipped = [row[:] for row in t]
+    flipped[1][2] = flipped[2][1] = -t[1][2]
+    for bad in ((a, s, s), (a, s, flipped), (s, s, t), (a, a, t)):
+        with pytest.raises(ValueError):
+            skew.check_paley(*bad)
+    for q in (13, 15, 17, 2):
+        with pytest.raises(ValueError, match="not a prime congruent to 3 modulo 4"):
+            skew.paley_matrices(q)
+
+
+def test_kline_checks_reject_a_changed_record(data):
+    """A changed row, multiplier, sum or parameter fails the exact checks of the build."""
+    import skew
+
+    x = quaternary_records(data)[3880]
+    assert skew.quaternary_rows(copy.deepcopy(x)) == x["rows"]
+
+    def flip(line, j):
+        return line[:j] + line[j].translate(skew.SWAP) + line[j + 1 :]
+
+    def rows(k, j):
+        return lambda y: y["rows"].__setitem__(k, flip(y["rows"][k], j))
+
+    def sums(k, j):
+        def change(y):
+            rows(k, j)(y)
+            y["row_sums"][k] = sum(1 if c == "+" else -1 for c in y["rows"][k])
+
+        return change
+
+    for change, match in (
+        (rows(0, 1), "not of skew type"),
+        (rows(2, 0), "row sums"),
+        (sums(3, 0), "autocorrelations"),
+        (lambda y: y["multiplier"].update(generator=2), "does not have order 3"),
+        (lambda y: y["multiplier"].update(generator=96, order=2), "not fixed by the multiplier 96"),
+        (lambda y: y["parameters"].update(q=23), "do not agree"),
+        (lambda y: y["parameters"].update(q=17), "not a prime congruent to 3 modulo 4"),
+        (lambda y: y["parameters"].update(conference_order=196), "do not agree"),
+        (lambda y: y["rows"].pop(), "four rows"),
+    ):
+        y = copy.deepcopy(x)
+        change(y)
+        with pytest.raises(ValueError, match=match):
+            skew.quaternary_rows(y)
+    # The conference matrix of rows that fail a condition fails its own check.
+    with pytest.raises(ValueError, match="not orthogonal"):
+        skew.check_conference((*x["rows"][:2], flip(x["rows"][2], 0), x["rows"][3]))
+    with pytest.raises(ValueError, match="not skew-symmetric"):
+        skew.check_conference((flip(x["rows"][0], 1), *x["rows"][1:]))
+    assert pow(96, 2, 97) == 1 and pow(35, 3, 97) == 1
+
+
+def test_pages_of_kline_orders_state_the_construction_and_the_checks(data, pages):
+    from test_site import SLUGS, visible
+
+    import skew
+
+    for order, x in quaternary_records(data).items():
+        t, q, digest = QUATERNARY[order]
+        page = (pages / f"orders/skew-{order}.html").read_text()
+        text = visible(page)
+        assert f"Construction: Kline's construction, quaternary conference matrix of order {2 * t}, q = {q} " in text
+        assert "The four rows were found by Michel de Messieres with a computer search" in text
+        assert "the matrix was published on 2026-12-20 in the deposit" in text
+        assert f"built from a Goethals–Seidel quadruple of length {t} by the construction of Kline" in text
+        assert (
+            "The construction is stated in the census" in text and "None of the three has been peer reviewed." in text
+        )
+        assert f"Let t = {t}, and read each of the four rows" in text and f"Let q = {q}, a prime" in text
+        assert all(line in page for line in x["rows"])
+        assert f"The row sums are {skew.listing(x['row_sums'])}, and their squares add to 4t = {4 * t}." in text
+        assert f"The matrix U of order 2t = {2 * t} is made of four blocks of order t" in text
+        assert "These are the matrices A, RA and CRA of the census" in text
+        assert f"The matrix H of order {order} = 2t(q + 1) is I ⊗ A + U 1 ⊗ S + U 2 ⊗ T" in text
+        assert f"= {order}I." in text and "H + H T = 2I" in text
+        assert f"checks U T = −U, UU * = {2 * t - 1}I and the stated properties of A, S and T exactly" in text
+        assert ("It does not rebuild H" in text) == (not skew.rebuilt_in_build(order))
+        assert ("It then rebuilds H, compares the sha256" in text) == skew.rebuilt_in_build(order)
+        assert "The result has not been reviewed." in text and "Primus" in text
+        assert ("does not claim priority" in text) == (order < 10000)
+        assert ("does not claim that the order was open" in text) == (order > 10000)
+        assert (f'href="../matrices/skew-{order}.txt" download' in page) == skew.has_download(order)
+        if not skew.has_download(order):
+            assert f"The sha256 of that text is {digest}" in text
+        for key in ("kline2026real", "kline2026odd", "djokovic2026skew", "demessieres2026skew", "djokovic2014some"):
+            assert f'href="../references.html#ref-{key}"' in page, key
+        assert not re.search(SLUGS, text), re.search(SLUGS, text).group(0)
+        assert "—" not in text and "[@" not in text and "to our knowledge" not in text
+        assert "first skew" not in text.lower() and "new record" not in text.lower()
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("order", sorted(o for o in QUATERNARY if o > 8000))
+def test_kline_matrix_is_rebuilt_and_checked_exactly(data, order):
+    """The build checks the rows and the factors only at these orders; this rebuilds H, compares the sha256 and
+    checks it exactly."""
+    import hashlib
+
+    import skew
+
+    text = skew.found_text(quaternary_records(data)[order])
+    assert hashlib.sha256(text.encode()).hexdigest() == QUATERNARY[order][2]
     assert skew.check_skew_text(text) == order

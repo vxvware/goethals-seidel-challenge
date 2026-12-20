@@ -39,6 +39,7 @@ PARAMETER_WORDS = {
     "m": "m = {}",
     "v": "v = {}",
     "group_order": "group of order {}",
+    "conference_order": "quaternary conference matrix of order {}",
     "amicable_order": "amicable matrices of order {}",
     "from_order": "of a matrix of order {}",
 }
@@ -625,12 +626,215 @@ def product_text(outer: str, m: Sequence[str], n: Sequence[str]) -> str:
     return "".join(out)
 
 
+def is_paley_prime(q: int) -> bool:
+    """Whether q is a prime congruent to 3 modulo 4, the q of Kline's construction as the board uses it."""
+    return q % 4 == 3 and all(q % d for d in range(2, math.isqrt(q) + 1))
+
+
+def quaternary_rows(record: JSONObject) -> list[str]:
+    """The four rows of a found matrix from Kline's construction, after an exact check of what its record says.
+
+    The record gives four rows of + and - of odd length t and a prime q
+    congruent to 3 modulo 4, with conference_order 2t and order 2t(q + 1). The
+    first two rows are of skew type (x[0] = 1 and x[t - j] = -x[j] for j != 0).
+    Each row is fixed by the multiplier g of the record, x[g j mod t] = x[j],
+    and g has the stated order modulo t. The row sums are the ones stated, and
+    the periodic autocorrelations of the four rows add to zero at every nonzero
+    shift. The conference matrix of the rows passes check_conference and the
+    matrices of q pass check_paley. Raises ValueError otherwise.
+    """
+    name, p, lines = label(record), record["parameters"], record["rows"]
+    t = len(lines[0]) if lines else 0
+    if len(lines) != 4 or t % 2 == 0 or any(len(line) != t or line.strip("+-") for line in lines):
+        raise ValueError(f"{name}: the record does not hold four rows of + and - of one odd length")
+    q = p["q"]
+    if not is_paley_prime(q):
+        raise ValueError(f"{name}: q = {q} is not a prime congruent to 3 modulo 4")
+    if (p["conference_order"], record["order"]) != (2 * t, 2 * t * (q + 1)):
+        raise ValueError(f"{name}: the orders do not agree with rows of length {t} and q = {q}")
+    rows = [[1 if c == "+" else -1 for c in line] for line in lines]
+    if any(x[0] != 1 or any(x[t - j] != -x[j] for j in range(1, t)) for x in rows[:2]):
+        raise ValueError(f"{name}: the first two rows are not of skew type")
+    g, h = record["multiplier"]["generator"], record["multiplier"]["order"]
+    if math.gcd(g, t) != 1 or min(k for k in range(1, t) if pow(g, k, t) == 1) != h:
+        raise ValueError(f"{name}: {g} does not have order {h} modulo {t}")
+    if any(x[g * j % t] != x[j] for x in rows for j in range(t)):
+        raise ValueError(f"{name}: a row is not fixed by the multiplier {g}")
+    if [sum(x) for x in rows] != record["row_sums"]:
+        raise ValueError(f"{name}: the row sums are not {record['row_sums']}")
+    if any(sum(x[j] * x[(j + s) % t] for x in rows for j in range(t)) for s in range(1, t)):
+        raise ValueError(f"{name}: the periodic autocorrelations of the rows do not add to zero")
+    try:
+        check_conference(tuple(lines))
+        paley_matrices(q)
+    except ValueError as error:
+        raise ValueError(f"{name}: {error}") from error
+    return lines
+
+
+def quaternary_conference(rows: Sequence[str]) -> tuple[Matrix, Matrix]:
+    """The real and imaginary parts of the quaternary matrix U of four rows a, b, c, d of length t.
+
+    U has order 2t and four blocks of order t, whose rows r and columns s are
+    indexed by the integers modulo t. Write [x, y] for (x + iy)/(1 + i), x and
+    y each 1 or -1, which is x when y = x and iy when y = -x. In row r and
+    column s the upper left block holds [a(s - r), b(r - s)], the upper right
+    [c(-r - s), -d(s - r)], the lower left [-c(-r - s), d(r - s)] and the lower
+    right [a(s - r), b(s - r)], except that the diagonals of the upper left
+    and lower right blocks are 0. These are the conventions of the deposit
+    demessieres2026skew, whose matrix files quaternary_text reproduces.
+    """
+    a, b, c, d = ([1 if ch == "+" else -1 for ch in line] for line in rows)
+    t = len(a)
+    re = [[0] * (2 * t) for _ in range(2 * t)]
+    im = [[0] * (2 * t) for _ in range(2 * t)]
+
+    def put(i: int, j: int, x: int, y: int) -> None:
+        if x == y:
+            re[i][j] = x
+        else:
+            im[i][j] = y
+
+    for r in range(t):
+        for s in range(t):
+            if r != s:
+                put(r, s, a[(s - r) % t], b[(r - s) % t])
+                put(t + r, t + s, a[(s - r) % t], b[(s - r) % t])
+            put(r, t + s, c[(-r - s) % t], -d[(s - r) % t])
+            put(t + r, s, -c[(-r - s) % t], d[(r - s) % t])
+    return re, im
+
+
+@cache
+def check_conference(rows: tuple[str, ...]) -> None:
+    """Raise ValueError unless the matrix U of the rows has U^T = -U and U U* = (k - 1)I, with k its order.
+
+    U* is the conjugate transpose of U. Each row of U is packed into four
+    integers, with a bit set where its entry is 1, -1, i or -i. The real and
+    imaginary parts of the product of row i with the conjugate of row j are
+    counts of the positions where the two entries are of each kind, so the
+    arithmetic is exact.
+    """
+    re, im = quaternary_conference(rows)
+    k = len(re)
+    if any(re[j][i] != -re[i][j] or im[j][i] != -im[i][j] for i in range(k) for j in range(i + 1)):
+        raise ValueError("the quaternary matrix is not skew-symmetric")
+
+    def bits(row: Sequence[int], value: int) -> int:
+        return int("".join("1" if x == value else "0" for x in row), 2)
+
+    packed = [(bits(re[i], 1), bits(re[i], -1), bits(im[i], 1), bits(im[i], -1)) for i in range(k)]
+    for i in range(k):
+        one, minus_one, unit, minus_unit = packed[i]
+        for j in range(i + 1):
+            one_j, minus_one_j, unit_j, minus_unit_j = packed[j]
+            # The products 1, -1, i and -i of an entry of row i with the conjugate of the entry of row j.
+            plus = (one & one_j) | (minus_one & minus_one_j) | (unit & unit_j) | (minus_unit & minus_unit_j)
+            minus = (one & minus_one_j) | (minus_one & one_j) | (unit & minus_unit_j) | (minus_unit & unit_j)
+            plus_i = (unit & one_j) | (minus_unit & minus_one_j) | (one & minus_unit_j) | (minus_one & unit_j)
+            minus_i = (unit & minus_one_j) | (minus_unit & one_j) | (one & unit_j) | (minus_one & minus_unit_j)
+            product = (plus.bit_count() - minus.bit_count(), plus_i.bit_count() - minus_i.bit_count())
+            if product != ((k - 1, 0) if i == j else (0, 0)):
+                raise ValueError(f"rows {j} and {i} of the quaternary matrix are not orthogonal")
+
+
+@cache
+def paley_matrices(q: int) -> tuple[list[str], list[str], list[str]]:
+    """The matrices A, S and T of order q + 1 of Kline's construction as lines of + and -, after check_paley.
+
+    q is a prime congruent to 3 modulo 4 and chi the quadratic character
+    modulo q. Rows and columns are indexed by 0, 1, ..., q - 1 and then
+    infinity; x and y below are among 0, ..., q - 1, with arithmetic modulo q.
+    A has 1 on the diagonal, chi(x - y) in row x and column y for x != y, and
+    off the diagonal 1 in row infinity and -1 in column infinity. S has
+    chi(x + y) in row x and column y, or -1 where x + y = 0, and 1 in row and
+    column infinity. T has -chi(xy - 1) in row x and column y, or chi(x) where
+    xy = 1; -chi(x) in row x and column infinity and in row infinity and column
+    x for x != 0, 1 there for x = 0, and -1 in row and column infinity. These
+    are the matrices A, RA and CRA of djokovic2026skew in the conventions of
+    the deposit demessieres2026skew.
+    """
+    if not is_paley_prime(q):
+        raise ValueError(f"q = {q} is not a prime congruent to 3 modulo 4")
+    chi = [0] + [1 if pow(x, (q - 1) // 2, q) == 1 else -1 for x in range(1, q)]
+    m = q + 1
+    a, s, t = ([[0] * m for _ in range(m)] for _ in range(3))
+    for x in range(q):
+        for y in range(q):
+            a[x][y] = 1 if x == y else chi[(x - y) % q]
+            s[x][y] = chi[(x + y) % q] if (x + y) % q else -1
+            t[x][y] = chi[x] if x * y % q == 1 else -chi[(x * y - 1) % q]
+        a[x][q], a[q][x] = -1, 1
+        s[x][q] = s[q][x] = 1
+        t[x][q] = t[q][x] = -chi[x] if x else 1
+    a[q][q], s[q][q], t[q][q] = 1, 1, -1
+    check_paley(a, s, t)
+
+    def lines(x: Matrix) -> list[str]:
+        return matrix_text(x).split()
+
+    return lines(a), lines(s), lines(t)
+
+
+def check_paley(a: Matrix, s: Matrix, t: Matrix) -> None:
+    """Raise ValueError unless A, S, T of order m have the properties Kline's construction asks of them, exactly.
+
+    The entries are 1 and -1, A + A^T = 2I, S and T are symmetric,
+    A A^T = S S^T = T T^T = mI, A S^T = S A^T, A T^T = T A^T and
+    S T^T = -T S^T. Each row is packed into an integer with a bit set where its
+    entry is -1, and the inner product of two rows is m minus twice the number
+    of positions in which they differ.
+    """
+    m = len(a)
+    if any(len(x) != m or any(len(row) != m or any(v not in (1, -1) for v in row) for row in x) for x in (a, s, t)):
+        raise ValueError("A, S and T are not square matrices of one order with entries 1 and -1")
+    if any(a[x][x] != 1 or any(a[x][y] != -a[y][x] for y in range(x)) for x in range(m)):
+        raise ValueError("A + A^T is not 2I")
+    if any(s[x][y] != s[y][x] or t[x][y] != t[y][x] for x in range(m) for y in range(x)):
+        raise ValueError("S or T is not symmetric")
+    bits = str.maketrans("+-", "01")
+    pa, ps, pt = ([int(line.translate(bits), 2) for line in matrix_text(x).split()] for x in (a, s, t))
+
+    def dot(u: int, v: int) -> int:
+        return m - 2 * (u ^ v).bit_count()
+
+    for x in range(m):
+        for y in range(m):
+            if x != y and (dot(pa[x], pa[y]) or dot(ps[x], ps[y]) or dot(pt[x], pt[y])):
+                raise ValueError("A, S or T is not a Hadamard matrix")
+            if (
+                dot(pa[x], ps[y]) != dot(ps[x], pa[y])
+                or dot(pa[x], pt[y]) != dot(pt[x], pa[y])
+                or dot(ps[x], pt[y]) != -dot(pt[x], ps[y])
+            ):
+                raise ValueError("A, S and T do not have A S^T = S A^T, A T^T = T A^T and S T^T = -T S^T")
+
+
+def quaternary_text(rows: Sequence[str], q: int) -> str:
+    """The matrix H = I ⊗ A + U1 ⊗ S + U2 ⊗ T of Kline's construction as a matrix file, with U = U1 + iU2.
+
+    U is the matrix of quaternary_conference and A, S, T those of
+    paley_matrices. Block row r of H holds, in block column s, A where s = r,
+    and otherwise S, -S, T or -T where U has 1, -1, i or -i in position (r, s).
+    """
+    re, im = quaternary_conference(rows)
+    a, s, t = paley_matrices(q)
+    blocks = {(1, 0): s, (-1, 0): [x.translate(SWAP) for x in s], (0, 1): t, (0, -1): [x.translate(SWAP) for x in t]}
+    out: list[str] = []
+    for r in range(len(re)):
+        band = [a if c == r else blocks[re[r][c], im[r][c]] for c in range(len(re))]
+        out.extend("".join(block[i] for block in band) + "\n" for i in range(q + 1))
+    return "".join(out)
+
+
 def found_text(record: JSONObject) -> str:
     """The matrix file of a stored matrix of origin found, rebuilt from the rows of its record."""
     if record["origin"] != "found":
         raise ValueError(f"{label(record)}: only a matrix of origin found is rebuilt from rows")
     if record["array"] == "bordered":
         return bordered_text(bordered_rows(record), record["group"])
+    if record["array"] == "quaternary":
+        return quaternary_text(quaternary_rows(record), record["parameters"]["q"])
     if record["array"] == "bordered8":
         return bordered8_text(bordered8_rows(record))
     if record["array"] != "williamson8":
@@ -712,6 +916,8 @@ def checked_rows(record: JSONObject) -> Sequence[Sequence[int] | str]:
         return bordered_rows(record)
     if record["array"] == "bordered8":
         return bordered8_rows(record)
+    if record["array"] == "quaternary":
+        return quaternary_rows(record)
     return found_rows(record)
 
 
@@ -859,6 +1065,8 @@ def stored_keys(record: JSONObject, bib: Bibliography) -> set[str]:
     keys = {*record["sources"], *bib.keys_in(record.get("note", "")), *bib.keys_in(record.get("credits", ""))}
     if record["origin"] == "found":
         keys.update(ORBIT_SOURCES)
+        if record["array"] == "quaternary":
+            keys.add(record["deposit"])
         if record["array"] == "bordered":
             keys.add(BORDERED_BEFORE)
         if key := tie_source(record):
@@ -897,6 +1105,13 @@ def origin_sentence(record: JSONObject, bib: Bibliography, prefix: str) -> str:
                 f"{p['from_order']} and a pair of amicable Hadamard matrices of order {p['amicable_order']}. It is not "
                 "a board entry, and the order is above the board's range."
             )
+        if record["array"] == "quaternary":
+            return (
+                f"The four rows were found by {people} with a computer search, and the matrix was published on "
+                f"{esc(record['date'])} in the deposit {bib.mark(record['deposit'], prefix)}. It is not a board entry: "
+                f"it is built from a Goethals–Seidel quadruple of length {len(record['rows'][0])} by the construction "
+                "of Kline, not by the Goethals–Seidel array, and the order is above the board's range."
+            )
         if record["array"] == "bordered":
             what = (
                 f"four rows on a group of order {math.prod(record['group'])} placed in a bordered array, not a "
@@ -934,6 +1149,8 @@ def found_details(record: JSONObject, bib: Bibliography, prefix: str) -> str:
         return bordered_details(record, bib, prefix)
     if record["array"] == "bordered8":
         return bordered8_details(record, bib, prefix)
+    if record["array"] == "quaternary":
+        return quaternary_details(record, bib, prefix)
     rows = found_rows(record)
     v, last = len(rows[0]), len(rows[0]) - 1
     g, h = record["multiplier"]["generator"], record["multiplier"]["order"]
@@ -1209,6 +1426,83 @@ def bordered8_details(record: JSONObject, bib: Bibliography, prefix: str) -> str
         f"{orbits} orbits besides {{0}}.{orbit_credit(bib, prefix)}</p>"
         f"<p>{esc(record['search'])}{method_credit(record, bib, prefix)}</p>"
         f"<p>{kept_words(record, 'eight')} {esc(record['checked'])}</p>"
+    )
+
+
+def quaternary_details(record: JSONObject, bib: Bibliography, prefix: str) -> str:
+    """The construction, an argument for it, the rows, the search and the checks of a found matrix from Kline's
+    construction.
+
+    The rows pass quaternary_rows first, which also checks the conference matrix and the matrices A, S and T
+    exactly, so the page states only what was checked.
+    """
+    rows = quaternary_rows(record)
+    order, q, t = record["order"], record["parameters"]["q"], len(rows[0])
+    census = bib.mark(record["sources"][2], prefix)
+    g, h = record["multiplier"]["generator"], record["multiplier"]["order"]
+    group = ", ".join(str(x) for x in sorted({pow(g, k, t) for k in range(h)}))
+    sums = listing(record["row_sums"])
+    tr, star, u1, u2 = "<sup>T</sup>", "<sup>*</sup>", "U<sub>1</sub>", "U<sub>2</sub>"
+    megabytes = round(order * (order + 1) / 1e6, 1)
+    kept = (
+        "The repository holds the four rows and the sha256 of the matrix file, not the file, which is "
+        f"{megabytes} MB of text. The build checks in integers that the rows have the properties stated here, and it "
+        f"checks U{tr} = −U, UU{star} = {2 * t - 1}I and the stated properties of A, S and T exactly."
+    )
+    if rebuilt_in_build(order):
+        kept += " It then rebuilds H, compares the sha256 and checks the two defining conditions exactly."
+    else:
+        kept += (
+            " It does not rebuild H: that H is a skew-Hadamard matrix follows from these checks by the argument "
+            "above. A test of the repository that is not part of every build rebuilds H, compares the sha256 and "
+            "checks the two defining conditions exactly."
+        )
+    return (
+        f"<p>The construction is stated in the census {census}, which credits it to the two releases "
+        f"{marks(bib, record['sources'][:2], prefix)}. None of the three has been peer reviewed.</p>"
+        f"<p>Let t = {t}, and read each of the four rows below as a function on the integers modulo t: x(j) is "
+        "entry j of the row x, for j = 0, …, t − 1. Call the rows a, b, c and d, in order. The rows a and b are of "
+        "skew type: x(0) = 1 and x(−j) = −x(j) for j ≠ 0. The periodic autocorrelations of the four rows, the sums "
+        "of x(j) x(j + s) over all j, add to zero at every nonzero s, so the rows are a Goethals–Seidel quadruple "
+        "of length t with two rows of skew type.</p>"
+        f'<div class="rows-text"><pre>{"\n".join(esc(line) for line in rows)}</pre></div>'
+        f"<p>Each row is constant on the orbits of {{{group}}}, the subgroup of order {h} generated by {g} in the "
+        f"multiplicative group of the integers modulo {t}, which acts on the positions 0, …, {t - 1} by "
+        f"multiplication. The row sums are {sums}, and their squares add to 4t = {4 * t}."
+        f"{orbit_credit(bib, prefix)}</p>"
+        "<p>For x and y each 1 or −1, write [x, y] for (x + iy)/(1 + i), which is x when y = x and iy when y = −x. "
+        f"The matrix U of order 2t = {2 * t} is made of four blocks of order t, whose rows r and columns s are "
+        "indexed by the integers modulo t. In row r and column s the upper left block holds [a(s − r), b(r − s)], "
+        "the upper right block [c(−r − s), −d(s − r)], the lower left block [−c(−r − s), d(r − s)] and the lower "
+        "right block [a(s − r), b(s − r)], except that the upper left and lower right blocks have 0 on the "
+        f"diagonal. Write U{star} for the conjugate transpose of U. The matrix U is a skew-symmetric quaternary "
+        f"conference matrix: every entry off its diagonal is 1, −1, i or −i, U{tr} = −U and "
+        f"UU{star} = (2t − 1)I. Write U = {u1} + i{u2} with {u1} and {u2} real. Off the diagonal exactly one of "
+        f"them is nonzero, and the two identities say that {u1} and {u2} are skew-symmetric, that "
+        f"{u1}{u1}{tr} + {u2}{u2}{tr} = (2t − 1)I and that {u2}{u1}{tr} = {u1}{u2}{tr}.</p>"
+        f"<p>Let q = {q}, a prime congruent to 3 modulo 4, and let χ be the quadratic character of the integers "
+        "modulo q: χ(0) = 0, χ(x) = 1 when x is a nonzero square modulo q and χ(x) = −1 otherwise. The matrices A, "
+        f"S and T have order q + 1 = {q + 1}, and their rows and columns are indexed by 0, 1, …, q − 1 and then ∞. "
+        "For x and y among 0, …, q − 1, with arithmetic modulo q, A has 1 on the diagonal and χ(x − y) in row x "
+        "and column y for x ≠ y, and off the diagonal it has 1 in row ∞ and −1 in column ∞. S has χ(x + y) in row "
+        "x and column y, or −1 where x + y = 0, and 1 everywhere in row ∞ and in column ∞. T has −χ(xy − 1) in row "
+        "x and column y, or χ(x) where xy = 1; in row x and column ∞, and in row ∞ and column x, it has −χ(x) for "
+        "x ≠ 0 and 1 for x = 0; and it has −1 in row ∞ and column ∞. These are the matrices A, RA and CRA of the "
+        "census, with R and C signed permutation matrices of the projective line over the integers modulo q, "
+        f"written out entry by entry in the conventions of the deposit {bib.mark(record['deposit'], prefix)}. "
+        f"They have A + A{tr} = 2I, S{tr} = S, T{tr} = T, AA{tr} = SS{tr} = TT{tr} = (q + 1)I, AS{tr} = SA{tr}, "
+        f"AT{tr} = TA{tr} and ST{tr} = −TS{tr}.</p>"
+        f"<p>The matrix H of order {order} = 2t(q + 1) is I ⊗ A + {u1} ⊗ S + {u2} ⊗ T, with I the identity matrix "
+        "of whichever order the term needs and ⊗ the Kronecker product: the block of H in block row r and block "
+        "column s is A when r = s, and S, −S, T or −T when U has 1, −1, i or −i in position (r, s). Since "
+        f"A + A{tr} = 2I, S and T are symmetric and {u1} and {u2} are skew-symmetric, H + H{tr} = 2I. In the "
+        f"product HH{tr} the terms {u1}{tr} ⊗ AS{tr} and {u1} ⊗ SA{tr} cancel because AS{tr} = SA{tr}, and the "
+        f"two terms with A and T cancel in the same way. The terms {u1}{u2}{tr} ⊗ ST{tr} and {u2}{u1}{tr} ⊗ TS{tr} "
+        f"cancel because {u2}{u1}{tr} = {u1}{u2}{tr} and TS{tr} = −ST{tr}. What remains is "
+        f"I ⊗ AA{tr} + {u1}{u1}{tr} ⊗ SS{tr} + {u2}{u2}{tr} ⊗ TT{tr} = (I + {u1}{u1}{tr} + {u2}{u2}{tr}) ⊗ (q + 1)I "
+        f"= {order}I.</p>"
+        f"<p>{esc(record['search'])}{method_credit(record, bib, prefix)}</p>"
+        f"<p>{kept} {esc(record['checked'])}</p>"
     )
 
 

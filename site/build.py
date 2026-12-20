@@ -471,14 +471,22 @@ NEW_RESULT_BEFORE = {
     ("Skew-Hadamard", 2360): "smallest known: 2⁴ × 295",
     ("Skew-Hadamard", 2696): "smallest known: 2¹⁸ × 337",
     ("Skew-Hadamard", 3352): "smallest known: 2⁴ × 419",
+    ("Skew-Hadamard", 3880): "smallest known: 2⁴ × 485",
     ("Skew-Hadamard", 5336): "smallest known: 2⁶ × 667",
     ("Skew-Hadamard", 5392): "smallest known: 2¹⁸ × 337",
+    ("Skew-Hadamard", 7416): "smallest known: 2⁴ × 927",
     ("Skew-Hadamard", 7496): "smallest known: 2⁵ × 937",
+    ("Skew-Hadamard", 8536): "smallest known: 2¹⁶ × 1067",
+    ("Skew-Hadamard", 9640): "smallest known: 2²² × 1205",
+    ("Skew-Hadamard", 9944): "smallest known: 2²⁷ × 1243",
     ("Skew-Hadamard", 15664): "smallest known: 2⁵ × 979",
     ("Skew-Hadamard", 23968): "smallest known: 2¹² × 749",
     **{
         ("Skew-Hadamard", order): "no table covers this order"
-        for order in (9672, 10376, 10440, 12360, 14792, 15176, 16712, 17096, 18248, 18632, 20936, 22088, 25928, 28232)
+        for order in (
+            *(9672, 10376, 10440, 12360, 14792, 15176, 16712, 17096, 18248, 18632, 20936, 22088, 25928, 28232),
+            *(13192, 14344, 15368, 23504, 29488, 38800),
+        )
     },
     ("Symmetric Hadamard", 988): "none known",
     ("Symmetric Hadamard", 1036): "none known",

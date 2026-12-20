@@ -53,7 +53,15 @@ ORIGINS = ("sagemath", "repository", "board", "found", "product")
 # What a stored matrix of origin found records besides the fields of every stored matrix,
 # and what each array it can name adds.
 FOUND_FIELDS = ("date", "contributors", "array", "rows", "multiplier", "row_sums", "search", "checked")
-ARRAY_FIELDS = {"williamson8": ("block_signs",), "bordered": ("group",), "bordered8": ("derivation",)}
+ARRAY_FIELDS = {
+    "williamson8": ("block_signs",),
+    "bordered": ("group",),
+    "bordered8": ("derivation",),
+    "quaternary": ("deposit",),
+}
+# The first sources of a found matrix from Kline's construction: the two releases that give it and the
+# census that states it. Its deposit field names the published record of the rows and the matrix.
+QUATERNARY_SOURCES = ("kline2026real", "kline2026odd", "djokovic2026skew")
 # What a stored matrix of origin product records besides the fields of every stored matrix, the keys
 # of its parameters, and its first three sources: the source of the construction, the source its list
 # of orders credits for those orders, and the source of the name amicable Hadamard matrices.
@@ -138,9 +146,11 @@ def beyond_state() -> JSONObject:
 def validate_matrices(doc: JSONObject, data: JSONObject, bib: Bibliography) -> dict[int, JSONObject]:
     """The stored skew-Hadamard matrices by order. Raises ValueError unless the file is consistent.
 
-    The orders are distinct and not open, and every source, software key and
-    note marker has a reference. A matrix of origin found has the fields of
-    FOUND_FIELDS and those of its array. An order in range has a file, and if
+    The orders are distinct and not open, and every source, software key,
+    deposit and note marker has a reference. A matrix of origin found has the
+    fields of FOUND_FIELDS and those of its array; one from Kline's
+    construction is above the range and has the sources QUATERNARY_SOURCES
+    first. An order in range has a file, and if
     it is found, its order and date are those of a record of status found in
     the orders file; no other order in range has such a record. An order above
     the range is a found matrix or a product without a file, which the orders
@@ -187,11 +197,16 @@ def validate_matrices(doc: JSONObject, data: JSONObject, bib: Bibliography) -> d
             or record["date"] != dates.get(order, record["date"])
         ):
             raise ValueError(f"skew-matrices: order {order} lacks a field of a found matrix or has another date")
+        if record.get("array") == "quaternary" and (
+            not beyond or tuple(record["sources"][:3]) != QUATERNARY_SOURCES or record["origin"] != "found"
+        ):
+            raise ValueError(f"skew-matrices: order {order} is not a found matrix above the range with its sources")
         keys = [
             *record["sources"],
             *bib.keys_in(record.get("note", "")),
             *bib.keys_in(record.get("credits", "")),
             record.get("software", record["sources"][0]),
+            record.get("deposit", record["sources"][0]),
         ]
         missing = sorted(key for key in keys if key not in bib.entries)
         if missing:
