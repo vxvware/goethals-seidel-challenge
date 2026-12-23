@@ -826,6 +826,36 @@
       "stratum": "skew-sds"
     },
     {
+      "id": "skew-pool-join-85",
+      "title": "Twelve skew quadruples at n=85",
+      "relation": "participant-result",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "vxvware",
+          "github": "vxvware"
+        }
+      ],
+      "summary": "Twelve inequivalent quadruples with a skew block at n = 85, found on 2026-12-23 by a search that fixes one skew block and joins pools of sampled rows for the other three. Each gives a skew-Hadamard matrix of order 340. Matrices of that order were already known, from complementary difference sets in a group of order 169 [@blatt1969skew] [@szekeres1971cyclotomy]. Three published families of quadruples with a skew block do not reach 85: [@xia2005infinite] needs 4n - 1 to be a prime power, and 339 = 3 x 113; [@spence1977skew] needs 2n - 1 to be a prime power congruent to 5 mod 8, and 169 is 1 mod 8; and [@spence1975skew] needs n = q^2 + q + 1. Neither [@djokovic2023skew] nor [@egan2026recent] lists one at 85. This was not a full search of the literature, and no priority is claimed. The search is a sample and not a census, and the result has not been reviewed.",
+      "entry_ids": [
+        "n85-0f82f00eaf596f0aac5f",
+        "n85-1caa4b3f509ee8b14101",
+        "n85-48bbf766ca1e353e33d5",
+        "n85-5ada71f1d8b083667e52",
+        "n85-6e5b28251a81efcfdd20",
+        "n85-83135300a9cf6c23df9f",
+        "n85-9caa7e4dee4906ab7131",
+        "n85-aafcfc9c1864e742d515",
+        "n85-b510bae15fd56d203a43",
+        "n85-bb96edf5ca38924525b0",
+        "n85-ef265cc0e6b3f30d1d14",
+        "n85-fc902877087750c40f6b"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
       "id": "propus-pool-join-65",
       "title": "A symmetric Hadamard matrix of order 260, from a propus difference family in Z_65",
       "relation": "participant-result",
