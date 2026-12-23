@@ -2456,10 +2456,25 @@ def prime_power(q):
     return p is not None and q == 1
 
 
+def quaternary_products(limit):
+    """Twice the products, up to limit, of the orders of symmetric quaternary Hadamard matrices in verma2026skew.
+
+    Those orders are q + 1 for a prime power q = 1 mod 4 and (q + 1) / 2 for a prime power q = 3 mod 4.
+    """
+    powers = [q for q in range(3, 2 * limit) if q % 2 and prime_power(q)]
+    factors = sorted({q + 1 if q % 4 == 1 else (q + 1) // 2 for q in powers})
+    products, new = {1}, {1}
+    while new:
+        new = {a * d for a in new for d in factors if 2 * a * d <= limit} - products
+        products |= new
+    return {2 * a for a in products}
+
+
 def test_open_symmetric_orders_are_reached_by_no_simple_construction(data, states):
-    """The open list is copied from one survey; these constructions of its tables are applied here a second time."""
+    """The list of open orders is copied from one survey; constructions are applied to it here a second time."""
     t = data["types"][orders.SYMMETRIC]
-    assert t["listed_open"] == t["open"] and len(t["open"]) == 21 and min(t["open"]) == 428
+    assert len(t["listed_open"]) == 21 and min(t["open"]) == 428
+    assert set(t["listed_open"]) - set(t["open"]) == {952} == quaternary_products(1200) & set(t["listed_open"])
     settled = {o for o, s in states.items() if s[orders.SYMMETRIC]["state"] != "open"}
     for order in t["open"]:
         # Paley: q + 1 for q = 3 mod 4, and 2(q + 1) for q = 1 mod 4.
@@ -2473,6 +2488,44 @@ def test_open_symmetric_orders_are_reached_by_no_simple_construction(data, state
         skew_order = (v + 1) // 2
         reached = v % 8 == 7 and prime_power(v - 2) and states[skew_order]["skew-hadamard"]["state"] != "open"
         assert not reached, order
+
+
+def test_symmetric_matrix_of_order_952():
+    """The construction of verma2026skew for 952 = 2 x 14 x 34, with symmetric quaternary matrices a + ib."""
+    import numpy as np
+
+    def character(q):
+        return np.array([0] + [1 if pow(x, q // 2, q) == 1 else -1 for x in range(1, q)])
+
+    def of_order_q_plus_1(q):
+        """C + iI, where C is the symmetric conference matrix of Paley for a prime q = 1 mod 4."""
+        c = np.ones((q + 1, q + 1), dtype=int)
+        c[1:, 1:] = character(q)[np.subtract.outer(range(q), range(q)) % q]
+        c[0, 0] = 0
+        return c, np.eye(q + 1, dtype=int)
+
+    def of_order_half(q):
+        """Order (q + 1) / 2 for a prime q = 3 mod 4: 0 and one of y, -1/y for every other y in the field index it.
+
+        With s = X(1 - yz) + iX(y + z), where X is the quadratic character, the entry at y, z is s / (1 + i). Where
+        a part of s is 0, the term iX(1 + yy)s is added to s first.
+        """
+        chi = character(q)
+        y = np.array([x for x in range(q) if x == 0 or x < -pow(x, -1, q) % q])
+        a, b, e = chi[(1 - np.outer(y, y)) % q], chi[np.add.outer(y, y) % q], chi[(1 + y * y) % q][:, None]
+        a, b = np.where(a, a, -e * b), np.where(b, b, e * a)
+        return (a + b) // 2, (b - a) // 2
+
+    for q in (3, 7, 11, 19, 67):
+        a, b = of_order_half(q)
+        assert len(a) == (q + 1) // 2 and np.array_equal(a, a.T) and np.array_equal(b, b.T)
+        assert (abs(a) + abs(b) == 1).all() and np.array_equal(b @ a.T, a @ b.T)
+        assert np.array_equal(a @ a.T + b @ b.T, len(a) * np.eye(len(a)))
+    (a, b), (c, d) = of_order_q_plus_1(13), of_order_half(67)
+    h = np.kron(np.kron(a, c) - np.kron(b, d), [[1, 1], [1, -1]])
+    h += np.kron(np.kron(a, d) + np.kron(b, c), [[1, -1], [-1, -1]])
+    assert h.shape == (952, 952) and (abs(h) == 1).all()
+    assert np.array_equal(h, h.T) and np.array_equal(h @ h.T, 952 * np.eye(952))
 
 
 def test_symmetric_matrices_of_the_board(board, states):
@@ -2520,6 +2573,10 @@ def test_symmetric_block_states_what_is_held_known_or_open(data, states):
     is_open, keys = text(428)
     assert ">open<" in is_open and "no symmetric Hadamard matrix of this order is known" in is_open
     assert "dated 2026-12-08" in is_open and keys == {"djokovic2026skew"}
+    later, keys = text(952)
+    assert ">known<" in later and "dated 2026-12-17, a symmetric Hadamard matrix of this order is known." in later
+    assert "The order is open in" in later and "dated 2026-12-08." in later
+    assert "The order is open in" not in known and keys == {"verma2026skew", "djokovic2026skew"}
 
 
 def test_new_symmetric_order_carries_the_new_result_marker(states):

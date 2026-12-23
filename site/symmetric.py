@@ -60,9 +60,10 @@ def block(
     """The block about the symmetric Hadamard matrix of one order, and the keys it cites.
 
     entry is the id of the chosen entry and its form, for an order the board
-    holds. For any other order the block states what the cited sources have.
+    holds. For any other order the block states what the cited sources have,
+    and for one settled after the list of open orders it names both.
     """
-    t, state = data["types"][SYMMETRIC], info["state"]
+    t, state, record = data["types"][SYMMETRIC], info["state"], info["record"]
     keys: set[str]
     if state == "board":
         if entry is None:
@@ -86,12 +87,18 @@ def block(
             "before it writes the file.</p>"
         )
     else:
-        keys = set(t["listed_open_sources"] if state == "open" else t["known_sources"])
+        listed = set(t["listed_open_sources"])
+        keys = listed if state == "open" else set(record["sources"] if record else t["known_sources"])
         date = max(data["sources"][key]["as_of"] for key in keys)
-        words = "no symmetric Hadamard matrix of this order is known"
+        words = "no symmetric Hadamard matrix of this order is known."
         if state == "known":
-            words = "a symmetric Hadamard matrix of this order is known. The board has no matrix file for it"
-        text = f"<p>According to {marks(bib, keys, prefix)}, dated {date}, {words}.</p>"
+            words = "a symmetric Hadamard matrix of this order is known."
+            if record:
+                before = max(data["sources"][key]["as_of"] for key in listed)
+                words += f" The order is open in {marks(bib, listed, prefix)}, dated {before}."
+            words += " The board has no matrix file for it."
+        text = f"<p>According to {marks(bib, keys, prefix)}, dated {date}, {words}</p>"
+        keys = keys | listed if record else keys
     return (
         f'<h2 id="{ANCHOR}">Symmetric Hadamard matrix of order {order}</h2>'
         f'<p><span class="tag">{esc(STATES[state][0])}</span></p>{text}',
