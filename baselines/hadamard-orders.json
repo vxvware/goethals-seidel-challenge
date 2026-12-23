@@ -29,6 +29,11 @@
       "version": "arXiv version 2, a preprint",
       "read": "Read in full from the TeX source. It states that a Hadamard matrix is known at every order below 2000 divisible by 4, that the smallest order with none known is 2396, and that the smallest order with no skew-Hadamard matrix known is 356."
     },
+    "djokovic2026skew": {
+      "as_of": "2026-12-08",
+      "version": "arXiv version 1, a preprint",
+      "read": "Its statement of what the tables cover, the table of constructions of symmetric Hadamard matrices, the table of the 100 smallest orders with no symmetric Hadamard matrix known, and the table of one source for each order 4v with v odd below 2500. The 21 orders up to 1200 in the table of open orders are the ones listed here. For every odd v below 300 the other table agrees with them."
+    },
     "epoch2026hadamard": {
       "as_of": "2026-11-22",
       "version": "Web page as served on 2026-11-22",
@@ -146,6 +151,19 @@
       "open": [
         404, 428, 596, 612, 668, 708, 716, 764, 772, 804, 892, 900, 916, 932, 940, 1028, 1060, 1076,
         1108, 1132, 1156, 1180, 1196
+      ]
+    },
+    "symmetric-hadamard": {
+      "known_sources": ["djokovic2026skew"],
+      "listed_open": [
+        428, 476, 652, 668, 716, 836, 852, 856, 892, 952, 956, 980, 996, 1004, 1012, 1076, 1100, 1108,
+        1132, 1148, 1196
+      ],
+      "listed_open_sources": ["djokovic2026skew"],
+      "since": [],
+      "open": [
+        428, 476, 652, 668, 716, 836, 852, 856, 892, 952, 956, 980, 996, 1004, 1012, 1076, 1100, 1108,
+        1132, 1148, 1196
       ]
     }
   }

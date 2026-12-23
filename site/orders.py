@@ -1,10 +1,10 @@
-"""Existence of Hadamard and skew-Hadamard matrices by order, from cited sources.
+"""Existence of Hadamard, skew-Hadamard, and symmetric Hadamard matrices by order, from cited sources.
 
 baselines/hadamard-orders.json records, for each matrix type, the orders that
 none of the cited sources gives a matrix and the later statements about them.
 This module checks that file, joins it with the verified entries of the board
 and with the stored matrices of baselines/skew-matrices.json, and renders the
-two order columns of the front-page grid and the sentence that describes it.
+three order columns of the front-page grid and the sentence that describes it.
 """
 
 import html
@@ -23,8 +23,9 @@ type OrderStates = dict[int, dict[str, JSONObject]]
 
 DATA = Path(__file__).resolve().parents[1] / "baselines/hadamard-orders.json"
 MATRICES = Path(__file__).resolve().parents[1] / "baselines/skew-matrices.json"
-TYPES = ("hadamard", "skew-hadamard")
-TYPE_NAMES = {"hadamard": "Hadamard", "skew-hadamard": "skew-Hadamard"}
+SYMMETRIC = "symmetric-hadamard"
+TYPES = ("hadamard", "skew-hadamard", SYMMETRIC)
+TYPE_NAMES = {"hadamard": "Hadamard", "skew-hadamard": "skew-Hadamard", SYMMETRIC: "symmetric Hadamard"}
 # The state of an order for one type, as displayed, with the grid's cell class.
 STATES = {
     "board": ("on board", "exists verified-on-board"),
@@ -43,8 +44,10 @@ HELD_AS_SKEW = (
     "the site holds a skew-Hadamard matrix of this order, which is also a Hadamard matrix, "
     "and the build checks it exactly"
 )
-# The board cell a grid existence cell links to, by type.
+# The board cell a grid existence cell links to, by type. The symmetric Hadamard matrices have no track of their own.
 CELL_TRACKS = {"hadamard": "general", "skew-hadamard": "skew-sds"}
+# The name of each order column in the column filter: its track, or its type when it has no track.
+COLUMNS = {name: CELL_TRACKS.get(name, name) for name in TYPES}
 # The board has cells for every n up to this value, the last row of the grid (verify.common.BOARD_MAX_N).
 BOARD_MAX_N = 300
 # The tracks with a cell at even n, where no row is skew (verify.common.EVEN_TRACKS).
@@ -95,7 +98,7 @@ def validate(data: JSONObject, bib: Bibliography) -> JSONObject:
         raise ValueError("hadamard-orders: the range must be the multiples of 4 from 4")
     cited = set()
     if set(data["types"]) != set(TYPES):
-        raise ValueError("hadamard-orders: the types must be hadamard and skew-hadamard")
+        raise ValueError(f"hadamard-orders: the types must be {listing(TYPES)}")
     for name, t in data["types"].items():
         listed, current = t["listed_open"], t["open"]
         for label, values in (("listed_open", listed), ("open", current)):
@@ -228,7 +231,11 @@ def board_holdings(results: dict[str, JSONObject]) -> dict[int, dict[str, list[s
 
     Every quadruple gives a Hadamard matrix of order 4n through the
     Goethals-Seidel array, and one with a skew block gives a skew-Hadamard matrix.
+    One that fits an array of site/symmetric.py gives a symmetric Hadamard matrix.
     """
+    # That module reads this one, so it is imported when the function runs.
+    from symmetric import form
+
     held: dict[int, dict[str, list[str]]] = {}
     for ident, x in results.items():
         if x["type"] != "quadruple":
@@ -237,6 +244,8 @@ def board_holdings(results: dict[str, JSONObject]) -> dict[int, dict[str, list[s
         slot["hadamard"].append(ident)
         if "skew-sds" in x["tracks"]:
             slot["skew-hadamard"].append(ident)
+        if form(x["canonical_rows"]):
+            slot[SYMMETRIC].append(ident)
     return held
 
 
@@ -252,6 +261,7 @@ def table(data: JSONObject, results: dict[str, JSONObject], stored: Collection[i
     every order that is neither open nor held by the board has a stored matrix
     in baselines/skew-matrices.json, which is what stored lists, and the build
     checks that matrix exactly. Raises ValueError if such an order has none.
+    For symmetric Hadamard matrices it is board, open, or known.
     """
     if stored is None:
         stored = [x["order"] for x in load_matrices()["matrices"]]
@@ -276,7 +286,7 @@ def table(data: JSONObject, results: dict[str, JSONObject], stored: Collection[i
                 if order not in stored:
                     raise ValueError(f"skew-matrices: no stored matrix of order {order}, which is not open")
                 state = "verified"
-            elif order in stored:
+            elif name == "hadamard" and order in stored:
                 state = "verified"
             else:
                 state = "known"
@@ -330,7 +340,7 @@ def state_cell(
     # known from the sources is a literature result, and an open order has no origin.
     if info["state"] == "board" and info["listed_open"]:
         pass
-    elif record and record["status"] == "found":
+    elif (record and record["status"] == "found") or (name == SYMMETRIC and new):
         data["origins"] = "participant-result"
     elif info["state"] in ("board", "known") or (info["state"] == "verified" and not info["listed_open"]):
         data["origins"] = "published-import"
@@ -363,8 +373,12 @@ def order_href(n: int, name: str, state: str = "") -> str | None:
     It is the board cell of the type's track where there is one. At even n no
     quadruple has a skew block, so a skew-Hadamard order has a page of its own.
     A Hadamard order in state verified is held as a stored skew-Hadamard
-    matrix, so its cell links to the page of that skew-Hadamard order.
+    matrix, so its cell links to the page of that skew-Hadamard order. A
+    symmetric Hadamard order has a block on the page of the cell for any
+    quadruple.
     """
+    if name == SYMMETRIC:
+        return f"cells/n{n}-{CELL_TRACKS['hadamard']}.html#symmetric" if has_cell(n, "general") else None
     if name == "hadamard" and state == "verified":
         return order_href(n, "skew-hadamard")
     if has_cell(n, CELL_TRACKS[name]):
@@ -373,31 +387,36 @@ def order_href(n: int, name: str, state: str = "") -> str | None:
 
 
 def grid_cells(
-    n: int, states: OrderStates, new_skew: Collection[int] = (), board: dict[str, JSONObject] | None = None
+    n: int,
+    states: OrderStates,
+    new_skew: Collection[int] = (),
+    board: dict[str, JSONObject] | None = None,
+    new_symmetric: Collection[int] = (),
 ) -> str:
-    """The two order cells of the front-page grid row of n, showing the order 4n.
+    """The three order cells of the front-page grid row of n, showing the order 4n.
 
     Each links to the board cell of n for its type where there is one: any
-    quadruple for a Hadamard matrix, a quadruple with a skew block for a
-    skew-Hadamard matrix. A Hadamard order held only as a stored skew-Hadamard
+    quadruple for a Hadamard or a symmetric Hadamard matrix, a quadruple with a
+    skew block for a skew-Hadamard matrix. A Hadamard order held only as a stored skew-Hadamard
     matrix links to the page of that skew-Hadamard order instead. Its colour is
     the state of the order, so a skew-Hadamard order with a matrix from another
-    construction is not shown as open while the board's cell is unresolved. A type with no board cell at n,
-    which is the skew-Hadamard type at even n, carries the attributes the grid
-    filters read: the track of the column, and whether the order is settled.
+    construction is not shown as open while the board's cell is unresolved. A type with no board cell of its own
+    at n, which is the symmetric Hadamard type, and the skew-Hadamard type at even n, carries the attributes the
+    grid filters read: the name of the column, and whether the order is settled.
 
     new_skew holds the n whose skew-Hadamard order is a featured existence
     result of this board; that cell gets the new-result marker, and so does a
     skew-Hadamard order whose matrix was found for this board (status found in
-    the data file). board maps a type to the description of its board cell that
-    state_cell takes.
+    the data file). new_symmetric holds the n whose symmetric Hadamard order is
+    one. board maps a type to the description of its board cell that state_cell
+    takes.
     """
     order = 4 * n
     board = dict(board or {})
     for name in TYPES:
-        if not has_cell(n, CELL_TRACKS[name]):
+        if name not in CELL_TRACKS or not has_cell(n, CELL_TRACKS[name]):
             status = "unresolved" if states[order][name]["state"] == "open" else "exists"
-            board[name] = {"data": {"track": CELL_TRACKS[name], "status": status}}
+            board[name] = {"data": {"track": COLUMNS[name], "status": status}}
     return "".join(
         state_cell(
             order,
@@ -405,7 +424,8 @@ def grid_cells(
             states[order][name],
             order_href(n, name, states[order][name]["state"]),
             text=order,
-            new=name == "skew-hadamard" and (n in new_skew or found(states[order][name])),
+            new=(name == "skew-hadamard" and (n in new_skew or found(states[order][name])))
+            or (name == SYMMETRIC and n in new_symmetric),
             board=board.get(name),
         )
         for name in TYPES
@@ -427,6 +447,6 @@ def listing(values: Iterable[object]) -> str:
 def intro(data: JSONObject) -> str:
     """The one-sentence description of the front-page grid."""
     return (
-        "For each block order n, the board records known Hadamard and skew-Hadamard matrices of order 4n, "
-        "and gives counts or current lower bounds for equivalence classes in four circulant families."
+        "For each block order n, the board records known Hadamard, skew-Hadamard, and symmetric Hadamard matrices of "
+        "order 4n, and gives counts or current lower bounds for equivalence classes in four circulant families."
     )

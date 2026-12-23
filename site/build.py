@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import orders
 import propus
 import skew
+import symmetric
 import twisted
 import units
 from references import Bibliography
@@ -53,13 +54,15 @@ TRACK_LABELS = {
     "general": "Any",
 }
 # The grid has two groups of columns. The first is the order 4n, one column
-# for Hadamard and one for skew-Hadamard matrices, coloured by
-# baselines/hadamard-orders.json and the board, each linked to the board cell
-# of its track and showing that cell's class count; the second is the four
-# named families of cyclic Goethals–Seidel quadruples at n.
+# each for Hadamard, skew-Hadamard, and symmetric Hadamard matrices, coloured by
+# baselines/hadamard-orders.json and the board. The first two link to the board
+# cell of their track and show that cell's class count, and the third links to
+# the block about its order on the page of the cell for any quadruple. The
+# second group is the four named families of cyclic Goethals–Seidel quadruples
+# at n.
 EXISTENCE_GROUP = "matrix of order 4n"
 TRACK_GROUP = "cyclic Goethals–Seidel quadruples at n, by family"
-# The track behind each order column, in words, for the column filter.
+# The track behind an order column, in words, for the column filter.
 COLUMN_TRACKS = {"hadamard": "any quadruple", "skew-hadamard": "with a skew block"}
 
 
@@ -517,11 +520,11 @@ NEW_RESULT_BEFORE_EMPTY: set[tuple[str, int]] = set()
 # A skew result is skew quadruples of one order, whose Goethals–Seidel array is
 # a skew-Hadamard matrix. A propus result is one quadruple with a symmetric
 # block and two equal blocks, whose propus array (site/propus.py) is a
-# symmetric Hadamard matrix; neither the Hadamard nor the skew-Hadamard order
-# is new there, so the grid does not mark it. A twisted result is one quadruple
+# symmetric Hadamard matrix; a symmetric Hadamard matrix of that order was known
+# before, so the grid does not mark it. A twisted result is one quadruple
 # whose rows are tied by a multiplier s with s² = 1 other than 1 and −1, whose
-# array (site/twisted.py) is a symmetric Hadamard matrix; the grid does not
-# mark it either. An item is shown only while its
+# array (site/twisted.py) is a symmetric Hadamard matrix of a new order; the
+# grid marks it in the symmetric-hadamard column. An item is shown only while its
 # contribution is marked featured in baselines/contributions.json, which is the
 # maintainer's decision. A stored matrix of origin found
 # (baselines/skew-matrices.json) is an existence result too: it is not a board
@@ -1038,8 +1041,9 @@ def record_words(result: JSONObject) -> str:
 def cell_page(c: JSONObject, d: Results, r: Results, matrix: str = "", units_link: str = "") -> str:
     """One page per order and track: what is known in one sentence, the quadruples, credit and sources.
 
-    matrix is the block about the skew-Hadamard matrix of order 4n, which the
-    page of the track for quadruples with a skew block carries. Visible text
+    matrix is the block about the skew-Hadamard matrix of order 4n on the page
+    of the track for quadruples with a skew block, and the block about the
+    symmetric Hadamard matrix on the page of the track for any quadruple. Visible text
     uses no schema slug; the track and status values stay in data attributes.
     """
     n, track = c["n"], c["stratum"]
@@ -1248,7 +1252,9 @@ def grid(stats: JSONObject, r: Results) -> tuple[str, str, str]:
     by_cell = {(x["n"], x["stratum"]): x for x in stats["cells"]}
     marked = new_cells(stats, r)
     states = orders.table(ORDERS, r, STORED)
-    skew_results = [x for x in existence_results(stats, r) if x["kind"] == "skew"]
+    results = existence_results(stats, r)
+    skew_results = [x for x in results if x["kind"] == "skew"]
+    new_symmetric = {x["n"] for x in results if x["kind"] == "twisted"}
     # The doubled order of a new skew-Hadamard order is marked as new with it.
     new_skew = {x["n"] for x in skew_results} | {x["double"] // 4 for x in skew_results if x["double"]}
     rows = []
@@ -1278,23 +1284,26 @@ def grid(stats: JSONObject, r: Results) -> tuple[str, str, str]:
             if track in found
         }
         rows.append(
-            f'<tr data-n="{n}"><td>{n}</td>{orders.grid_cells(n, states, new_skew, board)}' + "".join(cells) + "</tr>"
+            f'<tr data-n="{n}"><td>{n}</td>{orders.grid_cells(n, states, new_skew, board, new_symmetric)}'
+            + "".join(cells)
+            + "</tr>"
         )
     head = (
         '<tr><th scope="col" rowspan="2">n</th>'
-        f'<th scope="colgroup" colspan="2" class="group">{esc(EXISTENCE_GROUP)}</th>'
+        f'<th scope="colgroup" colspan="{len(orders.TYPES)}" class="group">{esc(EXISTENCE_GROUP)}</th>'
         f'<th scope="colgroup" colspan="{len(PRIMARY)}" class="group sep">{esc(TRACK_GROUP)}</th>'
         "</tr><tr>"
-        + "".join(f'<th scope="col" data-track="{orders.CELL_TRACKS[name]}">{name}</th>' for name in orders.TYPES)
+        + "".join(f'<th scope="col" data-track="{orders.COLUMNS[name]}">{name}</th>' for name in orders.TYPES)
         + "".join(
             f'<th scope="col" data-track="{x}"{sep}>{esc(TRACK_LABELS[x])}</th>'
             for x, sep in zip(PRIMARY, (' class="sep"', *[""] * len(PRIMARY)), strict=False)
         )
         + "</tr>"
     )
-    columns = [(orders.CELL_TRACKS[name], f"{name} ({COLUMN_TRACKS[name]})") for name in orders.TYPES] + [
-        (x, TRACK_LABELS[x]) for x in PRIMARY
-    ]
+    columns = [
+        (orders.COLUMNS[name], f"{name} ({COLUMN_TRACKS[name]})" if name in COLUMN_TRACKS else name)
+        for name in orders.TYPES
+    ] + [(x, TRACK_LABELS[x]) for x in PRIMARY]
     options = "".join(f'<option value="{x}">{esc(label)}</option>' for x, label in columns)
     return head, "".join(rows), options
 
@@ -1426,7 +1435,8 @@ def write_propus_matrices(out: Path, idents: Iterable[str], r: Results) -> None:
     """
     for ident in sorted(idents):
         try:
-            text = propus.matrix_file(*display_rows(r[ident]))
+            rows, _ = display_rows(r[ident])
+            text = propus.matrix_file(rows, symmetric.symmetric_rows(rows))
         except ValueError as error:
             raise ValueError(f"the propus array of {ident} is not a symmetric Hadamard matrix: {error}") from error
         (out / propus.file_name(ident)).write_text(text)
@@ -1510,8 +1520,15 @@ def build(quick: bool = False) -> JSONObject:
 <noscript><p>JavaScript enables the filters and the matrix drawings. All data remain available in <a href="stats.json">stats.json</a> and <a href="entries.json">entries.json</a>.</p></noscript>
 <script src="app.js" defer></script><script src="picture.js" defer></script><script src="hero.js" defer></script>"""  # noqa: E501
     (out / "index.html").write_text(shell("The board", body, head=MATH_HEAD))
-    with_propus = propus_entries(stats)
-    with_twisted = symmetric_entries(stats, "twisted")
+    states = orders.table(ORDERS, r, STORED)
+    # The entry behind each symmetric Hadamard order the board holds, and the array it takes. Its page has the
+    # block about that array and links the matrix file, and so has the page of every symmetric existence result.
+    held = {
+        order: (ident, symmetric.form(display_rows(r[ident])[0]) or "")
+        for order, ident in symmetric.chosen_entries(states).items()
+    }
+    with_propus = propus_entries(stats) | {ident for ident, kind in held.values() if kind == "propus"}
+    with_twisted = symmetric_entries(stats, "twisted") | {ident for ident, kind in held.values() if kind == "twisted"}
     unit_links = units.write(out, shell, FORMAL, BIB)
     for ident, doc in d.items():
         result = r[ident]
@@ -1532,11 +1549,14 @@ def build(quick: bool = False) -> JSONObject:
         tag = result.get("tier")
         if doc["type"] == "quadruple":
             tag = tier_label(tag, rows=True)
-            symmetric = propus.block(ident, *display_rows(result), BIB)[0] if ident in with_propus else ""
-            if ident in with_twisted:
-                symmetric = twisted.block(ident, display_rows(result)[0], BIB)[0]
+            drawn, _ = display_rows(result)
+            array = ""
+            if ident in with_propus:
+                array = propus.block(ident, drawn, symmetric.symmetric_rows(drawn), BIB)[0]
+            elif ident in with_twisted:
+                array = twisted.block(ident, drawn, BIB)[0]
             picture = (
-                f"{rows_block(doc, result)}{symmetric}"
+                f"{rows_block(doc, result)}{array}"
                 f'<section class="picture"><h2>Picture</h2>{PICTURE_KEY}'
                 f"{quad_figure(doc, result, '')}"
                 f'<script src="../picture.js" defer></script></section>'
@@ -1593,7 +1613,6 @@ def build(quick: bool = False) -> JSONObject:
         '<p><a href="./#board">Back to the board</a></p></article>'
     )
     (out / "references.html").write_text(shell("References", refs))
-    states = orders.table(ORDERS, r, STORED)
     chosen = write_skew_matrices(out, states, r, quick)
     write_propus_matrices(out, with_propus, r)
     write_twisted_matrices(out, with_twisted, r)
@@ -1614,6 +1633,9 @@ def build(quick: bool = False) -> JSONObject:
         matrix = ""
         if c["stratum"] == orders.CELL_TRACKS[skew.NAME]:
             matrix, _ = skew.matrix_block(ORDERS, 4 * c["n"], states[4 * c["n"]][skew.NAME], STORED, chosen, BIB)
+        elif c["stratum"] == orders.CELL_TRACKS["hadamard"]:
+            order = 4 * c["n"]
+            matrix, _ = symmetric.block(ORDERS, order, states[order][orders.SYMMETRIC], held.get(order), BIB)
         (out / f"cells/n{c['n']}-{c['stratum']}.html").write_text(
             shell(
                 title,

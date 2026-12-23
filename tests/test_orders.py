@@ -1,4 +1,4 @@
-"""The table of Hadamard and skew-Hadamard orders: its data file, grid columns and front-page box."""
+"""The table of Hadamard, skew-Hadamard, and symmetric Hadamard orders: its data file and grid columns."""
 
 import copy
 import json
@@ -15,6 +15,9 @@ sys.path.insert(0, str(ROOT / "site"))
 from test_site import gs_array, site_build
 
 import orders
+import propus
+import symmetric
+import twisted
 from references import Bibliography
 
 
@@ -126,11 +129,14 @@ def test_every_board_entry_appears_as_held(board, states):
         if "skew-sds" in x["tracks"]:
             assert states[order]["skew-hadamard"]["state"] == "board", x["id"]
             seen["skew-hadamard"].add(order)
+        if symmetric.form(x["canonical_rows"]):
+            assert states[order][orders.SYMMETRIC]["state"] == "board", x["id"]
+            seen[orders.SYMMETRIC].add(order)
     for name in orders.TYPES:
         held = {o for o, s in states.items() if s[name]["state"] == "board"}
         assert held == seen[name]
         # A quadruple with a skew block has odd n.
-        assert all(o <= 4 * BOARD_MAX_N and (name == "hadamard" or o % 8 == 4) for o in held)
+        assert all(o <= 4 * BOARD_MAX_N and (name != "skew-hadamard" or o % 8 == 4) for o in held)
 
 
 def test_states_follow_the_data_file(data, states):
@@ -144,6 +150,8 @@ def test_states_follow_the_data_file(data, states):
         assert not [o for o, s in states.items() if s[name]["state"] == "reported"]
         if name == "hadamard":
             assert since <= {o for o, s in states.items() if s[name]["state"] == "known"}
+        if name == orders.SYMMETRIC:
+            assert {s[name]["state"] for s in states.values()} == {"board", "known", "open"}
         if name == "skew-hadamard":
             assert {s[name]["state"] for s in states.values()} == {"board", "verified", "open"}
             # A reported order the board later fills with an entry shows as "board".
@@ -1443,7 +1451,7 @@ def test_grid_columns_agree_with_the_data_file(data, states):
             if state == "open":
                 assert 4 * n in t["open"]
             elif state == "known":
-                assert name == "hadamard" and 4 * n not in t["open"]
+                assert name in ("hadamard", orders.SYMMETRIC) and 4 * n not in t["open"]
             elif state == "verified":
                 assert 4 * n not in t["open"] and not states[4 * n][name]["entries"]
                 assert states[4 * n]["skew-hadamard"]["state"] == "verified"
@@ -1456,12 +1464,24 @@ def test_grid_columns_agree_with_the_data_file(data, states):
             assert hrefs[0] == hrefs[1] == orders.order_href(n, "skew-hadamard")
         elif n % 2:
             # Each order cell links to the board cell of n for its type.
-            assert hrefs == [f"cells/n{n}-general.html", f"cells/n{n}-skew-sds.html"]
+            assert hrefs == [
+                f"cells/n{n}-general.html",
+                f"cells/n{n}-skew-sds.html",
+                f"cells/n{n}-general.html#symmetric",
+            ]
         else:
             # No quadruple has a skew block at even n: the skew-Hadamard order has its own page.
-            assert hrefs == [f"cells/n{n}-general.html", f"orders/skew-{4 * n}.html"]
+            assert hrefs == [
+                f"cells/n{n}-general.html",
+                f"orders/skew-{4 * n}.html",
+                f"cells/n{n}-general.html#symmetric",
+            ]
     row = {name: (state, text) for _, name, _, state, text in cells(orders.grid_cells(89, states))}
-    assert row == {"hadamard": ("board", "356"), "skew-hadamard": ("board", "356")}
+    assert row == {
+        "hadamard": ("board", "356"),
+        "skew-hadamard": ("board", "356"),
+        "symmetric-hadamard": ("known", "356"),
+    }
     assert all(orders.has_cell(n, track) for n in (1, 131, 133, 299) for track in TRACKS)
     assert [t for t in TRACKS if orders.has_cell(300, t)] == list(orders.EVEN_TRACKS) == list(EVEN_TRACKS)
     assert not orders.has_cell(301, "williamson") and orders.BOARD_MAX_N == BOARD_MAX_N == 300
@@ -1521,14 +1541,15 @@ def test_front_page_grid_merges_the_order_and_track_columns(board, states):
     d, r, b = board
     stats = summary(d, r, b)
     head, rows, options = module.grid(stats, r)
-    # n, the two order columns, then the four named families; the tracks for
+    # n, the three order columns, then the four named families; the tracks for
     # any quadruple and for a skew block have no columns of their own.
     columns = re.findall(r'<th scope="col"[^>]*>([^<]*)</th>', head)
-    assert columns == ["n", "hadamard", "skew-hadamard"] + [module.TRACK_LABELS[x] for x in module.PRIMARY]
+    assert columns == ["n", *orders.TYPES] + [module.TRACK_LABELS[x] for x in module.PRIMARY]
+    assert f'colspan="{len(orders.TYPES)}" class="group">{module.EXISTENCE_GROUP}' in head
     assert "With a skew block<" not in head and ">Any<" not in head
     # The column filter offers every column, the two tracks through their order columns.
     values = re.findall(r'<option value="([a-z-]+)">', options)
-    assert values == ["general", "skew-sds", *module.PRIMARY]
+    assert values == ["general", "skew-sds", orders.SYMMETRIC, *module.PRIMARY]
     by_cell = {(c["n"], c["stratum"]): c for c in stats["cells"]}
     marked = module.new_cells(stats, r)
     by_n = {int(re.match(r'<tr data-n="(\d+)"', row).group(1)): row for row in rows.split("</tr>") if row}
@@ -1543,11 +1564,17 @@ def test_front_page_grid_merges_the_order_and_track_columns(board, states):
         hrefs = re.findall(r'href="([^"]+)"', row)
         # A Hadamard order held as a stored skew-Hadamard matrix links to the skew-Hadamard cell.
         first = "skew-sds" if states[4 * n]["hadamard"]["state"] == "verified" else "general"
-        assert hrefs == [f"cells/n{n}-{t}.html" for t in (first, "skew-sds", *module.PRIMARY)]
+        assert hrefs == [
+            f"cells/n{n}-{first}.html",
+            f"cells/n{n}-skew-sds.html",
+            f"cells/n{n}-general.html#symmetric",
+            *(f"cells/n{n}-{t}.html" for t in module.PRIMARY),
+        ]
         tracks = re.findall(r'data-track="([a-z-]+)"', row)
-        assert tracks == ["general", "skew-sds", *module.PRIMARY]
+        assert tracks == ["general", "skew-sds", orders.SYMMETRIC, *module.PRIMARY]
         # Markers of the merged tracks sit on the order cells.
         cells_html = row.split("<td")[2:]
+        assert ('class="participant"' in cells_html.pop(2)) == (n in (247, 259, 267))
         for track, html in zip(("general", "skew-sds", *module.PRIMARY), cells_html, strict=False):
             assert ('class="participant"' in html) == ((track, n) in marked), (n, track)
             c = by_cell[n, track]
@@ -1560,7 +1587,7 @@ def test_front_page_grid_merges_the_order_and_track_columns(board, states):
     assert skew85["skew-hadamard"] == ("verified", "340")
     assert 'data-status="unresolved"' in row[85].split("<td")[3]
     assert row[89].split("<td")[3].count('class="participant"') == 1
-    # An even row: the two order cells, a Williamson board cell, and the three families with a skew block
+    # An even row: the three order cells, a Williamson board cell, and the three families with a skew block
     # marked impossible. No row has a cell without a state.
     assert "data-extra" not in rows and ">·<" not in rows and "Not tracked" not in rows
     for n in (2, 132, 300):
@@ -1568,20 +1595,26 @@ def test_front_page_grid_merges_the_order_and_track_columns(board, states):
         assert {name: state for _, name, _, state, _ in cells(even)} == {
             name: states[4 * n][name]["state"] for name in orders.TYPES
         }
-        assert re.findall(r'data-track="([a-z-]+)"', even) == ["general", "skew-sds", *module.PRIMARY]
+        assert re.findall(r'data-track="([a-z-]+)"', even) == [
+            "general",
+            "skew-sds",
+            orders.SYMMETRIC,
+            *module.PRIMARY,
+        ]
         assert re.findall(r'href="([^"]+)"', even) == [
             f"cells/n{n}-general.html",
             f"orders/skew-{4 * n}.html",
+            f"cells/n{n}-general.html#symmetric",
             f"cells/n{n}-williamson.html",
         ]
         assert even.count('class="blank impossible"') == 3 and even.count(">×</td>") == 3
     for n in range(1, 301):
         assert by_n[n].count('class="blank impossible"') == (0 if n % 2 else 3)
-        assert by_n[n].count("<td") == 7
+        assert by_n[n].count("<td") == 8
 
     def family(n, track, by_n=by_n):
         """The text of a family cell and its tooltip."""
-        html = by_n[n].split("<td")[4 + module.PRIMARY.index(track)]
+        html = by_n[n].split("<td")[5 + module.PRIMARY.index(track)]
         return re.search(r">([^<]*)(?:<span[^>]*></span>)?</a>", html).group(1), re.search(
             r'title="([^"]*)"', html
         ).group(1)
@@ -1641,7 +1674,7 @@ def test_order_cell_shows_only_the_order():
     info = {"state": "board", "listed_open": False}
     board = {"hadamard": {"count": "588 classes"}, "skew-hadamard": {"count": "247 classes"}}
     held = orders.grid_cells(13, {52: dict.fromkeys(orders.TYPES, info)}, board=board)
-    assert [text for *_, text in cells(held)] == ["52", "52"]
+    assert [text for *_, text in cells(held)] == ["52", "52", "52"]
     assert "<span>52</span>" in held and 'class="classes"' not in held
     # The class count stays in the tooltip while the board holds the matrix.
     assert "; 588 classes" in held and "; 247 classes" in held
@@ -2413,3 +2446,85 @@ def test_kline_matrix_is_rebuilt_and_checked_exactly(data, order):
     text = skew.found_text(quaternary_records(data)[order])
     assert hashlib.sha256(text.encode()).hexdigest() == QUATERNARY[order][2]
     assert skew.check_skew_text(text) == order
+
+
+def prime_power(q):
+    """Whether q is a power of a prime."""
+    p = next((p for p in range(2, q + 1) if q % p == 0), None)
+    while p and q % p == 0:
+        q //= p
+    return p is not None and q == 1
+
+
+def test_open_symmetric_orders_are_reached_by_no_simple_construction(data, states):
+    """The open list is copied from one survey; these constructions of its tables are applied here a second time."""
+    t = data["types"][orders.SYMMETRIC]
+    assert t["listed_open"] == t["open"] and len(t["open"]) == 21 and min(t["open"]) == 428
+    settled = {o for o, s in states.items() if s[orders.SYMMETRIC]["state"] != "open"}
+    for order in t["open"]:
+        # Paley: q + 1 for q = 3 mod 4, and 2(q + 1) for q = 1 mod 4.
+        assert not prime_power(order - 1)
+        assert not (order % 8 == 4 and prime_power(order // 2 - 1))
+        # Kronecker products of symmetric matrices, doubling among them.
+        assert not any(order % a == 0 and (a == 2 or a in settled) for a in range(2, order) if order // a in settled)
+        v = order // 4
+        # 4q for q = 1 mod 8, and 4(q + 2) for q = 5 mod 8 with a skew-Hadamard matrix of order (q + 3) / 2.
+        assert not (v % 8 == 1 and prime_power(v))
+        skew_order = (v + 1) // 2
+        reached = v % 8 == 7 and prime_power(v - 2) and states[skew_order]["skew-hadamard"]["state"] != "open"
+        assert not reached, order
+
+
+def test_symmetric_matrices_of_the_board(board, states):
+    """The array of the chosen entry is a symmetric Hadamard matrix, checked here with numpy at some lengths."""
+    import numpy as np
+
+    display_rows = site_build().display_rows
+    chosen = symmetric.chosen_entries(states)
+    assert len(chosen) >= 87
+    forms = {order // 4: symmetric.form(display_rows(board[1][ident])[0]) for order, ident in chosen.items()}
+    assert {n for n, kind in forms.items() if kind == "twisted"} == {247, 259, 267}
+    for n in (1, 2, 3, 8, 13, 37, 65, 124, 229, 259, 300):
+        rows, _ = display_rows(board[1][chosen[4 * n]])
+        if forms[n] == "propus":
+            s, e, _, o = propus.shape(rows, symmetric.symmetric_rows(rows))
+            h = np.array(propus.array(rows[s], rows[e], rows[o]), dtype=float)
+        else:
+            multiplier, w, y, _, z = twisted.shape(rows)
+            h = np.array(twisted.array(rows[w], rows[y], rows[z], multiplier), dtype=float)
+        assert h.shape == (4 * n, 4 * n) and set(np.unique(h)) <= {1.0, -1.0}
+        assert np.array_equal(h, h.T) and np.array_equal(h @ h.T, 4 * n * np.eye(4 * n))
+    # At n = 11 no row of a stored quadruple with two equal rows is symmetric about its first entry.
+    assert states[44][orders.SYMMETRIC]["state"] == "known"
+
+
+def test_symmetric_block_states_what_is_held_known_or_open(data, states):
+    bib = Bibliography()
+
+    def text(order, entry=None):
+        return symmetric.block(data, order, states[order][orders.SYMMETRIC], entry, bib)
+
+    held, keys = text(148, ("n37-934933247daf3a0af9d5", "propus"))
+    assert held.startswith('<h2 id="symmetric">Symmetric Hadamard matrix of order 148</h2>') and ">on board<" in held
+    assert 'href="../entries/n37-934933247daf3a0af9d5.html"' in held and "symmetric row and two equal rows" in held
+    assert 'href="../matrices/propus-n37-934933247daf3a0af9d5.txt" download' in held
+    assert "H H<sup>T</sup> = 148I exactly" in held
+    assert keys == set(propus.ARRAY_SOURCES)
+    tied, _ = text(988, ("n247-308b784a56a0a484fe03", "twisted"))
+    assert 'href="../matrices/symmetric-n247-308b784a56a0a484fe03.txt" download' in tied and "multiplier" in tied
+    with pytest.raises(ValueError, match="no entry was chosen"):
+        text(148)
+    known, keys = text(356)
+    assert ">known<" in known and "a symmetric Hadamard matrix of this order is known" in known
+    assert "download" not in known and keys == {"djokovic2026skew"}
+    is_open, keys = text(428)
+    assert ">open<" in is_open and "no symmetric Hadamard matrix of this order is known" in is_open
+    assert "dated 2026-12-08" in is_open and keys == {"djokovic2026skew"}
+
+
+def test_new_symmetric_order_carries_the_new_result_marker(states):
+    marked = orders.grid_cells(247, states, new_symmetric={247}).split("<td")[3]
+    assert 'data-type="symmetric-hadamard"' in marked and marked.count('class="participant"') == 1
+    assert "new result of this board" in marked and 'data-origins="participant-result"' in marked
+    plain = orders.grid_cells(65, states, new_symmetric={247}).split("<td")[3]
+    assert 'class="participant"' not in plain and 'data-origins="published-import"' in plain
