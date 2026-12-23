@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "entry_id": "good-n65",
+  "entry_sha256": "35fffc5ff9fdc114b7daa32a462720bfab4b9e6d48bda8e51fc7c349c39319d2",
+  "engine_id": "good-compress2-v1",
+  "engine_sha256": {
+    "research/starter/compress2/pc2_inst.c": "49cc507bafb593fc1619b84ddd29b19074d5d43f71751dcefc302cdc7d9ff100",
+    "research/starter/compress2/pc2_join.c": "a9724fd456c2042016a55831cb26c1839f1c7ebf14cdd301b4891ba0d4f2c828"
+  },
+  "mode": "full",
+  "status": "passed",
+  "host": "archdesktop and bos-game",
+  "threads": 16,
+  "date": "2026-12-21",
+  "wall_seconds": 100022.0,
+  "command": "LINES=20000 bash research/starter/compress2/run_census2.sh ksss 65 5 13 (67437 instances in 2 signature groups, 2 join units, 349954 CPU seconds; sorted instance lines md5 5d58ba2ed49121a601b623f4fa11e897; archdesktop with 2 workers of 2 threads, 2026-12-20 11:45 to 2026-12-21 13:06 EST, 91269 s: unit l1 and lines 0 to 25820 of unit l0; then bos-game with 1 worker of 16 threads, 8753 s: lines 25821 to 34961 of unit l0)",
+  "rows": [],
+  "compression": [
+    5,
+    13
+  ]
+}

@@ -22,6 +22,10 @@
       "sha256": "40a0816e25252b40120107cf5848b34bebc40b5bb7c79bd721d7a8682cbad705"
     },
     {
+      "path": "evidence/census-replays/good-n65.json",
+      "sha256": "38c1787954675c124294786855668ba8e1061c53c8b6ccd74f2bc34124935331"
+    },
+    {
       "path": "evidence/census-replays/good-n75.json",
       "sha256": "9fd2cb3ddadf127d5b3b9948372deb44f253798b97b4bf05497b7fcadda00c96"
     },

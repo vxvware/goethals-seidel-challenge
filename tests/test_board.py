@@ -20,7 +20,8 @@ def test_no_false_empty_inherited_to_parent(board):
     assert lookup[67, "good"]["status"] == "empty"
     assert lookup[67, "good"]["tier"] is None
     assert lookup[67, "good"]["empty_basis"] == ["unreplayed-census"]
-    assert lookup[65, "good"]["status"] == "unresolved"
+    assert lookup[65, "good"]["status"] == "empty"
+    assert lookup[65, "good"]["empty_basis"] == ["reproduced"]
     assert lookup[41, "good"]["status"] == "empty"
     assert lookup[41, "general"]["status"] == "exists"
     assert lookup[57, "good"]["status"] == "exists"
@@ -33,6 +34,16 @@ def test_no_false_empty_inherited_to_parent(board):
     assert lookup[59, "good"]["tier"] == "reproduced"
     assert lookup[59, "good"]["empty_basis"] == ["reproduced", "unreplayed-census"]
     assert lookup[59, "skew-sds"]["status"] == "exists"  # kkss rows, not the empty good cell
+
+
+def test_archived_claim_with_gaps_leaves_good_65_unresolved(board):
+    """The cell at 65 is empty by the board's replayed census; the archived claim gives it no status."""
+    d, r, b = board
+    assert r["good-n65"]["bound"] == "exact" and r["good-n65-campaign"]["tier"] is None
+    unreplayed = r | {"good-n65": r["good-n65"] | {"bound": "lower-bound", "tier": None}}
+    cells = {(c["n"], c["stratum"]): c for c in summary(d, unreplayed, b)["cells"]}
+    assert cells[65, "good"]["evidence"] == ["good-n65-campaign"]
+    assert cells[65, "good"]["status"] == "unresolved" and cells[65, "good"]["empty_basis"] == []
 
 
 def test_targets_and_import_tasks_separate(board):
