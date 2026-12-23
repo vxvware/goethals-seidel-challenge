@@ -1,6 +1,7 @@
 """The table of Hadamard and skew-Hadamard orders: its data file, grid columns and front-page box."""
 
 import copy
+import json
 import re
 import sys
 
@@ -152,13 +153,14 @@ def test_states_follow_the_data_file(data, states):
     assert states[536]["skew-hadamard"]["state"] == "verified"
     assert states[544]["skew-hadamard"]["state"] == "verified"
     assert states[712]["skew-hadamard"]["state"] == states[820]["skew-hadamard"]["state"] == "verified"
-    # A stored skew-Hadamard matrix is a Hadamard matrix of the same order.
-    assert states[536]["hadamard"]["state"] == "verified"
+    # A stored skew-Hadamard matrix is a Hadamard matrix of the same order, which shows where the
+    # board has no quadruple.
+    stored = {x["order"] for x in json.loads((ROOT / "baselines/skew-matrices.json").read_text())["matrices"]}
+    held = {o for o, s in states.items() if s["hadamard"]["state"] == "board"}
+    assert stored & set(states) - held
+    assert all(states[o]["hadamard"]["state"] == "verified" for o in stored & set(states) - held)
     assert states[404]["skew-hadamard"]["state"] == "open"
     assert states[668]["hadamard"]["state"] == "known"
-    # n = 94 is reached by none of the constructions of Williamson quadruples at even n; the
-    # site holds a skew-Hadamard matrix of order 376.
-    assert states[376]["hadamard"]["state"] == "verified"
     assert states[596]["hadamard"]["state"] == "known"
     # An order that is neither open nor held needs a stored matrix.
     with pytest.raises(ValueError, match="no stored matrix of order 4,"):
