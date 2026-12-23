@@ -19,6 +19,9 @@ The board has cells for every n up to 300.
 Cyclic groups are supported now. Noncyclic abelian invariant factors are
 reserved in the schema and fail validation until a future version implements
 the required operations.
+Counts of classes over the noncyclic abelian groups of odd order below 63, and
+of circulant quadruples whose blocks are amicable in pairs, are on
+[a page of their own](https://hadamards.com/other-counts.html), outside the board.
 
 ## Reading the board
 

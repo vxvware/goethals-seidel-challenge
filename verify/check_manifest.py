@@ -22,6 +22,8 @@ def trusted_files(root: Path) -> list[Path]:
     paths.extend(p for p in (root / "research/starter/compress").glob("*.c"))
     paths.extend(p for p in (root / "research/starter/hkt").glob("*.c"))
     paths.extend(p for p in (root / "research/starter/compress2").glob("*.c"))
+    paths.extend(p for p in (root / "research/starter/abelian").glob("*.c"))
+    paths.extend(p for p in (root / "research/starter/amicable").glob("*.c"))
     paths.extend(p for p in (root / "research/starter/good_gpu").glob("*.py"))
     paths.extend((root / ".github/workflows").glob("*.yml"))
     paths.extend(root / name for name in ("pyproject.toml", "uv.lock", "tools/gs", "gs"))
