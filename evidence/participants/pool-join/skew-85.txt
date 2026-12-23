@@ -1,0 +1,51 @@
+# Twelve skew quadruples of order 85 over the cyclic group Z_85 from a three-pool join with a fixed skew block. Each gives a skew-Hadamard matrix of order 340.
+# Run on 2026-12-23 on one machine (15 threads, 28 GB): generation from 10:09 to 13:59 and the join from 14:02 to 17:57, local time, with pauses while other jobs used the machine.
+# This is a sampling search: the pools hold a small part of the rows inside the windows, so the rows below are what one round found, not a census, and they say nothing about how many classes exist.
+# Status. Skew-Hadamard matrices of order 340 were already known, and baselines/skew-matrices.json has one from complementary difference sets. The cell for a quadruple with a skew block at n=85 was open: the sources the board cites give none. That describes the board's sources and is not a report of a new literature search.
+# Method. The skew first block A is fixed in advance. Z_85 has no multiplier group of odd order above 1, so A is not invariant under any multiplier except 1; it is the best sequence that the hill climbing in pool_plan.py found under its model of the solution count. The plan gives each of B, C, and D a row sum and, at each lag, a window of three allowed periodic autocorrelation values. A local search collects rows inside the windows, one row per class under autocorrelation is kept, and the join reports every triple of kept rows whose autocorrelations sum with that of A to zero at every nonzero lag.
+# Programs, all in this repository: research/starter/skew/pool_plan.py makes the plan; research/starter/skew89/pgu.c, dedup.c, and tj7f.c generate, reduce, and join. md5 of the sources that ran: pgu.c 346074581398c21f255961e6fbc00a05, dedup.c 523c0aeba91b7a88c8d6fdb5dd121c26, tj7f.c fdaf829232b2e20bd9f35fe8fa71b73a.
+# Commands, with OMP_NUM_THREADS=15:
+#   ROWS="7,11,13" SEED=2 RESTARTS=12 python3 pool_plan.py 85 1 3 0 > plan.txt      (md5 of plan.txt: f576cace7516873e6704a35e05a2c854)
+#   ./pgu plan.txt 0 g0.txt 0 8500001 65000000
+#   ./pgu plan.txt 1 g1.txt 0 8501001 94000000
+#   ./pgu plan.txt 2 g2.txt 0 8502001 70000000
+#   ./dedup plan.txt B 130000000 < gB.txt > AB.txt      (B = 0, 1, 2)
+#   ./tj7f plan.txt A0.txt A1.txt A2.txt
+# Generation:
+#   block 0 generated, rc=0: block 0 row 7: 65000000 hits, 1.16e+13 evals, 1.79e+05 per hit, 1.89e+09 evals/s on 15 threads; R=4 T=0..0 KR=1000 MODE=1 ET=1, 623.1 steps/hit, 1.247 restarts/hit, 8.774e+05 steps/thread-s, 0.00071024 thread-s/hit
+#   block 1 generated, rc=0: block 1 row 11: 94000000 hits, 1.21e+13 evals, 1.29e+05 per hit, 2.7e+09 evals/s on 15 threads; R=4 T=0..0 KR=1000 MODE=1 ET=1, 458.6 steps/hit, 1.123 restarts/hit, 8.702e+05 steps/thread-s, 0.00052696 thread-s/hit
+#   block 2 generated, rc=0: block 2 row 13: 70000000 hits, 1.11e+13 evals, 1.59e+05 per hit, 3.51e+09 evals/s on 15 threads; R=4 T=0..0 KR=1000 MODE=1 ET=1, 570.7 steps/hit, 1.205 restarts/hit, 8.485e+05 steps/thread-s, 0.00067261 thread-s/hit
+# Classes kept:
+#   block 0 classes, rc=0: 65000000 rows, 0 not hits, 57254893 classes; multiplicities: 50436009x1 6004675x2 715820x3 86465x4 10441x5 1295x6 160x7 26x8 2x9
+#   block 1 classes, rc=0: 94000000 rows, 0 not hits, 82606089 classes; multiplicities: 72597753x1 8792410x2 1067287x3 130327x4 15945x5 2082x6 243x7 39x8 2x9 1x10
+#   block 2 classes, rc=0: 70000000 rows, 0 not hits, 61684902 classes; multiplicities: 54354751x1 6462375x2 764814x3 90439x4 11030x5 1321x6 153x7 18x8 1x10
+# Join output:
+#   pool 0: row 7, 57254893 hits (0 rows outside the windows skipped), 57254893 distinct keys
+#   pool 1: row 11, 82606089 hits (0 rows outside the windows skipped), 82606089 distinct keys (one per orbit)
+#   pool 2: row 13, 61684902 hits (0 rows outside the windows skipped), 61684902 distinct keys
+#   n=85: 12 solution orbits (of 1), 4.1e+09 nodes, 14066.7 s on 15 threads
+# Checks on 2026-12-23 in code separate from the search, for all twelve: entries +-1; A skew (a_0 = 1, a_i = -a_{85-i}); the four periodic autocorrelations sum to zero at every nonzero lag; the Goethals-Seidel matrix G of order 340 satisfies G G^T = 340 I and G + G^T = 2 I. Row sums 1, 7, 11, 13 (1 + 49 + 121 + 169 = 340).
+# The twelve are pairwise inequivalent under equiv-v1. No B, C, or D is symmetric or skew about any point.
+# plan file:
+#   85
+#   ++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-
+#   7
+#   -7 1 -7 1 -7 1 -7 1 -7 1 -3 5 -7 1 -7 1 -3 5 -7 1 1 9 -3 5 -3 5 -7 1 -7 1 -3 5 -7 1 -7 1 -7 1 -7 1 1 9 -7 1 -7 1 -3 5 -7 1 -7 1 -3 5 -7 1 -3 5 -7 1 -7 1 -7 1 -3 5 -3 5 -3 5 -3 5 1 9 -3 5 -3 5 -3 5 -3 5 -3 5
+#   11
+#   -3 5 -3 5 -7 1 -3 5 -3 5 -3 5 -3 5 -7 1 -3 5 -7 1 1 9 -3 5 -3 5 -7 1 -3 5 -3 5 -7 1 -3 5 -7 1 -3 5 1 9 -7 1 -7 1 -3 5 -3 5 -3 5 -3 5 -3 5 1 9 -3 5 -7 1 -7 1 -3 5 -3 5 -3 5 -3 5 1 9 -3 5 -3 5 -3 5 -3 5 -3 5
+#   13
+#   -3 5 -3 5 -7 1 -3 5 -3 5 1 9 -3 5 -3 5 1 9 -7 1 1 9 -3 5 -3 5 -3 5 -3 5 -3 5 -7 1 -3 5 -3 5 -3 5 1 9 -7 1 -3 5 1 9 -3 5 -3 5 -3 5 -3 5 1 9 -3 5 -3 5 -3 5 -3 5 -3 5 -3 5 1 9 1 9 -3 5 -3 5 -3 5 -3 5 -3 5
+#   1 1
+# one row A,B,C,D per solution:
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,++--++---+--+-+++-++--+--+-+++++-++++-+---+-++-----++++--++----+-++-+-+-+++-++++--+-+,+++-+++++++++-----++---+-+--++-+-++-++----++-+-+++---+++-++-+-+++-----++-++++-+-+-++-,++--+++-+-+++-++-+--+-+-+++--++-++++--++++-----+-+-+---+--+-+++--++-++++++---++--++++
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,++-+-+-++-+++-+++++---+-+-+++--++-+--++------+++-++-+--+--++++--+-+++-+++--+-+-----++,--+--------+++-+-++++-+-+-++-++--++---++--+-+++++----+++-++++--+++-++-++-+-+++-+-++++,---++-+---+++---++--++-++++-+-+---+-++-++-+--+++-++++----+++++-+-++++++-+++-+++--+--+
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,+-+-+---+-++-+-+++++-+-++-++--++++-++---++--++-++--+----++++++++---++++----+---++-+--,-+-+++-+-++---++-+-+-+++-++++-+-+-++------+++-++-----++++-+++++-++--+++--+-++--+--+++,-+-----+++-+++-++-+-+++--+-++++-+++++-+-++--+++++--++-+-+-----++----++-+++-+-++--++++
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,-+++-+--+++-+++++-+------+--++--+-+--+-+-+-++--+-++-++-++++-+++-+-++++--++---++++----,++---++-+-++-++----+-+-+-+++-++----+++-++++++-++++-+-++--++---+-+++---++++++--+--+--+,-+++-++-++-+-+++-++-+---++++----+++-++--+++--+++--+++++-+-+--+++++++-+------+--++-+-+
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,-----+--+-+++++-++-+++++-+--+++-++-+++--+--+-++--++----+++-+----+++++--++---+++-+-+-+,+--+++--++--++-+--++--+-+-+--+-+-+++++--+-+-+++-+-+++++-+++-+--+++---++------+++++++-,-+--+++++-+-+++++++-+-+++---++-+-++-+-++--++++-------++-+++++-+--+++---++-++--++--+-+
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,-+++-+++++--+--+++-+--+---+-+-++-+--++++---+-+-++++-++++--+++--+--+++---+--++-++----+,+++-+----++-+++--++-+-+++-++++++++++--+----++---++++-+-+++--++++---++-++--+-+-+----+-,-+-+--++++-+---+--+-+-+-+-++++++---++----++-+-+++--+--+++++++++--++-+++++--+-++-+--++
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,-+--+----++-++-+-+++-+-+-++++-++-+--+++-+-+++--+---+--++--+++++++-+++----+++-+-----++,---+-++-++-+-+++-+++---++--+++++-+-++--+-+-++-+++-+---++++++++--++--+-+----+-+---++++,-+++----++---++-+-++-+-+--+++++-+++-++--+-+-+++-++++++-+--++----++++--+--+++++++--+--
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,+-++--+-+-+++++-----+++-++-++++++-+-++-++---++---++----+--+-++--++++---++++-+-+-+---+,---++-++-------++-+++++++--+++-+-++-+-+-+-+++---++--+-++-++++++--++--+-+++-+--++++--+,++---+++-++-+-++-++-++++-+-+-+++-++++++----++++--+---+-++++-+++++--+--+---+-+-+-++---
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,+------++--+-+--++--+++-+++++---+++--++++-+-++-+++-----+++-++--+--+-++-+-+-+-+++-++-+,+++-++------+++-+++--++++--++--++-+--+-+-+--+-++++--+-----++++---+-++-+-+++-+-+++++++,+--++-++-+-++---+-+-+--++----++-+-+++-++++--++-+++-+--+---+++-+-+-+++++----++++-+++++
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,+-+-++--+++++--+-+-+++-+++--+-+++++--++---+---+-++--+-++-++++---+++--+-++++-+-------+,++-+--++--+-+++-++++-+---++++--++--+-+-+-++-++-+-++-------+--++-+++--+++-+++++---++++,+-++-+-+++----++++++-+--+++---++++-+-++---+--++----+---+++++-++-++++-+++-+-+-+-+-++-+
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,++--++++++-++----+-+-++-+--+++++-+-+++----+++-+-+---+---+---+--++++--+-++--++-+-++++-,-+-+--++---+----+-++--++-+-+++++-++-+--++--++--+-++++-+-++++-----+++++++++---+++--+++,+++-++-+-++--+-++-++-+++-++--+---+++-----+++++--+++--++++-+++-+-+-+----+++-+-+--+-+++
+++--++++++--+-++++-++++---+--+-++-+++-+++-+-+---+---+--+-++-+++----+----+-++------++-,+--+--+--++-+-+---+--++---++--++++++++----+----+++----++++-+-+-++++++-+-+-++-++-++-++,-+-++--+++-+--++-++++-+-+--++++---++++-+++-+++---+--+-+---+--+-+++----+-+++++++-+++--,-++-+++-+++-+++---+++-++++++--+-++++--++---+--+-++-+-+++----++++-++--+-+++-+--+-+---+
