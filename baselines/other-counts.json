@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "searched": "2026-11-25",
+  "groups": {
+    "path": "evidence/other-counts/groups.txt",
+    "sha256": "9161d1b288b6fab45faac85b9e111e6cae9db224d312efceadfa5e11ba3bb353",
+    "rows": [
+      {"factors": [3, 3], "ssss": 1, "ksss": 0, "kkss": 0},
+      {"factors": [5, 5], "ssss": 17, "ksss": 0, "kkss": 2},
+      {"factors": [3, 3, 3], "ssss": 11, "ksss": 0, "kkss": 0},
+      {"factors": [3, 9], "ssss": 32, "ksss": 3, "kkss": 0},
+      {"factors": [3, 3, 5], "ssss": 10, "ksss": 0, "kkss": 0},
+      {"factors": [7, 7], "ssss": 25, "ksss": 0, "kkss": 0}
+    ]
+  },
+  "amicable": {
+    "path": "evidence/other-counts/not-symmetric.txt.gz",
+    "sha256": "88a0d3d05923cc420b509a695954359dad5a5dbdf0ae5fbd50f8921ee75cccd9",
+    "rows": [
+      {"n": 1, "symmetric": 1, "not_symmetric": 0},
+      {"n": 2, "symmetric": 1, "not_symmetric": 0},
+      {"n": 3, "symmetric": 1, "not_symmetric": 0},
+      {"n": 4, "symmetric": 1, "not_symmetric": 1},
+      {"n": 5, "symmetric": 1, "not_symmetric": 0},
+      {"n": 6, "symmetric": 1, "not_symmetric": 0},
+      {"n": 7, "symmetric": 2, "not_symmetric": 0},
+      {"n": 8, "symmetric": 1, "not_symmetric": 2},
+      {"n": 9, "symmetric": 3, "not_symmetric": 1},
+      {"n": 10, "symmetric": 2, "not_symmetric": 0},
+      {"n": 11, "symmetric": 1, "not_symmetric": 0},
+      {"n": 12, "symmetric": 3, "not_symmetric": 2},
+      {"n": 13, "symmetric": 4, "not_symmetric": 0},
+      {"n": 14, "symmetric": 5, "not_symmetric": 0},
+      {"n": 15, "symmetric": 4, "not_symmetric": 0},
+      {"n": 16, "symmetric": 6, "not_symmetric": 12},
+      {"n": 17, "symmetric": 4, "not_symmetric": 0},
+      {"n": 18, "symmetric": 23, "not_symmetric": 5},
+      {"n": 19, "symmetric": 6, "not_symmetric": 0},
+      {"n": 20, "symmetric": 17, "not_symmetric": 7},
+      {"n": 21, "symmetric": 7, "not_symmetric": 0},
+      {"n": 22, "symmetric": 15, "not_symmetric": 0},
+      {"n": 23, "symmetric": 1, "not_symmetric": 0},
+      {"n": 24, "symmetric": 72, "not_symmetric": 72},
+      {"n": 25, "symmetric": 10, "not_symmetric": 0},
+      {"n": 26, "symmetric": 26, "not_symmetric": 0},
+      {"n": 27, "symmetric": 6, "not_symmetric": 0},
+      {"n": 28, "symmetric": 83, "not_symmetric": 159},
+      {"n": 29, "symmetric": 1, "not_symmetric": 0},
+      {"n": 30, "symmetric": 150, "not_symmetric": 0},
+      {"n": 31, "symmetric": 2, "not_symmetric": 0},
+      {"n": 32, "symmetric": 152, "not_symmetric": 640},
+      {"n": 33, "symmetric": 5, "not_symmetric": 0},
+      {"n": 34, "symmetric": 91, "not_symmetric": 0},
+      {"n": 35, "symmetric": 0, "not_symmetric": 0},
+      {"n": 36, "symmetric": 477, "not_symmetric": 1963}
+    ]
+  }
+}

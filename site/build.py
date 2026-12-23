@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import counts
 import orders
 import propus
 import skew
@@ -1514,7 +1515,8 @@ def build(quick: bool = False) -> JSONObject:
     body = f"""<section class="hero"><div><h1>Hunting Hadamards</h1><p>Hadamard matrices are believed to exist in every size divisible by 4, but some sizes have never been found. This board tracks the search.</p>{hero_figure(r)}</div>{DEFINITION}</section>
 <section id="board"><h2>The board</h2><p class="key">{orders.intro(ORDERS)} (<a href="{REPOSITORY}/blob/main/TRACKS.md#reading-the-board">how to read the board</a>)</p><div class="controls"><label>Column <select id="track"><option value="">Every column</option>{options}</select></label><label>Show <select id="status"><option value="">Every status</option><option value="unresolved">Open</option><option value="published-not-imported">Published, none on the board</option><option value="exists">Existence known</option><option value="empty">Nonexistence</option></select></label><label>Origin <select id="origin"><option value="">Every origin</option><option value="participant-result">Challenge results</option><option value="independent-reproduction">Independent reproductions</option><option value="published-import">Literature / catalog</option></select></label><label>Through n <select id="max-order"><option>31</option><option>63</option><option>131</option><option selected value="{orders.BOARD_MAX_N}">{orders.BOARD_MAX_N}, every n</option></select></label></div>
 <div class="legend"><span class="known">exists</span><span class="empty">empty</span><span class="unresolved">open</span><span class="contradicted">contradicts the literature</span><span class="impossible">cannot exist</span><span class="participant">new result</span></div>
-<div class="grid-wrap"><table id="grid"><thead>{head}</thead><tbody>{rows}</tbody></table></div></section>
+<div class="grid-wrap"><table id="grid"><thead>{head}</thead><tbody>{rows}</tbody></table></div>
+<p class="muted"><a href="{counts.PAGE}">{counts.TITLE}</a>: quadruples over abelian groups that are not cyclic, and circulant quadruples whose blocks are amicable in pairs.</p></section>
 {new_results_section(stats, r)}
 <section class="columns"><article class="card"><h3>Submit a result</h3><p><code>./gs verify candidate.json</code><br><code>./gs submit candidate.json</code></p><a href="https://github.com/vxvware/goethals-seidel-challenge/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></article></section>
 <noscript><p>JavaScript enables the filters and the matrix drawings. All data remain available in <a href="stats.json">stats.json</a> and <a href="entries.json">entries.json</a>.</p></noscript>
@@ -1613,6 +1615,8 @@ def build(quick: bool = False) -> JSONObject:
         '<p><a href="./#board">Back to the board</a></p></article>'
     )
     (out / "references.html").write_text(shell("References", refs))
+    counts.write(out, shell, BIB)
+    states = orders.table(ORDERS, r, STORED)
     chosen = write_skew_matrices(out, states, r, quick)
     write_propus_matrices(out, with_propus, r)
     write_twisted_matrices(out, with_twisted, r)
