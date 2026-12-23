@@ -55,6 +55,12 @@ def cells(markup):
     )
 
 
+def open_skew_row(board, states):
+    """The least n whose skew cell is open on the board while order 4n has a stored skew-Hadamard matrix."""
+    unresolved = {c["n"] for c in summary(*board)["cells"] if (c["stratum"], c["status"]) == ("skew-sds", "unresolved")}
+    return min(n for n in unresolved if states[4 * n]["skew-hadamard"]["state"] == "verified")
+
+
 def test_data_file_is_consistent(data):
     bib = Bibliography()
     orders.validate(data, bib)
@@ -1582,10 +1588,11 @@ def test_front_page_grid_merges_the_order_and_track_columns(board, states):
             if c["contradicted"]:
                 assert "contradicted" in html.split('"')[1]
     row = by_n
-    # At 85 the board's cyclic skew cell is unresolved and the order has a matrix by another construction.
-    skew85 = {name: (state, text) for _, name, _, state, text in cells(row[85])}
-    assert skew85["skew-hadamard"] == ("verified", "340")
-    assert 'data-status="unresolved"' in row[85].split("<td")[3]
+    # A row whose cyclic skew cell is unresolved while the order has a matrix by another construction.
+    n = open_skew_row(board, states)
+    found = {name: (state, text) for _, name, _, state, text in cells(row[n])}
+    assert found["skew-hadamard"] == ("verified", str(4 * n))
+    assert 'data-status="unresolved"' in row[n].split("<td")[3]
     assert row[89].split("<td")[3].count('class="participant"') == 1
     # An even row: the three order cells, a Williamson board cell, and the three families with a skew block
     # marked impossible. No row has a cell without a state.
@@ -1947,9 +1954,10 @@ def test_order_pages_cover_the_rows_without_a_board_cell(board, data, states, tm
     # The pages of the covered rows are the board cells, which carry the same block.
     module = site_build()
     d, r, b = board
-    cell = next(c for c in summary(d, r, b)["cells"] if (c["n"], c["stratum"]) == (85, "skew-sds"))
-    block, _ = skew.matrix_block(data, 340, states[340]["skew-hadamard"], module.STORED, {}, Bibliography())
-    assert block in module.cell_page(cell, d, r, block) and "Matrix of order 340" in block
+    n = open_skew_row(board, states)
+    cell = next(c for c in summary(d, r, b)["cells"] if (c["n"], c["stratum"]) == (n, "skew-sds"))
+    block, _ = skew.matrix_block(data, 4 * n, states[4 * n]["skew-hadamard"], module.STORED, {}, Bibliography())
+    assert block in module.cell_page(cell, d, r, block) and f"Matrix of order {4 * n}" in block
     assert "Matrix of order" not in module.cell_page(cell, d, r)
 
 
