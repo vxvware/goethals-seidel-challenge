@@ -174,7 +174,7 @@ def test_propus_result_is_worded_and_linked_without_marking_the_grid(board):
     html = module.new_results_section(stats, r)
     assert f'<td data-sort="2">Propus</td><td><a href="entries/{ident}.html">65</a></td><td>exists</td>' in html
     assert "first" not in html.lower()
-    # Neither the Hadamard nor the skew-Hadamard order 260 is new, so no cell is marked.
+    # Order 260 is not new as a Hadamard, skew-Hadamard, or symmetric Hadamard order, so no cell is marked.
     assert not any(n == 65 for _, n in module.new_cells(stats, r))
     assert module.propus_entries(stats) == {ident}
     stats["contributions"] = [g | {"featured": False} for g in stats["contributions"]]
@@ -252,7 +252,7 @@ def test_twisted_results_are_worded_linked_and_placed_after_the_skew_lines(board
     html = module.new_results_section(stats, r)
     for order, (ident, *_) in TWISTED.items():
         assert f'<td data-sort="1">Symmetric Hadamard</td><td><a href="entries/{ident}.html">{order}</a></td>' in html
-        # Neither the Hadamard nor the skew-Hadamard order is new, so no cell is marked.
+        # Only the symmetric Hadamard order is new. The grid marks it in that column, which new_cells leaves out.
         assert not any(n == order // 4 for _, n in module.new_cells(stats, r))
     assert "first" not in html.lower()
     assert module.symmetric_entries(stats, "twisted") == {ident for ident, *_ in TWISTED.values()}
