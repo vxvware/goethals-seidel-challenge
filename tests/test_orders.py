@@ -359,7 +359,7 @@ def test_order_856_is_the_bordered_array_of_its_rows(board, data, states, blocks
     (since,) = (s for s in data["types"]["skew-hadamard"]["since"] if s["orders"] == [856])
     assert (since["status"], since["date"], since["sources"]) == ("found", x["date"], x["sources"])
     t = data["types"]["skew-hadamard"]
-    assert 856 in t["listed_open"] and 856 not in t["open"] and {428, 404} <= set(t["open"]) and len(t["open"]) == 24
+    assert 856 in t["listed_open"] and 856 not in t["open"] and {428, 404} <= set(t["open"]) and len(t["open"]) == 23
     text = lzma.decompress((ROOT / x["file"]).read_bytes()).decode()
     assert hashlib.sha256(text.encode()).hexdigest() == x["sha256"] and x["sha256"].startswith("7df2ed73370fb7338855")
     assert skew.found_text(x) == text == skew.stored_text(x) and skew.check_skew_text(text) == 856
@@ -446,6 +446,44 @@ def test_order_856_is_the_bordered_array_of_its_rows(board, data, states, blocks
             skew.stored_text(x | change, check=False)
 
 
+def test_order_1192_is_a_bordered_array_of_four_rows(blocks):
+    """The stored matrix is the array of clark2026skew of four rows, which also fit the array of wallis1972some.
+
+    The rows are read off the first band of the matrix: A is the type 1 matrix of the first row, and R, which
+    follows the other three blocks there, is the matrix of z -> -z.
+    """
+    import itertools
+
+    import numpy as np
+
+    import skew
+
+    x = next(m for m in orders.load_matrices()["matrices"] if m["order"] == 1192)
+    assert (x["origin"], x["software"], x["parameters"]["group_order"]) == ("repository", "clark2026skew", 297)
+    h = np.array([[1 if c == "+" else -1 for c in line] for line in skew.stored_text(x).split()])
+    moduli, w = [3, 3, 3, 11], 297
+    z = np.array(list(itertools.product(*map(range, moduli))))
+    weights = [99, 33, 11, 1]
+    difference, total = ((z[None] - z[:, None]) % moduli) @ weights, ((z[None] + z[:, None]) % moduli) @ weights
+    r = (total == 0).astype(int)
+    first, *others = h[4, 4:].reshape(4, w)
+    rows = np.array([first, *(row @ r for row in others)])
+    a, b, c, d = (row[difference] for row in rows)
+    names = {"e": np.ones((1, w), dtype=int), "A": a, "BR": b @ r, "CR": c @ r, "DR": d @ r}
+    # Each of these is symmetric: r carries a type 1 matrix to its transpose.
+    names |= {"BtR": b.T @ r, "CtR": c.T @ r, "DtR": d.T @ r}
+    assert np.array_equal(block_matrix(CLARK, names), h)
+    # What both arrays ask of the rows: sums 1, a first row of skew type, and autocorrelations that add to -4.
+    assert rows.sum(axis=1).tolist() == [1, 1, 1, 1] and np.array_equal(a + a.T, 2 * np.eye(w, dtype=int))
+    assert np.array_equal(sum(m @ m.T for m in (a, b, c, d)), 4 * (w + 1) * np.eye(w, dtype=int) - 4)
+    text = skew.bordered_text(["".join("+" if v == 1 else "-" for v in row) for row in rows], moduli)
+    assert skew.check_skew_text(text) == 1192
+    block, keys = blocks[1192]
+    assert {"clark2026skew", "goethals1970skew", "wallis1972some"} <= keys
+    assert "Bordered Goethals–Seidel array, group of order 297, Z_3 x Z_3 x Z_3 x Z_11" in block
+    assert "The source is a software repository, not peer reviewed." in block and "dates from 2026-12-22" in block
+
+
 def test_found_matrix_that_disagrees_with_its_record_is_rejected(data):
     import skew
 
@@ -489,6 +527,18 @@ MOMIHARA_XIANG = """
  eT  eT  eT -eT   M2T -M1T  M4  -M3
  eT -eT  eT  eT   M3  -M4T -M1   M2T
  eT  eT -eT  eT   M4T  M3  -M2  -M1T
+"""
+# The bordered array as clark2026skew states it: A is of type 1, and each other block is a type 1 matrix or its
+# transpose, marked t, times the matrix R of z -> -z.
+CLARK = """
+ 1   1   1   1   -e   -e   -e   -e
+-1   1   1  -1   -e    e    e   -e
+-1  -1   1   1   -e   -e    e    e
+-1   1  -1   1   -e    e   -e    e
+ eT  eT  eT  eT   A    BR   CR   DR
+ eT -eT  eT -eT  -BR   A   -DtR  CtR
+ eT -eT -eT  eT  -CR   DtR  A   -BtR
+ eT  eT -eT -eT  -DR  -CtR  BtR  A
 """
 # Orders above the range of the board, with the group, the multiplier, its order and its orbits outside 0.
 BORDERED = {

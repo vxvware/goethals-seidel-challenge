@@ -58,6 +58,11 @@
       "as_of": "2026-11-06",
       "version": "Repository commit d885022144ba6bf4efa8315e14871a3736947527, not peer reviewed",
       "read": "skew/README.md read in full. The stored matrices of orders 476, 820, 836, 980, 1004, 1012, 1036, 1044, 1100, 1140 and 1148 were checked exactly on 2026-11-22 (entries 1 and -1, H H^T = nI, H + H^T = 2I). Order 996 has no stored matrix: its four sequences were placed in the Goethals-Seidel array over the cyclic group of order 249 and the result was checked in the same way."
+    },
+    "clark2026skew": {
+      "as_of": "2026-12-22",
+      "version": "Repository commit 2eb6c10247c9230094b6c44ce8c550dfc5bb1b64, a preprint, not peer reviewed",
+      "read": "paper.tex and README.md read in full. The four sequences of sol_9532_sh1192.txt were placed in the array the paper states, and the resulting matrix of order 1192 was checked exactly on 2026-12-23 (entries 1 and -1, H H^T = nI, H + H^T = 2I)."
     }
   },
   "types": {
@@ -129,11 +134,18 @@
           "sources": ["cati2024database"],
           "doubles": [356, 476],
           "note": "Twice the orders 356 and 476. The doubling construction stated in [@cati2024database] turns a skew-Hadamard matrix of order n into one of order 2n; applied to the matrices of this board it gives these two orders. No source read states them; the site holds the doubled matrices and checks them exactly."
+        },
+        {
+          "orders": [1192],
+          "status": "reported",
+          "date": "2026-12-22",
+          "sources": ["clark2026skew"],
+          "note": "A matrix in [@clark2026skew], a preprint in a software repository that is not peer reviewed, from four rows on the group Z_3 x Z_3 x Z_3 x Z_11 in a bordered Goethals-Seidel array. It was built from the rows and checked exactly on 2026-12-23."
         }
       ],
       "open": [
         404, 428, 596, 612, 668, 708, 716, 764, 772, 804, 892, 900, 916, 932, 940, 1028, 1060, 1076,
-        1108, 1132, 1156, 1180, 1192, 1196
+        1108, 1132, 1156, 1180, 1196
       ]
     }
   }
