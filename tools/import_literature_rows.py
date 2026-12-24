@@ -28,19 +28,34 @@ Sets in the table:
            search over that ansatz (512 skew by 126 symmetric choices). The
            entry notes say so.
 
+Two archived files under evidence/literature/ hold the rest:
+
+  orbit-sets-145-267.txt  twenty difference families at n = 145, 151, 191, 213,
+           219, 239, 247, 251, and 267 that their sources print as unions of
+           orbits of a multiplier subgroup. The file gives each source, the
+           index sets as printed, and the misprint at n = 247. Three families
+           were read in SageMath, because the papers it credits them to were
+           not available.
+  spence-planar-183.txt   the skew quadruple at n = 183 from Theorem 3 of
+           Spence, Skew-Hadamard matrices of the Goethals-Seidel type, Canad.
+           J. Math. 27 (1975) 555-560, with the script that generated it.
+
+Their entries are dated 2026-12-24.
+
     uv run python tools/import_literature_rows.py [--dry-run]
 """
 
 import argparse
 import json
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from typing import NotRequired, TypedDict
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.import_dashboard import store
-from verify.common import ROOT, Rows
+from verify.common import ROOT, JSONObject, Rows, digest
 from verify.equivalence import canonical, fingerprint
 from verify.gs_verify import memberships, validate_rows
 from verify.model import validate
@@ -220,6 +235,279 @@ TABLE: list[LiteratureSet] = [
 ]
 # fmt: on
 
+LITERATURE = ROOT / "evidence/literature"
+ORBIT_SETS = "orbit-sets-145-267.txt"
+SPENCE_ROWS = "spence-planar-183.txt"
+
+DJOKOVIC_1994 = {
+    "title": "Djokovic, Five new orders for Hadamard matrices of skew type, Australas. J. Combin. 10 (1994) 259-264",
+    "url": "https://ajc.maths.uq.edu.au/pdf/10/ocr-ajc-v10-p259.pdf",
+}
+DJOKOVIC_2008_ORDERS = {
+    "title": "Djokovic, Skew-Hadamard matrices of orders 436, 580, and 988 exist, J. Combin. Des. 16 (2008) 493-498",
+    "url": "https://arxiv.org/abs/0706.1973",
+}
+DJOKOVIC_2008_764 = {
+    "title": "Djokovic, Hadamard matrices of order 764 exist, Combinatorica 28 (2008) 487-489",
+    "url": "https://arxiv.org/abs/math/0703312",
+}
+DGK_2014 = {
+    "title": "Djokovic, Golubitsky, Kotsireas, Some new orders of Hadamard and skew-Hadamard matrices, "
+    "J. Combin. Des. 22 (2014) 270-277",
+    "url": "https://arxiv.org/abs/1301.3671",
+}
+DK_2016 = {
+    "title": "Djokovic, Kotsireas, A class of cyclic (v; k1, k2, k3; lambda) difference families with "
+    "v = 3 (mod 4) a prime, Spec. Matrices 4 (2016) 317-325",
+    "url": "https://arxiv.org/abs/1511.08734",
+}
+BALONIN_2018 = {
+    "title": "Balonin, Djokovic, Symmetric Hadamard matrices of orders 268, 412, 436 and 604, "
+    "Information and Control Systems 2018, no. 4, 2-8",
+    "url": "https://arxiv.org/abs/1803.08787",
+}
+DJOKOVIC_2022 = {
+    "title": "Djokovic, Some new symmetric Hadamard matrices, Information and Control Systems 2022, no. 2, 2-10",
+    "url": "https://arxiv.org/abs/2101.05429",
+}
+DJOKOVIC_1992 = {
+    "title": "Djokovic, Ten new orders for Hadamard matrices of skew type, Publ. Elektroteh. Fak., Univ. Beogr., "
+    "Ser. Mat. 3 (1992) 47-59 (not available; the sets were read in the other source)",
+    "url": "https://zbmath.org/0776.05023",
+}
+DJOKOVIC_1994_956 = {
+    "title": "Djokovic, Two Hadamard matrices of order 956 of Goethals-Seidel type, Combinatorica 14 (1994) 375-377 "
+    "(not available; the sets were read in the other source)",
+    "url": "https://doi.org/10.1007/BF01212983",
+}
+SAGE_FILE = "src/sage/combinat/designs/difference_family.py"
+SAGE_COMMIT = "592a6a7341d3063dfc135deed2946b029a629eb5"
+SAGE = {
+    "title": f"SageMath, {SAGE_FILE}, stored supplementary difference sets",
+    "url": f"https://raw.githubusercontent.com/sagemath/sage/{SAGE_COMMIT}/{SAGE_FILE}",
+    "commit": SAGE_COMMIT,
+    "source_path": SAGE_FILE,
+}
+PROPUS = "the first set is symmetric and the second and third are equal, the form of the propus array"
+MISPRINT = (
+    "The source prints 233 in the orbit of 2 under H, which has 223, a misprint that SageMath also records. With 223 "
+    "the index sets give the element lists that the source prints for all four sets"
+)
+VIA_SAGE = "The paper was not available, and the sets are the ones that SageMath credits to it"
+
+# (family in ORBIT_SETS, track, sources, credit, note). The archived file gives the sets.
+ORBIT_TABLE: list[tuple[str, str, list[dict[str, str]], str, str]] = [
+    (
+        "145-A",
+        "skew-sds",
+        [DJOKOVIC_2008_ORDERS],
+        "Djokovic 2008, Skew-Hadamard matrices of orders 436, 580, and 988, Section 3 (A1, A2, A3, A4)",
+        "A1 is skew",
+    ),
+    (
+        "145-B",
+        "skew-sds",
+        [DJOKOVIC_2008_ORDERS],
+        "Djokovic 2008, Skew-Hadamard matrices of orders 436, 580, and 988, Section 3 (B1, B2, B3, B4)",
+        "B1 is skew",
+    ),
+    ("151-d", "skew-sds", [DJOKOVIC_1994], "Djokovic 1994, family (d)", "The first set is skew"),
+    ("151-e", "general", [DJOKOVIC_1994], "Djokovic 1994, family (e)", "No set is skew"),
+    ("151-f", "general", [DJOKOVIC_1994], "Djokovic 1994, family (f)", "No set is skew"),
+    (
+        "151-propus",
+        "general",
+        [BALONIN_2018],
+        "Balonin and Djokovic 2018, Section 3, v = 151",
+        f"No set is skew; {PROPUS}",
+    ),
+    (
+        "191-1",
+        "general",
+        [DJOKOVIC_2008_764],
+        "Djokovic 2008, Hadamard matrices of order 764, the first of two families",
+        "No set is skew",
+    ),
+    (
+        "191-2",
+        "general",
+        [DJOKOVIC_2008_764],
+        "Djokovic 2008, Hadamard matrices of order 764, the second of two families",
+        "No set is skew",
+    ),
+    ("191-propus", "general", [DJOKOVIC_2022], "Djokovic 2022, Section 2, v = 191", f"No set is skew; {PROPUS}"),
+    ("213", "skew-sds", [DGK_2014], "Djokovic, Golubitsky, and Kotsireas 2014, Section 3.1", "The last set is skew"),
+    ("219", "skew-sds", [DJOKOVIC_1992, SAGE], "Djokovic 1992, Ten new orders", f"{VIA_SAGE}. The first set is skew"),
+    *(
+        (
+            f"239-{k}",
+            "skew-sds",
+            [DK_2016],
+            f"Djokovic and Kotsireas 2016, Section 3 (J{k}, K{k}, L{k}), with the nonzero squares modulo 239",
+            "The first set is the skew set of nonzero squares, as in the source",
+        )
+        for k in (1, 2, 3)
+    ),
+    (
+        "239-1994",
+        "general",
+        [DJOKOVIC_1994_956, SAGE],
+        "Djokovic 1994, Two Hadamard matrices of order 956",
+        f"{VIA_SAGE}. No set is skew",
+    ),
+    (
+        "247-A",
+        "skew-sds",
+        [DJOKOVIC_2008_ORDERS],
+        "Djokovic 2008, Skew-Hadamard matrices of orders 436, 580, and 988, Section 4 (A1, A2, A3, A4)",
+        f"A1 is skew. {MISPRINT}",
+    ),
+    (
+        "247-B",
+        "skew-sds",
+        [DJOKOVIC_2008_ORDERS],
+        "Djokovic 2008, Skew-Hadamard matrices of orders 436, 580, and 988, Section 4 (B1, B2, B3, B4)",
+        f"B1 is skew. {MISPRINT}",
+    ),
+    (
+        "251-1",
+        "general",
+        [DGK_2014],
+        "Djokovic, Golubitsky, and Kotsireas 2014, Section 3.2, the first of two families",
+        "No set is skew",
+    ),
+    (
+        "251-2",
+        "general",
+        [DGK_2014],
+        "Djokovic, Golubitsky, and Kotsireas 2014, Section 3.2, the second of two families",
+        "No set is skew",
+    ),
+    ("267", "skew-sds", [DJOKOVIC_1992, SAGE], "Djokovic 1992, Ten new orders", f"{VIA_SAGE}. The first set is skew"),
+]
+
+
+class Published(TypedDict):
+    """One published quadruple as rows, with everything its entry records."""
+
+    n: int
+    label: str
+    expect: str
+    rows: Rows
+    discovered_by: list[str]
+    sources: list[JSONObject]
+    notes: str
+
+
+def orbit_families(text: str) -> dict[str, tuple[int, str, list[list[int]]]]:
+    """The families of an archived file of orbit unions: {name: (n, note on its parameters, sets)}.
+
+    The header of the file states its format.
+    """
+    families = {}
+    for block in text.split("\n\n"):
+        lines = [line.split() for line in block.splitlines() if line and not line.startswith("#")]
+        if not lines:
+            continue
+        name, n, sizes, lam = lines[0][1], int(lines[0][2]), lines[0][4:8], lines[0][9]
+        subgroup: list[int] = []
+        cosets: list[int] = []
+        sets = []
+        for key, *rest in lines[1:]:
+            if rest == ["squares"]:
+                sets.append(paley(n))
+                continue
+            values = [int(x) for x in rest]
+            if key == "H":
+                subgroup = values
+            elif key == "cosets":
+                cosets = values
+            else:
+                if key == "J":
+                    values = [cosets[j // 2] * (-1 if j % 2 else 1) for j in values]
+                sets.append(sorted({a * h % n for a in values for h in subgroup}))
+        if sorted(len(s) for s in sets) != sorted(int(k) for k in sizes) or sum(len(s) for s in sets) != n + int(lam):
+            raise ValueError(f"the sets of family {name} do not have the archived sizes")
+        note = (
+            f"Parameters ({n}; {', '.join(sizes)}; {lam}). Each set is a union of orbits of the multiplier subgroup "
+            f"H = {{{', '.join(map(str, subgroup))}}} of the units modulo {n}."
+        )
+        families[name] = (n, note, sets)
+    return families
+
+
+def archived(source: dict[str, str], name: str) -> JSONObject:
+    """The source with the archived file its rows were read from."""
+    path = LITERATURE / name
+    return {**source, "artifact": {"path": f"evidence/literature/{name}", "sha256": digest(path)}}
+
+
+def published() -> Iterator[Published]:
+    for item in TABLE:
+        yield {
+            "n": item["n"],
+            "label": item["label"],
+            "expect": item["expect"],
+            "rows": rows_from_sets(item["n"], item["sets"]),
+            "discovered_by": item["discovered_by"],
+            "sources": [item["source"]],
+            "notes": item.get(
+                "notes",
+                f"Parameters {item['parameters']}. Rows follow x_i = -1 for i in the "
+                "published set and +1 otherwise, then canonical form under equiv-v1.",
+            ),
+        }
+    families = orbit_families((LITERATURE / ORBIT_SETS).read_text())
+    for name, expect, sources, credit, note in ORBIT_TABLE:
+        n, parameters, sets = families[name]
+        yield {
+            "n": n,
+            "label": credit,
+            "expect": expect,
+            "rows": rows_from_sets(n, sets),
+            "discovered_by": [credit],
+            "sources": [*sources[:-1], archived(sources[-1], ORBIT_SETS)],
+            "notes": (
+                f"{parameters} {note}. Rows follow x_i = -1 for i in the published set and +1 otherwise, then "
+                "canonical form under equiv-v1. The archived file gives the index sets as they were read. "
+                "A published construction, not a new result."
+            ),
+        }
+    line = (LITERATURE / SPENCE_ROWS).read_text().splitlines()[-1]
+    yield {
+        "n": 183,
+        "label": "Spence 1975, Theorem 3 with q = 13",
+        "expect": "skew-sds",
+        "rows": validate_rows([[1 if c == "+" else -1 for c in row] for row in line.split(",")], 183),
+        "discovered_by": [
+            "Spence 1975, Theorem 3 with q = 13, using the complementary difference sets of Szekeres 1969; rows "
+            f"generated by the script recorded in evidence/literature/{SPENCE_ROWS}"
+        ],
+        "sources": [
+            archived(
+                {
+                    "title": "Spence, Skew-Hadamard matrices of the Goethals-Seidel type, "
+                    "Canad. J. Math. 27 (1975) 555-560",
+                    "url": "https://doi.org/10.4153/CJM-1975-066-9",
+                },
+                SPENCE_ROWS,
+            ),
+            {
+                "title": "Szekeres, Tournaments and Hadamard matrices, Enseign. Math. 15 (1969) 269-278",
+                "url": "https://doi.org/10.5169/seals-43227",
+            },
+        ],
+        "notes": (
+            "Theorem 3 of the source gives a skew-Hadamard matrix of Goethals-Seidel type of order 4v, for "
+            "v = 1 + q + q^2, from a cyclic projective plane of order q^2 and two complementary difference sets in the "
+            "cyclic group of order v, and the source names order 732 for q = 13. The first two rows come from the "
+            "complementary difference sets of Szekeres for the prime 2v + 1 = 367, and the first of them is skew. The "
+            "other two come from a planar difference set of the integers modulo 28731, reduced modulo 183. The rows "
+            "were generated from the theorem and not transcribed, then put in canonical form under equiv-v1. "
+            "A published construction, not a new result."
+        ),
+    }
+
 
 def rows_from_sets(n: int, sets: list[list[int]]) -> Rows:
     return validate_rows([[-1 if j in set(s) else 1 for j in range(n)] for s in sets], n)
@@ -240,16 +528,15 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     seen: dict[int, dict[Rows, str]] = {}
-    for item in TABLE:
-        n = item["n"]
-        rows = rows_from_sets(n, item["sets"])
+    for item in published():
+        n, rows = item["n"], item["rows"]
         tracks = memberships(rows)
         if item["expect"] not in tracks:
             raise ValueError(f"{item['label']}: expected {item['expect']}, got {tracks}")
         rep = canonical(rows)
         existing = board_classes(n)
         existing.update(seen.get(n, {}))
-        sizes = [len(s) for s in item["sets"]]
+        sizes = [row.count(-1) for row in rows]
         if rep in existing:
             print(f"n={n} {item['label']}: already on the board as {existing[rep]}")
             continue
@@ -266,16 +553,12 @@ def main() -> None:
                 "submitted_by": SUBMITTER,
                 "submitted_at": a.date,
                 "discovered_by": item["discovered_by"],
-                "sources": [item["source"]],
+                "sources": item["sources"],
                 "equivalence": "equiv-v1",
                 "id": quad_id,
                 "type": "quadruple",
                 "rows": [list(r) for r in rep],
-                "notes": item.get(
-                    "notes",
-                    f"Parameters {item['parameters']}. Rows follow x_i = -1 for i in the "
-                    "published set and +1 otherwise, then canonical form under equiv-v1.",
-                ),
+                "notes": item["notes"],
             }
         )
         store(ROOT / f"quadruples/{quad_id}.json", doc, rows_may_match=True)

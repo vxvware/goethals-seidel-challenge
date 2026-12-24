@@ -86,7 +86,7 @@
           "status": "reported",
           "date": "2026-08-12",
           "sources": ["egan2026recent", "epoch2026hadamard"],
-          "note": "Announced on 12 August 2026 by Alpöge, Voinov and Reynolds-Haertle, with eight larger orders, according to [@egan2026recent], whose authors state that they verified the matrices; see also [@epoch2026hadamard]. The matrices were not checked for this table."
+          "note": "Announced on 12 August 2026 by Alpöge, Voinov and Reynolds-Haertle, with eight larger orders, according to [@egan2026recent], whose authors state that they verified the matrices; see also [@epoch2026hadamard]. The matrices of orders 668 and 716 were not checked for this table. The board holds verified quadruples for orders 892 and 1132."
         }
       ],
       "open": []
