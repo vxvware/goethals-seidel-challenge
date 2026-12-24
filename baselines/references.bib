@@ -138,6 +138,19 @@
 % clark2026skew was checked on 2026-12-23 against the repository commit it
 % names: author and title are from its CITATION.cff, and its paper, its README
 % and its four sequences were read.
+% balonin2018symmetric, djokovic2008hadamard, and djokovic1994two were checked
+% against Crossref on 2026-12-24, and the first two also against arXiv. The
+% first two were read in their arXiv TeX sources for the index sets imported at
+% n = 151 and 191. The third was not available and was not read.
+% djokovic1992ten has no DOI: its journal, volume, pages, and year, and its
+% summary, which names n = 219 and 267, were read on its zbMATH page on
+% 2026-12-24, and the paper was not available. sage2026difference was checked
+% the same day against the repository commit it names, and the sets it credits
+% to djokovic1992ten and djokovic1994two were read in it. The other index sets
+% imported that day at n = 145, 151, 191, 213, 239, 247, and 251 were read in
+% the arXiv TeX sources of djokovic2008orders, djokovic2022symmetric,
+% djokovic2014some, and djokovic2016class, and in the journal's scan of
+% djokovic1994five. spence1975skew was read in full in the publisher's PDF.
 % verma2026skew was checked against the arXiv record on 2026-12-23 (version 1
 % of 2026-12-17, no journal reference), and its introduction, the statements
 % of its theorems and its tables of orders were read in the arXiv HTML.
@@ -146,6 +159,21 @@
 % fitzpatrick2023williamson was checked against Crossref on 2026-12-23 and was
 % not read: the page of counts cites its theorem as bennett2026quaternionic
 % states it.
+% kishan2026complex was checked on 2026-12-24 against the repository commit it
+% names: the title is the heading of the folder's README, and that README was
+% read up to its description of the search. schumer2026periodic was checked on
+% 2026-12-24 against the Zenodo record of its version 1.0.0; its README, its
+% license file and its T-matrix data were read, and its manuscripts were not.
+% zaitsev2026quaternary was checked on 2026-12-24 against the page, which
+% gives no terms for reuse; the name is from the author's home page.
+% hasani2026hadamard was checked on 2026-12-24 against its Hexagon page and its
+% TeX source, which was read for its table of circulant sequences and for its
+% sections on the circulant orders, the checks, the data, and related work. The
+% announcement of 2026-08-12 it refers to was not read.
+% The authors of hasani2026hadamard are the contributors its page lists. The
+% page declares the text primarily AI-generated. The manuscript names Claude, an
+% AI system made by Anthropic, as its author, and says that the constructions
+% and searches are that system's.
 
 @article{paley1933orthogonal,
   author  = {Paley, R. E. A. C.},
@@ -235,6 +263,17 @@
   url     = {https://ajc.maths.uq.edu.au/pdf/10/ocr-ajc-v10-p259.pdf}
 }
 
+@article{djokovic1994two,
+  author  = {Đoković, Dragomir Ž.},
+  title   = {Two {H}adamard matrices of order 956 of {G}oethals--{S}eidel type},
+  journal = {Combinatorica},
+  volume  = {14},
+  number  = {3},
+  pages   = {375--377},
+  year    = {1994},
+  doi     = {10.1007/BF01212983}
+}
+
 @article{kotsireas2008new,
   author  = {Kotsireas, I. S. and Koukouvinos, C.},
   title   = {New skew-{H}adamard matrices via computational algebra},
@@ -289,6 +328,19 @@
   year    = {2008},
   doi     = {10.1002/jcd.20180},
   eprint  = {0706.1973}
+}
+
+@article{djokovic2008hadamard,
+  author  = {Đoković, Dragomir Ž.},
+  title   = {{H}adamard matrices of order 764 exist},
+  journal = {Combinatorica},
+  volume  = {28},
+  number  = {4},
+  pages   = {487--489},
+  year    = {2008},
+  doi     = {10.1007/s00493-008-2384-z},
+  eprint  = {math/0703312},
+  urlalias = {https://arxiv.org/abs/math/0703312}
 }
 
 @article{holzmann2008williamson,
@@ -474,6 +526,14 @@
   howpublished = {Software, commit 8de8dad},
   year         = {2026},
   url          = {https://raw.githubusercontent.com/sagemath/sage/8de8dad7bcb38e1baa43508cbe944bf04a2d0401/src/sage/combinat/t_sequences.py}
+}
+
+@misc{sage2026difference,
+  author       = {{The Sage Developers}},
+  title        = {SageMath, src/sage/combinat/designs/difference\_family.py, stored supplementary difference sets},
+  howpublished = {Software, commit 592a6a7},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/sagemath/sage/592a6a7341d3063dfc135deed2946b029a629eb5/src/sage/combinat/designs/difference_family.py}
 }
 
 @misc{epoch2026hadamard,
@@ -792,6 +852,16 @@
   doi     = {10.1016/0097-3165(92)90029-T}
 }
 
+@article{djokovic1992ten,
+  author  = {Đoković, Dragomir Ž.},
+  title   = {Ten new orders for {H}adamard matrices of skew type},
+  journal = {Publikacije Elektrotehničkog fakulteta, Univerzitet u Beogradu, Serija Matematika},
+  volume  = {3},
+  pages   = {47--59},
+  year    = {1992},
+  url     = {https://zbmath.org/0776.05023}
+}
+
 @article{fletcher2004new,
   author  = {Fletcher, Roderick J. and Koukouvinos, Christos and Seberry, Jennifer},
   title   = {New skew-{H}adamard matrices of order $4 \cdot 59$ and new {D}-optimal designs of order $2 \cdot 59$},
@@ -862,6 +932,17 @@
   eprint  = {1708.05098}
 }
 
+@article{balonin2018symmetric,
+  author  = {Balonin, N. A. and Đoković, D. Ž.},
+  title   = {Symmetric {H}adamard matrices of orders 268, 412, 436 and 604},
+  journal = {Informatsionno-upravliaiushchie sistemy (Information and Control Systems)},
+  number  = {4},
+  pages   = {2--8},
+  year    = {2018},
+  doi     = {10.31799/1684-8853-2018-4-2-8},
+  eprint  = {1803.08787}
+}
+
 @article{djokovic2022symmetric,
   author  = {Đoković, Dragomir Ž.},
   title   = {Some new symmetric Hadamard matrices},
@@ -903,6 +984,14 @@
   howpublished = {Software repository, commit d885022 of 2026-11-06, not peer reviewed},
   year         = {2026},
   url          = {https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/symmetric}
+}
+
+@misc{kishan2026complex,
+  author       = {{Kishan}},
+  title        = {New Hadamard matrices, version 2.1.0, complex-hadamard: Complex Hadamard matrices of orders 2N, N odd},
+  howpublished = {Software repository, commit d885022 of 2026-11-06, not peer reviewed},
+  year         = {2026},
+  url          = {https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/complex-hadamard}
 }
 
 @misc{kishan2026pairspin,
@@ -962,4 +1051,28 @@
   pages   = {113615},
   year    = {2023},
   doi     = {10.1016/j.disc.2023.113615}
+}
+
+@misc{hasani2026hadamard,
+  author       = {Hasani, Erisa and Nellore, Abhinav and Ward, Rachel},
+  title        = {{H}adamard matrices of orders 668, 716, 892, 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948 and 1964},
+  howpublished = {Hexagon preprint 2611.00637, version 1 of 2026-11-19, not peer reviewed},
+  year         = {2026},
+  url          = {https://hexagonmath.org/2611.00637v1}
+}
+
+@misc{schumer2026periodic,
+  author       = {Schumer, Austin},
+  title        = {Periodic {T}-matrices of order 151 and a skew spin {G}oethals–{S}eidel family over {Z}/919{Z}: Certificates and {H}adamard constructions of orders 3676, 5436, 6644, and 7852},
+  howpublished = {Zenodo, version 1.0.0 of 2026-09-17, not peer reviewed},
+  year         = {2026},
+  doi          = {10.5281/zenodo.22820997}
+}
+
+@misc{zaitsev2026quaternary,
+  author       = {Zaitsev, Vlad},
+  title        = {Quaternary {H}adamard matrices},
+  howpublished = {Web page, last updated 2026-12-14, not peer reviewed},
+  year         = {2026},
+  url          = {https://www.cs.uleth.ca/~zaitsevv/quaternary.html}
 }
