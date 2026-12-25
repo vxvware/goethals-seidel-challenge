@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entry_id": "williamson-n71",
+  "entry_sha256": "caf214cbb0c35467a40649cd7c8186a9597b584a4edee24703c58066890bd70b",
+  "engine_id": "williamson-hkt-v4",
+  "engine_sha256": {
+    "research/starter/hkt/hkt_census.c": "a3a890cc8a1e3bdd97b9e60a9c89b6afb6cbe746fe7f60c369247d605288a389",
+    "research/starter/kkss/hkt_solve64.h": "80c604c35c30712308aa115d1aab2db2098e5003bc02be8338603afdb48daf6e"
+  },
+  "mode": "full",
+  "status": "passed",
+  "host": "bos-game",
+  "threads": 16,
+  "date": "2026-12-24",
+  "wall_seconds": 1723737.0,
+  "command": "MEM_MB=20000 UNIT_PAIRS=4e11 run_census.sh wil 71 16, which builds gcc -O3 -march=native -fopenmp -DHKT_WIDE -I ../kkss hkt_census.c -lm -o hkt_census and runs HKT_DONLY=<g> HKT_APARTS=1 HKT_APART=0 HKT_BPIECES=<p> HKT_BPIECE=<i> HKT_SLICES=<s> HKT_SLICE=<l> ./hkt_census wil 71 16 rows-<unit>.txt for the 157 units of its plan (groups g = 0 to 3 with (p, s) = (5, 8), (5, 7), (5, 8), and (6, 7); 2026-11-24 13:55 to 2026-12-24 15:17 EST in two launches, with no unit ending between 2026-12-13 and 2026-12-23; the wall time is the elapsed time summed over the units on a host shared with other programs, with one unit stopped for about three days; 3,577 hours of CPU time; 56,927,052,900,718 pairs solved; every unit wrote 0 rows with 0 nullity-capped systems)",
+  "rows": []
+}

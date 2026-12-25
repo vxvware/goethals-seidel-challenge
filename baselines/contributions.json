@@ -934,6 +934,25 @@
       "stratum": "williamson"
     },
     {
+      "id": "williamson-71-empty",
+      "title": "Williamson census at n=71, empty",
+      "relation": "participant-result",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "vxvware",
+          "github": "vxvware"
+        }
+      ],
+      "summary": "The board's census at n=71 covered all 4 ways to write 284 as a sum of four odd squares, with absolute row sums (11, 9, 9, 1), (13, 9, 5, 3), (15, 5, 5, 3), and (15, 7, 3, 1), solved about 5.69 × 10¹³ pairs of candidate rows in 157 units, and found no Williamson matrices. The complete classifications of Williamson matrices that this board cites stop below this order: [@holzmann2008williamson] classify the odd orders through 59, [@lang2012turyn] add 61, and [@bright2020williamson] enumerate the odd orders divisible by 3 below 70, which are 63 and 69. No full search for earlier reports at 71 has been made, so this record does not claim a first result. A separate program counted the candidate rows and the scheduled comparisons of every unit again and found the same numbers, and it solved the pairs that rounding in the spectral filter could affect. The program that ran the census returned the board's classes at 13 orders from 25 to 59 and found the known matrices at 69, 75, and 79 in the units that hold them. A copy of it with planted solutions recovered all 400 of them in eight parts of the search at 71. Five units, at least one for each decomposition, were run again on a second host with identical counters. This is a single run of one program. The board counts the result as exact on the basis of this recorded run of a fixed version of the program.",
+      "entry_ids": [
+        "williamson-n71"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "williamson"
+    },
+    {
       "id": "good-75-empty",
       "title": "Good-matrix census at n=75, empty, confirming an earlier report",
       "relation": "independent-reproduction",

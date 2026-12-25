@@ -189,6 +189,10 @@ def test_participant_credit_does_not_change_evidence_status(board):
     assert r["best-n73"]["replay"]["units"]["classes"] == 512
     assert best73["origins"] == ["participant-result"]
     assert best73["contributions"][0]["contributors"][0]["name"] == "vxvware"
+    williamson71 = cells[71, "williamson"]
+    assert williamson71["status"] == "empty" and williamson71["tier"] == "reproduced"
+    assert williamson71["empty_basis"] == ["reproduced"] and williamson71["censuses"] == ["williamson-n71"]
+    assert williamson71["origins"] == ["participant-result"]
     assert cells[73, "skew-sds"]["origins"] == ["participant-result", "published-import"]
     assert cells[41, "good"]["origins"] == ["independent-reproduction", "published-import"]
     assert cells[89, "skew-sds"]["origins"] == ["participant-result"]
@@ -284,10 +288,11 @@ def test_registered_census_replays_make_published_counts_exact(board):
         (59, 0, "williamson-hkt-v1"),
         (61, 1, "williamson-hkt-v2"),
         (65, 0, "williamson-compress-v2"),
+        (71, 0, "williamson-hkt-v4"),
     ):
         x = r[f"williamson-n{n}"]
         assert (x["bound"], x["tier"], x["count"]) == ("exact", "reproduced", count)
-        assert x["claim_kind"] == ("lower-bound" if n in (61, 65) else "published-exact")
+        assert x["claim_kind"] == ("lower-bound" if n in (61, 65, 71) else "published-exact")
         assert "registered-full-census-replay" in x["checks"]
         assert x["replay"]["engine_id"] == engine
 
