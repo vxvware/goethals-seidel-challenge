@@ -1,0 +1,7 @@
+284 as a sum of four odd squares, a >= b >= c >= d: (11, 9, 9, 1) (13, 9, 5, 3) (15, 5, 5, 3) (15, 7, 3, 1)
+group 0 (11, 9): A rows 8891720, B rows 291517996 in pieces [58988503, 57940067, 58346097, 57259298, 58984031], A-block visits 1067682170720: checked in 40 units; pairs 14131372113905; consistent 7065685663954, -0.21 standard deviations from one half
+group 1 (13, 9): A rows 6856945, B rows 291517996 in pieces [58988503, 57940067, 58346097, 57259298, 58984031], A-block visits 823354527820: checked in 35 units; pairs 11879205521959; consistent 5939601782358, -0.57 standard deviations from one half
+group 2 (15, 5): A rows 7492414, B rows 332297000 in pieces [67128721, 65905978, 66795698, 65632978, 66833625], A-block visits 929808577400: checked in 40 units; pairs 14827060010361; consistent 7413528724143, -0.67 standard deviations from one half
+group 3 (15, 7): A rows 7492414, B rows 345652755 in pieces [58387075, 57279835, 57616524, 56329707, 57741443, 58298171], A-block visits 916944102562: checked in 42 units; pairs 16089415254493; consistent 8044710622469, +1.49 standard deviations from one half
+lifts short of twice the consistent pairs: {'g0-a0.1-b4.5-s7.8': 3}
+no problem found

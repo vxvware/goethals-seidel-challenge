@@ -1,0 +1,13 @@
+n=25 family=wil n=25 units=96 pairs 9281, nullity-capped solves 0 distinct quadruples 12 wall seconds summed over units 19 at 4 threads
+n=35 family=wil n=35 units=72 pairs 931922, nullity-capped solves 0 distinct quadruples 0 wall seconds summed over units 17 at 4 threads
+n=39 family=wil n=39 units=96 pairs 9225048, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 30 at 4 threads
+n=41 family=wil n=41 units=72 pairs 11990888, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 22 at 4 threads
+n=43 family=wil n=43 units=120 pairs 51701496, nullity-capped solves 0 distinct quadruples 4 wall seconds summed over units 38 at 4 threads
+n=45 family=wil n=45 units=120 pairs 271684782, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 65 at 4 threads
+n=47 family=wil n=47 units=96 pairs 286759696, nullity-capped solves 0 distinct quadruples 0 wall seconds summed over units 43 at 4 threads
+n=49 family=wil n=49 units=144 pairs 1397342407, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 115 at 4 threads
+n=51 family=wil n=51 units=96 pairs 3354032360, nullity-capped solves 0 distinct quadruples 2 wall seconds summed over units 139 at 4 threads
+n=53 family=wil n=53 units=72 pairs 4909088210, nullity-capped solves 0 distinct quadruples 0 wall seconds summed over units 180 at 4 threads
+n=55 family=wil n=55 units=120 pairs 26375135465, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 1602 at 4 threads
+n=57 family=wil n=57 units=144 pairs 101311311679, nullity-capped solves 0 distinct quadruples 1 wall seconds summed over units 2419 at 4 threads
+n=59 family=wil n=59 units=96 pairs 121280225434, nullity-capped solves 0 distinct quadruples 0 wall seconds summed over units 2950 at 4 threads

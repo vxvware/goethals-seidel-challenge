@@ -1,0 +1,182 @@
+n=71: 4 groups of row sums (11,9,9,1) (13,9,5,3) (15,5,5,3) (15,7,3,1)
+rows A popcount 20: 3247943160 codes, kept 8891720; 29592 PSD values within 5e-05 of a level boundary
+rows B popcount 15: 3247943160 codes, kept 58988503 57940067 58346097 57259298 58984031; 1711885 PSD values within 1e-04 of a level boundary
+group 0 (11,9): A 8891720, B 58988503 57940067 58346097 57259298 58984031
+unit g0-a0.1-b0.5-s0.8 visits 135853791194
+unit g0-a0.1-b0.5-s1.8 visits 24060933391
+unit g0-a0.1-b0.5-s2.8 visits 2515062
+unit g0-a0.1-b0.5-s3.8 visits 344553
+unit g0-a0.1-b0.5-s4.8 visits 0
+unit g0-a0.1-b0.5-s5.8 visits 0
+unit g0-a0.1-b0.5-s6.8 visits 0
+unit g0-a0.1-b0.5-s7.8 visits 0
+unit g0-a0.1-b1.5-s0.8 visits 4830684465
+unit g0-a0.1-b1.5-s1.8 visits 117473986035
+unit g0-a0.1-b1.5-s2.8 visits 67085289735
+unit g0-a0.1-b1.5-s3.8 visits 2760108965
+unit g0-a0.1-b1.5-s4.8 visits 0
+unit g0-a0.1-b1.5-s5.8 visits 0
+unit g0-a0.1-b1.5-s6.8 visits 0
+unit g0-a0.1-b1.5-s7.8 visits 0
+unit g0-a0.1-b2.5-s0.8 visits 1283925
+unit g0-a0.1-b2.5-s1.8 visits 2361786
+unit g0-a0.1-b2.5-s2.8 visits 74179489091
+unit g0-a0.1-b2.5-s3.8 visits 129695113078
+unit g0-a0.1-b2.5-s4.8 visits 20351909031
+unit g0-a0.1-b2.5-s5.8 visits 836680832
+unit g0-a0.1-b2.5-s6.8 visits 378897
+unit g0-a0.1-b2.5-s7.8 visits 0
+unit g0-a0.1-b3.5-s0.8 visits 0
+unit g0-a0.1-b3.5-s1.8 visits 0
+unit g0-a0.1-b3.5-s2.8 visits 0
+unit g0-a0.1-b3.5-s3.8 visits 0
+unit g0-a0.1-b3.5-s4.8 visits 119360743751
+unit g0-a0.1-b3.5-s5.8 visits 93031973856
+unit g0-a0.1-b3.5-s6.8 visits 2154609
+unit g0-a0.1-b3.5-s7.8 visits 1643424
+unit g0-a0.1-b4.5-s0.8 visits 0
+unit g0-a0.1-b4.5-s1.8 visits 0
+unit g0-a0.1-b4.5-s2.8 visits 0
+unit g0-a0.1-b4.5-s3.8 visits 0
+unit g0-a0.1-b4.5-s4.8 visits 1590401680
+unit g0-a0.1-b4.5-s5.8 visits 38630383404
+unit g0-a0.1-b4.5-s6.8 visits 130859675632
+unit g0-a0.1-b4.5-s7.8 visits 107070324324
+group 0: 2.5921e+15 row pairs; 2695107 boundary pairs tested, 13185 of them under the ceiling at every frequency, 41 of those dropped by the level test, 6557 consistent, 0 solutions
+rows A popcount 14: 2319959400 codes, kept 6856945; 22885 PSD values within 5e-05 of a level boundary
+group 1 (13,9): A 6856945, B 58988503 57940067 58346097 57259298 58984031
+unit g1-a0.1-b0.5-s0.7 visits 119196286273
+unit g1-a0.1-b0.5-s1.7 visits 4125869552
+unit g1-a0.1-b0.5-s2.7 visits 0
+unit g1-a0.1-b0.5-s3.7 visits 0
+unit g1-a0.1-b0.5-s4.7 visits 0
+unit g1-a0.1-b0.5-s5.7 visits 0
+unit g1-a0.1-b0.5-s6.7 visits 0
+unit g1-a0.1-b1.5-s0.7 visits 5095644822
+unit g1-a0.1-b1.5-s1.7 visits 120782853427
+unit g1-a0.1-b1.5-s2.7 visits 22300081141
+unit g1-a0.1-b1.5-s3.7 visits 2060
+unit g1-a0.1-b1.5-s4.7 visits 0
+unit g1-a0.1-b1.5-s5.7 visits 0
+unit g1-a0.1-b1.5-s6.7 visits 0
+unit g1-a0.1-b2.5-s0.7 visits 0
+unit g1-a0.1-b2.5-s1.7 visits 192545659
+unit g1-a0.1-b2.5-s2.7 visits 101737188770
+unit g1-a0.1-b2.5-s3.7 visits 71617292238
+unit g1-a0.1-b2.5-s4.7 visits 15965173
+unit g1-a0.1-b2.5-s5.7 visits 0
+unit g1-a0.1-b2.5-s6.7 visits 0
+unit g1-a0.1-b3.5-s0.7 visits 0
+unit g1-a0.1-b3.5-s1.7 visits 0
+unit g1-a0.1-b3.5-s2.7 visits 0
+unit g1-a0.1-b3.5-s3.7 visits 47051985869
+unit g1-a0.1-b3.5-s4.7 visits 114370445619
+unit g1-a0.1-b3.5-s5.7 visits 2369413727
+unit g1-a0.1-b3.5-s6.7 visits 0
+unit g1-a0.1-b4.5-s0.7 visits 0
+unit g1-a0.1-b4.5-s1.7 visits 0
+unit g1-a0.1-b4.5-s2.7 visits 0
+unit g1-a0.1-b4.5-s3.7 visits 0
+unit g1-a0.1-b4.5-s4.7 visits 7756644742
+unit g1-a0.1-b4.5-s5.7 visits 113160205321
+unit g1-a0.1-b4.5-s6.7 visits 93582103427
+group 1: 1.99892e+15 row pairs; 2092411 boundary pairs tested, 11305 of them under the ceiling at every frequency, 51 of those dropped by the level test, 5628 consistent, 0 solutions
+rows A popcount 21: 2319959400 codes, kept 7492414; 24950 PSD values within 5e-05 of a level boundary
+rows B popcount 16: 4059928950 codes, kept 67128721 65905978 66795698 65632978 66833625; 1962660 PSD values within 1e-04 of a level boundary
+group 2 (15,5): A 7492414, B 67128721 65905978 66795698 65632978 66833625
+unit g2-a0.1-b0.5-s0.8 visits 109409681239
+unit g2-a0.1-b0.5-s1.8 visits 46855976159
+unit g2-a0.1-b0.5-s2.8 visits 13780854
+unit g2-a0.1-b0.5-s3.8 visits 4825374
+unit g2-a0.1-b0.5-s4.8 visits 0
+unit g2-a0.1-b0.5-s5.8 visits 0
+unit g2-a0.1-b0.5-s6.8 visits 0
+unit g2-a0.1-b0.5-s7.8 visits 0
+unit g2-a0.1-b1.5-s0.8 visits 6912947370
+unit g2-a0.1-b1.5-s1.8 visits 73332305130
+unit g2-a0.1-b1.5-s2.8 visits 84835404570
+unit g2-a0.1-b1.5-s3.8 visits 7994106330
+unit g2-a0.1-b1.5-s4.8 visits 0
+unit g2-a0.1-b1.5-s5.8 visits 0
+unit g2-a0.1-b1.5-s6.8 visits 0
+unit g2-a0.1-b1.5-s7.8 visits 0
+unit g2-a0.1-b2.5-s0.8 visits 3335826
+unit g2-a0.1-b2.5-s1.8 visits 13916346
+unit g2-a0.1-b2.5-s2.8 visits 35494488041
+unit g2-a0.1-b2.5-s3.8 visits 109399038961
+unit g2-a0.1-b2.5-s4.8 visits 40972956640
+unit g2-a0.1-b2.5-s5.8 visits 3856311008
+unit g2-a0.1-b2.5-s6.8 visits 5325760
+unit g2-a0.1-b2.5-s7.8 visits 11968
+unit g2-a0.1-b3.5-s0.8 visits 0
+unit g2-a0.1-b3.5-s1.8 visits 0
+unit g2-a0.1-b3.5-s2.8 visits 0
+unit g2-a0.1-b3.5-s3.8 visits 0
+unit g2-a0.1-b3.5-s4.8 visits 79374392041
+unit g2-a0.1-b3.5-s5.8 visits 113495000625
+unit g2-a0.1-b3.5-s6.8 visits 1227820956
+unit g2-a0.1-b3.5-s7.8 visits 128634500
+unit g2-a0.1-b4.5-s0.8 visits 0
+unit g2-a0.1-b4.5-s1.8 visits 0
+unit g2-a0.1-b4.5-s2.8 visits 0
+unit g2-a0.1-b4.5-s3.8 visits 0
+unit g2-a0.1-b4.5-s4.8 visits 13755186
+unit g2-a0.1-b4.5-s5.8 visits 12017370
+unit g2-a0.1-b4.5-s6.8 visits 114295563641
+unit g2-a0.1-b4.5-s7.8 visits 102156981505
+group 2: 2.48971e+15 row pairs; 2675427 boundary pairs tested, 14460 of them under the ceiling at every frequency, 54 of those dropped by the level test, 7227 consistent, 0 solutions
+rows B popcount 19: 4059928950 codes, kept 58387075 57279835 57616524 56329707 57741443 58298171; 2047605 PSD values within 1e-04 of a level boundary
+group 3 (15,7): A 7492414, B 58387075 57279835 57616524 56329707 57741443 58298171
+unit g3-a0.1-b0.6-s0.7 visits 107620918887
+unit g3-a0.1-b0.6-s1.7 visits 73144609435
+unit g3-a0.1-b0.6-s2.7 visits 14115186
+unit g3-a0.1-b0.6-s3.7 visits 4813898
+unit g3-a0.1-b0.6-s4.7 visits 0
+unit g3-a0.1-b0.6-s5.7 visits 0
+unit g3-a0.1-b0.6-s6.7 visits 0
+unit g3-a0.1-b1.6-s0.7 visits 6043990818
+unit g3-a0.1-b1.6-s1.7 visits 54116293547
+unit g3-a0.1-b1.6-s2.7 visits 85648932804
+unit g3-a0.1-b1.6-s3.7 visits 15255206589
+unit g3-a0.1-b1.6-s4.7 visits 0
+unit g3-a0.1-b1.6-s5.7 visits 0
+unit g3-a0.1-b1.6-s6.7 visits 0
+unit g3-a0.1-b2.6-s0.7 visits 1115027
+unit g3-a0.1-b2.6-s1.7 visits 2225320040
+unit g3-a0.1-b2.6-s2.7 visits 47275118828
+unit g3-a0.1-b2.6-s3.7 visits 80134131630
+unit g3-a0.1-b2.6-s4.7 visits 21275464207
+unit g3-a0.1-b2.6-s5.7 visits 323078489
+unit g3-a0.1-b2.6-s6.7 visits 148369
+unit g3-a0.1-b3.6-s0.7 visits 0
+unit g3-a0.1-b3.6-s1.7 visits 0
+unit g3-a0.1-b3.6-s2.7 visits 0
+unit g3-a0.1-b3.6-s3.7 visits 37987564904
+unit g3-a0.1-b3.6-s4.7 visits 86160418205
+unit g3-a0.1-b3.6-s5.7 visits 25958098684
+unit g3-a0.1-b3.6-s6.7 visits 11925111
+unit g3-a0.1-b4.6-s0.7 visits 0
+unit g3-a0.1-b4.6-s1.7 visits 0
+unit g3-a0.1-b4.6-s2.7 visits 0
+unit g3-a0.1-b4.6-s3.7 visits 833704372
+unit g3-a0.1-b4.6-s4.7 visits 27212646979
+unit g3-a0.1-b4.6-s5.7 visits 89603111690
+unit g3-a0.1-b4.6-s6.7 visits 24174441565
+unit g3-a0.1-b5.6-s0.7 visits 0
+unit g3-a0.1-b5.6-s1.7 visits 0
+unit g3-a0.1-b5.6-s2.7 visits 0
+unit g3-a0.1-b5.6-s3.7 visits 212008
+unit g3-a0.1-b5.6-s4.7 visits 11699871
+unit g3-a0.1-b5.6-s5.7 visits 21227439541
+unit g3-a0.1-b5.6-s6.7 visits 110679581878
+group 3: 2.58977e+15 row pairs; 2778590 boundary pairs tested, 16149 of them under the ceiling at every frequency, 44 of those dropped by the level test, 8098 consistent, 0 solutions
+all groups: 10241535 boundary pairs tested, 55099 under the ceiling, 190 dropped by the level test, 27510 consistent, 0 solutions
+least |max PSD - 4n| of a kept row 9.968e-08; least max PSD - 4n of a rejected row 3.864e-06; kept rows with 4n < max PSD <= 4n + 1e-6: 35
+group 0 (11,9) piece 0/5: 0 pairs with b = -a off zero pass the filter, 0 consistent, 0 solutions of their systems
+group 0 (11,9) piece 1/5: 0 pairs with b = -a off zero pass the filter, 0 consistent, 0 solutions of their systems
+group 0 (11,9) piece 2/5: 0 pairs with b = -a off zero pass the filter, 0 consistent, 0 solutions of their systems
+group 0 (11,9) piece 3/5: 0 pairs with b = -a off zero pass the filter, 0 consistent, 0 solutions of their systems
+group 0 (11,9) piece 4/5: 3 pairs with b = -a off zero pass the filter, 3 consistent, 3 solutions of their systems
+group 1 (13,9): no pair has b = -a off zero (popcounts 14 + 15, not 35)
+group 2 (15,5): no pair has b = -a off zero (popcounts 21 + 16, not 35)
+group 3 (15,7): no pair has b = -a off zero (popcounts 21 + 19, not 35)
