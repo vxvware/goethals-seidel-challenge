@@ -1,0 +1,7 @@
+157 units in the plan: {0: 40, 1: 35, 2: 40, 3: 42}
+group 0 (11, 9): 40 units, 14131372113905 pairs, plan 1.465e+13, ratio 0.9646, 17 units without pairs
+group 1 (13, 9): 35 units, 11879205521959 pairs, plan 1.212e+13, ratio 0.9801, 19 units without pairs
+group 2 (15, 5): 40 units, 14827060010361 pairs, plan 1.423e+13, ratio 1.0420, 16 units without pairs
+group 3 (15, 7): 42 units, 16089415254493 pairs, plan 1.652e+13, ratio 0.9739, 15 units without pairs
+56927052900718 pairs; thread-hours {'scan': 9.3, 'filter': 1618.3, 'solve': 1855.3, 'build': 94.1}, 3577 in all; peak RSS 11140340 kB
+no problem found

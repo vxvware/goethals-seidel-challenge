@@ -1,0 +1,23 @@
+   known-answer check: 2048 synthetic (C, D, B) triples recovered, 0 skipped by the nullity cap
+williamson n=71: 4n = 284, H = 35, 35 folded decimations; 64-bit codes, 128-bit rows, 4 lanes
+   4 decompositions a >= b >= c >= d, 4 (a, b) groups (enumerating positions 0 and 1)
+   group 0: (11, 9) with (9, 1)   popcounts 20 15
+   group 1: (13, 9) with (5, 3)   popcounts 14 15
+   group 2: (15, 5) with (5, 3)   popcounts 21 16
+   group 3: (15, 7) with (3, 1)   popcounts 21 19
+   unit: B piece 2 of 10, A part 0 of 1, slice range 0 of 8
+   cached-path known-answer check: 2048 synthetic (C, D, B) triples recovered, 0 skipped by the nullity cap
+   level-test check: 200000 random rows agree with the scalar comparison (66960 pass)
+   slice cache: 131072 slices of 2^18 patterns, 1 null vectors per entry, 16 + 192 bytes per pattern, 52.0 MB shared by the threads
+   group 0 (11, 9): B table 28794824 of 324794316 codes (8.9%), 879 MB of rows, index 3019 MB (16 coarse levels and the row levels), built in 116.3s; A over 3247943160 codes
+   group 0 (11, 9): 8891720 canonical A, 55607116199 pairs, 27803385570 (50.0%) past the consistency test, 55606771140 lifts, 5521622962 row-sum matches, 0 quadruples, 0 capped, 10009.4s
+   group 0: thread-seconds scan 146.9, filter 5302.3, solve 5031.1, build 4739.7; 271.1 ns per pair (filter 95.4, solve 90.5, build 85.2)
+   group 0: 2135089736 patterns eliminated (2220 ns each, 26.0 pairs per pattern), 0 over the stored nullity, 1174177 pairs solved off-table during another thread's build, 3734342144 A-block visits (14.9 pairs each), 0 consistent pairs dropped by the row-sum parities
+   group 0: coarse filter (16 levels) passed 123245453869 rows, 2.22 per exact survivor
+   canonical A rows passing the ceiling: 8891720
+   pairs 55607116199, past the consistency test 27803385570, lifts 55606771140, row-sum matches 5521622962, nullity-capped calls 0
+   largest B table 879 MB of rows, largest index 3019 MB
+   peak RSS 	 5996792 kB
+n=71: 0 quadruples found (0 distinct), 0 inequivalent classes, 10009.56s
+UNIT family=wil n=71 group=0 bpiece=2/10 apart=0/1 slice=0/8 pairs=55607116199 distinct=0 capped=0 seconds=10009.6
+   solutions -> rerun/rows-g0-a0.1-b2.10-s0.8.txt

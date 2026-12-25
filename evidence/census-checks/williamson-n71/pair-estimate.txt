@@ -1,0 +1,4 @@
+group 0 (11,9): 100000 A and 100002 B rows drawn, pair fraction 5.441259e-03, relative standard deviation by row 0.639 (A) and 0.744 (B); 1.410427e+13 pairs, relative standard error 0.0031; with 2000 rows of each it would be 0.0219
+group 1 (13,9): 100000 A and 100000 B rows drawn, pair fraction 5.950026e-03, relative standard deviation by row 0.633 (A) and 0.773 (B); 1.189364e+13 pairs, relative standard error 0.0032; with 2000 rows of each it would be 0.0223
+group 2 (15,5): 100000 A and 100002 B rows drawn, pair fraction 5.967377e-03, relative standard deviation by row 0.626 (A) and 0.751 (B); 1.485702e+13 pairs, relative standard error 0.0031; with 2000 rows of each it would be 0.0219
+group 3 (15,7): 100000 A and 100001 B rows drawn, pair fraction 6.211275e-03, relative standard deviation by row 0.622 (A) and 0.745 (B); 1.608580e+13 pairs, relative standard error 0.0031; with 2000 rows of each it would be 0.0217

@@ -1,0 +1,11 @@
+n=25 census-n25.txt: 10 rows, 10 classes, board 10: equal class sets
+n=27 census-n27.txt: 6 rows, 6 classes, board 6: equal class sets
+n=29 census-n29.txt: 1 rows, 1 classes, board 1: equal class sets
+n=31 census-n31.txt: 2 rows, 2 classes, board 2: equal class sets
+n=33 census-n33.txt: 5 rows, 5 classes, board 5: equal class sets
+n=35 census-n35.txt: 0 rows, 0 classes, board 0: equal class sets
+n=37 census-n37.txt: 4 rows, 4 classes, board 4: equal class sets
+n=39 census-n39.txt: 1 rows, 1 classes, board 1: equal class sets
+n=41 census-n41.txt: 1 rows, 1 classes, board 1: equal class sets
+n=43 census-n43.txt: 2 rows, 2 classes, board 2: equal class sets
+n=45 census-n45.txt: 1 rows, 1 classes, board 1: equal class sets

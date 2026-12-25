@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "n": 71,
+  "group": {
+    "kind": "cyclic",
+    "invariant_factors": [
+      71
+    ]
+  },
+  "submitted_by": "vprusso",
+  "submitted_at": "2026-12-25",
+  "discovered_by": [
+    "This board's pinned census engine williamson-hkt-v4, run to completion at n=71"
+  ],
+  "sources": [
+    {
+      "title": "This board's pinned census engine williamson-hkt-v4 (hkt_census.c, hkt_solve64.h), run to completion at n=71 in 157 units over four row-sum groups",
+      "url": "https://github.com/vxvware/goethals-seidel-challenge/tree/7bb3561115bf617c30e01bf3675bccfc5fb82ed8/research/starter/hkt"
+    }
+  ],
+  "equivalence": "equiv-v1",
+  "id": "williamson-n71",
+  "type": "census",
+  "stratum": "williamson",
+  "representatives": [],
+  "claimed_count": 0,
+  "claim_kind": "lower-bound",
+  "notes": "The full census run on this board (all 4 row-sum decompositions of 284, one group each, in 157 units run from 2026-11-24 to 2026-12-24 on one host; 23,241,079 canonical first rows, 56,927,052,900,718 row pairs sent to the linear solver, no nullity-capped system) finds no Williamson matrices of order 71. evidence/census-checks/williamson-n71/ holds the counters of every unit, a recount by a separate program, and controls that recover known and planted solutions. This is a single run of one engine; the count is exact on the board only through the registered replay of the pinned engine."
+}

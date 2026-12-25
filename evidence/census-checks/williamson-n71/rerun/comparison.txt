@@ -1,0 +1,6 @@
+g1-a0.1-b3.5-s5.7 (same split): equal in a_rows 6856945, a_codes 2319959400, b_rows 57259298, b_codes 649588632, coarse 70481121746, pairs 32282616961, consistent 16141294902, lifts 32282589804, row_sum 3998318384, visits 2369413727
+g3-a0.1-b2.6-s1.7 (same split): equal in a_rows 7492414, a_codes 2319959400, b_rows 57616524, b_codes 676654825, coarse 91004472696, pairs 41782066340, consistent 20891185541, lifts 41782371082, row_sum 5823433774, visits 2225320040
+g3-a0.1-b4.6-s3.7 (same split): equal in a_rows 7492414, a_codes 2319959400, b_rows 57741443, b_codes 676654825, coarse 37984194057, pairs 17440955575, consistent 8720484671, lifts 17440969342, row_sum 2426695060, visits 833704372
+g0-a0.1-b1.5-s0.8 (sum of the two halves of its B piece): equal in a_rows 8891720, a_codes 3247943160, b_rows 57940067, b_codes 649588632, coarse 147881385192, pairs 66738857834, consistent 33369330719, lifts 66738661438, row_sum 6631724464
+g2-a0.1-b2.5-s5.8 (sum of the two halves of its B piece): equal in a_rows 7492414, a_codes 2319959400, b_rows 66795698, b_codes 811985790, coarse 165808190971, pairs 75814036897, consistent 37907152630, lifts 75814305260, row_sum 9412040154
+no problem found

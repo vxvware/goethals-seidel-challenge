@@ -1,0 +1,26 @@
+   known-answer check: 2048 synthetic (C, D, B) triples recovered, 0 skipped by the nullity cap
+williamson n=75: 4n = 300, H = 37, 20 folded decimations; 64-bit codes, 128-bit rows, 4 lanes
+   8 decompositions a >= b >= c >= d, 7 (a, b) groups (enumerating positions 0 and 1)
+   group 0: (11, 9) with (7, 7)   popcounts 21 16
+   group 1: (11, 11) with (7, 3)   popcounts 21 21
+   group 2: (13, 9) with (5, 5) (7, 1)   popcounts 15 16
+   group 3: (13, 11) with (3, 1)   popcounts 15 21
+   group 4: (15, 5) with (5, 5)   popcounts 22 17
+   group 5: (15, 7) with (5, 1)   popcounts 22 20
+   group 6: (17, 3) with (1, 1)   popcounts 14 19
+   unit: B piece 197 of 200, A part 40 of 64, slice range 63 of 64
+   cached-path known-answer check: 2048 synthetic (C, D, B) triples recovered, 0 skipped by the nullity cap
+   level-test check: 200000 random rows agree with the scalar comparison (66926 pass)
+   slice cache: 524288 slices of 2^18 patterns, 5 null vectors per entry, 64 + 256 bytes per pattern, 80.0 MB shared by the threads
+   group 0 (11, 9): B table 4653554 of 64378874 codes (7.2%), 142 MB of rows, index 553 MB (16 coarse levels and the row levels), built in 30.2s; A over 12875774670 codes
+   group 0 (11, 9): 815833 canonical A, 830972234 pairs, 50550919 (6.1%) past the consistency test, 851557855 lifts, 23969056 row-sum matches, 1 quadruples, 0 capped, 495.5s
+   group 0: thread-seconds scan 11.9, filter 124.8, solve 84.5, build 689.2; 1081.2 ns per pair (filter 150.2, solve 101.6, build 829.3)
+   group 0: 487505920 patterns eliminated (1414 ns each, 1.7 pairs per pattern), 0 over the stored nullity, 206260 pairs solved off-table during another thread's build, 369455168 A-block visits (2.2 pairs each), 0 consistent pairs dropped by the row-sum parities
+   group 0: coarse filter (16 levels) passed 1995061555 rows, 2.40 per exact survivor
+   canonical A rows passing the ceiling: 815833
+   pairs 830972234, past the consistency test 50550919, lifts 851557855, row-sum matches 23969056, nullity-capped calls 0
+   largest B table 142 MB of rows, largest index 553 MB
+   peak RSS 	  930036 kB
+n=75: 1 quadruples found (1 distinct), 1 inequivalent classes, 495.66s
+UNIT family=wil n=75 group=0 bpiece=197/200 apart=40/64 slice=63/64 pairs=830972234 distinct=1 capped=0 seconds=495.7
+   solutions -> known/rows-n75-g0-a40.64-b197.200-s63.64.txt
