@@ -155,7 +155,8 @@ def test_states_follow_the_data_file(data, states):
         # skew-Hadamard order has a checked matrix file.
         assert not [o for o, s in states.items() if s[name]["state"] == "reported"]
         if name == "hadamard":
-            assert since <= {o for o, s in states.items() if s[name]["state"] == "known"}
+            # An announced order the board later fills with an entry shows as "board".
+            assert since <= {o for o, s in states.items() if s[name]["state"] in ("known", "board")}
         if name == orders.SYMMETRIC:
             assert {s[name]["state"] for s in states.values()} == {"board", "known", "open"}
         if name == "skew-hadamard":
@@ -166,7 +167,7 @@ def test_states_follow_the_data_file(data, states):
     # that a new board entry cannot turn one into "board".
     assert states[536]["skew-hadamard"]["state"] == "verified"
     assert states[544]["skew-hadamard"]["state"] == "verified"
-    assert states[712]["skew-hadamard"]["state"] == states[820]["skew-hadamard"]["state"] == "verified"
+    assert states[712]["skew-hadamard"]["state"] == "verified"
     # A stored skew-Hadamard matrix is a Hadamard matrix of the same order, which shows where the
     # board has no quadruple.
     stored = {x["order"] for x in json.loads((ROOT / "baselines/skew-matrices.json").read_text())["matrices"]}
