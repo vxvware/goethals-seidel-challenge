@@ -472,6 +472,105 @@
       "stratum": "skew-sds"
     },
     {
+      "id": "skew-205-285-kishan",
+      "title": "Skew quadruples at n=205, 249, 251, 253, 261, and 285",
+      "relation": "published-import",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "Kishan",
+          "github": "vatskishan03"
+        }
+      ],
+      "summary": "One cyclic quadruple with a skew block at each of n=205, 249, 251, 253, 261, and 285, giving skew-Hadamard matrices of orders 820, 996, 1004, 1012, 1044, and 1140. They were posted between 2026-10-12 and 2026-11-02 in a public repository [@kishan2026skew] that is not peer reviewed. The quadruple at 249 comes from a construction, and the others were found by searches over rows constant on the orbits of a group of multipliers. Imported from the repository's certificates with the rows unchanged; the discovery is the repository author's.",
+      "entry_ids": [
+        "n205-84919b9c3c6fefa29366",
+        "n249-8cfb40029c3ff9694acb",
+        "n251-b5f3c3bc65d9e7585ce8",
+        "n253-f4c5de3122b69bfa8088",
+        "n261-0382454bf88f83c1602d",
+        "n285-769a092d5fd6335809cf"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
+      "id": "skew-183-213-paley",
+      "title": "Skew quadruples at n=183 and 213 from the Paley matrices",
+      "relation": "published-import",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "Kishan",
+          "github": "vatskishan03"
+        }
+      ],
+      "summary": "One cyclic quadruple with a skew block at each of n=183 and 213, from a construction of skew-Hadamard matrices of order 3(q + 1) for prime powers q = 3 (mod 4), here with q = 243 and 283. The construction was posted on 2026-10-17 in a public repository [@kishan2026skew] and is stated in a research note of 2026-11-16 [@kumar2026skew]; neither is peer reviewed. It multiplies the Paley matrix [@paley1933orthogonal], written in sixteen blocks, by T-matrices of order 3. The source stores no quadruple with a skew block at these two orders, so the rows were generated on 2026-12-24 by a script, which is kept with its output in this board's evidence files. Skew-Hadamard matrices of orders 732 and 852 were already known. This is a published construction, not a new result and not a search result, and the credit is the source's.",
+      "entry_ids": [
+        "n183-9aabe2f86c0801aa66f2",
+        "n213-5cbf0b1e7334ac8c8555"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
+      "id": "general-151-219-kishan",
+      "title": "Quadruples at n=151, 191, 213, and 219",
+      "relation": "published-import",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "Kishan",
+          "github": "vatskishan03"
+        }
+      ],
+      "summary": "One cyclic quadruple at each of n=151, 191, 213, and 219, posted on 2026-10-14 and 2026-10-15 in a public repository that is not peer reviewed. At 151, 191, and 213 the source uses the rows as the circulant blocks of quaternary Hadamard matrices of orders 302, 382, and 426 [@kishan2026complex], and it says that matrices of these orders were found concurrently and independently by Zaitsev [@zaitsev2026quaternary]. At 219 the rows are a propus family and give a symmetric Hadamard matrix of order 876 [@kishan2026symmetric]. Imported from the repository's certificates with the rows unchanged; the discovery is the repository author's.",
+      "entry_ids": [
+        "n151-61af105da98b4b336718",
+        "n191-47cf6b160ae98957763b",
+        "n213-6b1d65490a4d105f17ad",
+        "n219-a59bda6b961ea1a24183"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "general"
+    },
+    {
+      "id": "t-matrices-151-schumer",
+      "title": "Quadruple at n=151 from T-matrices",
+      "relation": "published-import",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "Austin Schumer"
+        }
+      ],
+      "summary": "A cyclic quadruple of order 151 formed from the T-matrices of order 151 that Schumer posted on 2026-09-17 [@schumer2026periodic], by the Cooper-Wallis construction [@cooper1972construction] with 1 by 1 blocks. The record is not peer reviewed, and its data are licensed CC BY 4.0. The T-matrices are the record's; only the four signed sums were formed here.",
+      "entry_ids": [
+        "n151-fa6cc50fa901b3f6920d"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "general"
+    },
+    {
+      "id": "general-223-283-preprint",
+      "title": "Quadruples at n=223 and 283",
+      "relation": "published-import",
+      "publication_status": "unpublished",
+      "contributors": [],
+      "summary": "One cyclic quadruple at each of n=223 and 283, giving Hadamard matrices of orders 892 and 1132. They are printed in a preprint of 2026-11-19 that is not peer reviewed [@hasani2026hadamard], which says that matrices built from the same sequences were announced with data on 2026-08-12 by Levent Alpöge, Philippe Voinov, and Saul Reynolds-Haertle. It says that the constructions and searches were carried out by Claude, an AI system made by Anthropic, and that those three supervised the work and made no mathematical contribution. The preprint describes searches over rows constant on the orbits of a group of three multipliers. The signs were transcribed on 2026-12-24 and are archived in the repository. The credit is the source's.",
+      "entry_ids": [
+        "n223-92c9091bf079c51eb68a",
+        "n283-e53043cc976d921cdea2"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "general"
+    },
+    {
       "id": "published-catalogues",
       "title": "Published constructions and catalogue imports",
       "relation": "published-import",
@@ -700,6 +799,82 @@
       "seed_artifacts": [],
       "featured": false,
       "stratum": "skew-sds"
+    },
+    {
+      "id": "skew-spence-183",
+      "title": "Skew quadruple at n=183 from a cyclic projective plane",
+      "relation": "published-import",
+      "publication_status": "published",
+      "contributors": [],
+      "summary": "One quadruple with a skew block at n=183. Theorem 3 of [@spence1975skew] builds it from a cyclic projective plane of order 169 and two complementary difference sets in the cyclic group of order 183, here those of [@szekeres1969tournaments], and the paper names the order 732 of its matrix. The rows were generated on 2026-12-24 by a script archived in the repository; they were not transcribed from the source. This is a published construction, not a new result and not a search result, and the credit is the sources'.",
+      "entry_ids": [
+        "n183-70d554a1f7548f5d4977"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
+      "id": "published-skew-145-247",
+      "title": "Skew quadruples at n=145, 151, 213, 239, and 247 from published difference families",
+      "relation": "published-import",
+      "publication_status": "published",
+      "contributors": [],
+      "summary": "Nine cyclic quadruples with a skew block: two at each of n=145 and 247 [@djokovic2008orders], one at n=151 [@djokovic1994five], one at n=213 [@djokovic2014some], and three at n=239 [@djokovic2016class]. Each source gives the four sets as unions of orbits of a multiplier subgroup; at n=239 the skew set is the set of nonzero squares. The sets were transcribed on 2026-12-24 and are archived in the repository, together with the correction of one misprinted element at n=247. These are published constructions, not new results and not search results, and the credit is the sources'.",
+      "entry_ids": [
+        "n145-5db2e05e37e67c0116bf",
+        "n145-f1edc8bf083291773ecb",
+        "n151-1bba947e0b1c9daa2546",
+        "n213-b47f1c54003861c3b2a2",
+        "n239-471fee896195d03484f2",
+        "n239-4a0916d14d79e4a71920",
+        "n239-f61b1ea58cfcdc8b9950",
+        "n247-42bdd3694e199c2b4a2b",
+        "n247-7c7b906185ea1426e623"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
+      "id": "published-general-151-251",
+      "title": "Quadruples at n=151, 191, and 251 from published difference families",
+      "relation": "published-import",
+      "publication_status": "published",
+      "contributors": [],
+      "summary": "Eight cyclic quadruples with no skew block: two at n=151 [@djokovic1994five], two at n=191 [@djokovic2008hadamard], two at n=251 [@djokovic2014some], and one at each of n=151 [@balonin2018symmetric] and n=191 [@djokovic2022symmetric] in the form of the propus array, with a symmetric block and two equal blocks. Each source gives the four sets as unions of orbits of a multiplier subgroup. They were transcribed on 2026-12-24 and are archived in the repository. These are published constructions, not new results and not search results, and the credit is the sources'.",
+      "entry_ids": [
+        "n151-19047c9bc73da7ab62de",
+        "n151-8f978336741b99e6c51d",
+        "n151-f562307a92526388c068",
+        "n191-02743e0cb4b547e29dd7",
+        "n191-1f37369f522541afd8d0",
+        "n191-ae299982478088b7660d",
+        "n251-380cf1669d9e44bf56be",
+        "n251-bb8bc5060722de275fe3"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "general"
+    },
+    {
+      "id": "published-sagemath-219-267",
+      "title": "Quadruples at n=219, 239, and 267 from sets stored in SageMath",
+      "relation": "published-import",
+      "publication_status": "published",
+      "contributors": [
+        {
+          "name": "Dragomir Ž. Đoković"
+        }
+      ],
+      "summary": "A quadruple with a skew block at each of n=219 and 267, credited to [@djokovic1992ten], and one with no skew block at n=239, credited to [@djokovic1994two]. Neither paper was available when the rows were imported on 2026-12-24. The sets were read in SageMath [@sage2026difference], which credits them to these papers, and the summary of the first paper names both of its orders. These are published constructions, not new results and not search results, and the credit is the papers'.",
+      "entry_ids": [
+        "n219-fb6bce1bab14673d9603",
+        "n239-9453f04ae16e190734f5",
+        "n267-3fa2b94dae1e1a266a71"
+      ],
+      "seed_artifacts": [],
+      "featured": false
     },
     {
       "id": "skew-compression-81",
