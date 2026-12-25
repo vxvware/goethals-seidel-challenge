@@ -248,6 +248,10 @@
     {
       "path": "evidence/census-replays/williamson-n67.json",
       "sha256": "c656d3335954cca577e7b8537dc91efb25e4c986f27b768a9228866bfc07fbf1"
+    },
+    {
+      "path": "evidence/census-replays/williamson-n71.json",
+      "sha256": "4aae2394b7a4e30b0e5240ab0cc4a70141c1b1bed249b68aaf7691fb3d31905b"
     }
   ],
   "units": [
