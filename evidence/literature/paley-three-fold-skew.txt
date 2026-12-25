@@ -1,0 +1,130 @@
+# Quadruples with a skew block at n = 183 and 213 from the Paley matrices of orders 244 and 284.
+# A published construction, not a search result and not a result of this board. For every prime power q = 3 (mod 4) it
+# gives a skew-Hadamard matrix of order 3(q + 1). Kishan posted it on 2026-10-17 as skew/PALEY_SKEW.md in
+# https://github.com/vatskishan03/Hadamard (read at commit d885022144ba6bf4efa8315e14871a3736947527), and it is stated in
+# Kumar, New families and orders of skew-Hadamard and symmetric Hadamard matrices, GSI-R-0002, 2026-11-16,
+# https://generalised.si/research/skew-symmetric-hadamard. Neither is peer reviewed. The source credits its parts to
+# earlier papers: the Paley matrix (Paley, On orthogonal matrices, J. Math. Phys. 12 (1933) 311-320,
+# doi:10.1002/sapm1933121311) in sixteen blocks with a transposed pair, and the multiplication by T-matrices. The source
+# stores no quadruple with a skew block at n = 183 or 213. The rows below were generated on 2026-12-24 by the script
+# below, which was written from the formulas and is not copied from the repository.
+#
+# Construction. Let q = 3 (mod 8) be a prime power such that 3 does not divide s = (q + 1)/4. Then s is odd, and
+# Z_3 x Z_s is the cyclic group of order n = 3s. Let GF(q^2) = GF(q)(i) with i^2 = -1, z a generator of GF(q^2)*, chi the
+# quadratic character of GF(q), and F(d) = chi(Im z^d), so that F(d + q + 1) = -F(d). Put k' = 0, 1, 2, -1 for
+# k = 0, 1, 2, 3. For 0 <= k, j <= 3 and 0 <= y < s let N_kj(y) = (-1)^y ([k = j and y = 0] + (-1)^k F(j' - k' + 4y)).
+# The source's blocks are negacyclic and lack the sign (-1)^y; with it they are circulant, because s is odd. With P the
+# cyclic shift of order 3 let T_0 = I, T_1 = P, T_2 = 0, and T_3 = -P^2. Row j of the quadruple, j = 0, ..., 3, is the
+# first row of the sum over k of T_k x N_kj (x the Kronecker product), read on Z_n by i -> (i mod 3, i mod s). Row 0 is
+# skew because N_00 is skew and N_30(y) = N_10(-y). The script checks these statements and the PAF identity.
+#
+# The script also gives skew quadruples for q = 19, 163, 211, 307, 331, and 379 (n = 15, 123, 159, 231, 249, and 285).
+# For q = 227, 251, and 347 (n = 171, 189, and 261) 3 divides s, the group Z_3 x Z_s is not cyclic, and the construction
+# gives no cyclic quadruple.
+#
+# n = 183: q = 243, polynomial [1, 2, 0, 0, 0, 1], z = (1, 9), row sums [1, -11, 21, -13]
+# n = 213: q = 283, polynomial None, z = (1, 2), row sums [1, -1, -29, -3]
+#
+# paley3.py (run as: python3 paley3.py 243 283):
+#   """Skew quadruple of length n = 3(q + 1)/4 for a prime power q = 3 (mod 8) with s = (q + 1)/4 prime to 3.
+#
+#   Elements of GF(q), q = p^e, are the integers 0..q-1, read as base-p digit vectors, lowest power of x first.
+#   Every property used is checked, not assumed.
+#   """
+#
+#   import sys
+#
+#
+#   def prime_factors(m):
+#       out, p = [], 2
+#       while p * p <= m:
+#           if m % p == 0:
+#               out.append(p)
+#               while m % p == 0:
+#                   m //= p
+#           p += 1
+#       return out + [m] * (m > 1)
+#
+#
+#   def field(q):
+#       """Addition, negation, multiplication and the quadratic character of GF(q), and the polynomial used."""
+#       (p,) = prime_factors(q)
+#       e = next(k for k in range(1, 40) if p**k == q)
+#       digits = [[x // p**i % p for i in range(e)] for x in range(q)]
+#       code = lambda v: sum(c * p**i for i, c in enumerate(v))
+#       add = lambda a, b: code([(x + y) % p for x, y in zip(digits[a], digits[b])])
+#       neg = lambda a: code([-x % p for x in digits[a]])
+#       if e == 1:
+#           mul, poly = (lambda a, b: a * b % p), None
+#       else:
+#           # the first monic polynomial x^e + ..., in the order of its lower coefficients, whose root x generates GF(q)*
+#           for low in range(1, q):
+#               v, powers = [1] + [0] * (e - 1), []
+#               for _ in range(q - 1):
+#                   powers.append(code(v))
+#                   v = [(a - v[-1] * c) % p for a, c in zip([0] + v[:-1], digits[low])]
+#               if len(set(powers)) == q - 1 and 0 not in powers and code(v) == 1:
+#                   break
+#           log, poly = {x: i for i, x in enumerate(powers)}, digits[low] + [1]
+#           mul = lambda a, b: powers[(log[a] + log[b]) % (q - 1)] if a and b else 0
+#       squares = {mul(x, x) for x in range(1, q)}
+#       chi = lambda x: 0 if x == 0 else 1 if x in squares else -1
+#       assert len(squares) == (q - 1) // 2 and chi(neg(1)) == -1
+#       return add, neg, mul, chi, poly
+#
+#
+#   def quadruple(q):
+#       s = (q + 1) // 4
+#       assert q % 8 == 3 and s % 3
+#       add, neg, mul, chi, poly = field(q)
+#       # GF(q^2) = GF(q)(i), i^2 = -1; the pair (a, b) stands for a + bi
+#       times = lambda u, v: (add(mul(u[0], v[0]), neg(mul(u[1], v[1]))), add(mul(u[0], v[1]), mul(u[1], v[0])))
+#
+#       def power(u, k):
+#           r = (1, 0)
+#           while k:
+#               if k & 1:
+#                   r = times(r, u)
+#               u, k = times(u, u), k >> 1
+#           return r
+#
+#       order = q * q - 1
+#       z = next(
+#           (a, b)
+#           for a in range(q)
+#           for b in range(1, q)
+#           if all(power((a, b), order // p) != (1, 0) for p in prime_factors(order))
+#       )
+#       F, w = [], (1, 0)
+#       for _ in range(2 * q + 2):
+#           F.append(chi(w[1]))
+#           w = times(w, z)
+#       assert all(F[d + q + 1] == -F[d] for d in range(q + 1))
+#       base = (0, 1, 2, -1)
+#
+#       def block(k, j):
+#           """First row of N_kj, made circulant by the signs (-1)^y."""
+#           f = [(-1) ** k * F[(base[j] - base[k] + 4 * y) % (2 * q + 2)] for y in range(s)]
+#           f[0] += k == j
+#           return [(-1) ** y * v for y, v in enumerate(f)]
+#
+#       # T_0 = I, T_1 = P, T_2 = 0, T_3 = -P^2 with P the shift of order 3: residue mod 3 -> (k, sign)
+#       T = {0: (0, 1), 1: (1, 1), 2: (3, -1)}
+#       N = [[block(k, j) for j in range(4)] for k in range(4)]
+#       assert all(N[0][0][-y] == -N[0][0][y] for y in range(1, s))
+#       assert all(N[3][0][y] == N[1][0][-y] for y in range(s))
+#       return z, poly, [[T[x % 3][1] * N[T[x % 3][0]][j][x % s] for x in range(3 * s)] for j in range(4)]
+#
+#
+#   for q in map(int, sys.argv[1:]):
+#       z, poly, rows = quadruple(q)
+#       n = len(rows[0])
+#       assert all(abs(v) == 1 for r in rows for v in r)
+#       assert all(sum(r[i] * r[(i + d) % n] for r in rows for i in range(n)) == 0 for d in range(1, n))
+#       assert rows[0][0] == 1 and all(rows[0][-i] == -rows[0][i] for i in range(1, n))
+#       print(f"# n = {n}: q = {q}, polynomial {poly}, z = {z}, row sums {[sum(r) for r in rows]}")
+#       print(",".join("".join("+" if v == 1 else "-" for v in r) for r in rows))
+#
+# one row A,B,C,D per order:
++-+-+-+-++--+++-+---+++-+---+++--++--+-+--+--++-++-++-+-++--------++--++-++-+--++++-+--+-+--++-+-++-+----++-+--+--++--++++++++--+-+--+--+--++-++-+-++--++---+++-+---+++-+---++--+-+-+-+,+-++++++--++-+--+-++-+++--+-+-+++---+++-+++-+----+-+++++----++-++---++-----+++-+++-+----+++----+-++-----------+-----++-+-+--+---+-+++++++--+++----+---++-+--+++++--++-----+--+--+-+-+--,-+--++++++-++-+-+++-+-+-++---------++-+-+-+++-+-++-++++++--+--++--+-+-+++++-++--+--+++++++---+++--+++-+-+++--++---+-+-+------+-+-+---++--+++-+-+++--+++---+++++++--+--++-+++++-+-+--++-,+--+-+-+--+--+-----++--+++++--+-++---+----+++--+++++++-+---+--+-+-++-----+-----------++-+----+++----+-+++-+++-----++---++--+----+++++-+----+-+++-+++---+++-+-+--+++-++-+--+-++--++++++-
+++-+++++++--+-------+---+---+++++-++++----++++-+----+++-+---+-+-+---++--+-+--------+--+-+-+----+----++-++++----+--++++-++++-+-+-++-++++++++-+-++--+++-+-+-+++-+---++++-+----++++----+-----+++-+++-+++++++-++-------+-,--++++-+--+-++-++-----++++--++++++---++--+---+-++--++----+--+--+-++-++++++++----+++++-+++----+-+++--+-+-+-+-----+----++++--+-++--++-++--++-+--+---++--+------++-+-+++----+-+--++-+-+-+----+-+++--+-+-++++--+++--+++-+,+--+-+-+-+-++--+---++---+---++--+++--+--+--++--++----++-+--+----+-+++-++-+++-+----+--+-++----++--++--+--+--+++--++---+---++---+--++-+-+-+-+--++-+--++--+------+-+--+-+---+++-++-+-+-++-+++---+-+--+-+------+--++--+-+,-+-+++--+++--++++-+-+--+++-+----+-+-+-++--+-+----+++-+-++------+--++------+-++--++-++--++-+--++++----+-----+-+-+-+--+++-+----+++-+++++----++++++++-++-+--+--+----++--++-+---+--++---++++++--++++-----++-++-+--+-++++-

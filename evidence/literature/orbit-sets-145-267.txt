@@ -1,0 +1,206 @@
+# Goethals-Seidel difference families over Z_n, for nine values of n from 145 to 267, that their sources give as unions
+# of orbits of a multiplier subgroup H of the units modulo n. Published constructions, not search results. Transcribed
+# on 2026-12-24; tools/import_literature_rows.py reads this file.
+#
+# A family is four subsets of Z_n, with sizes k_1 to k_4, in which every nonzero residue is a difference exactly
+# lambda = k_1 + k_2 + k_3 + k_4 - n times. The rows on the board are -1 on a set and +1 elsewhere.
+#
+# Format. "family NAME n : k_1 k_2 k_3 k_4 : lambda" gives the sizes in the order the source prints them, which is not
+# always the order of its sets. "H" lists the subgroup. After a line "cosets a_0 a_1 ..." the orbits are numbered
+# alpha_(2i) = a_i H and alpha_(2i+1) = -a_i H, and each of the four lines "J" is an index set. With no such line each
+# of the four lines "R" lists one element of every orbit in the set, and "squares" means the nonzero squares modulo n.
+# A blank line ends a family.
+#
+# Each family was rebuilt from the lines below and checked in exact integer arithmetic by a script that does not
+# import the repository: H is a group, the numbered orbits partition the nonzero residues, the sizes and lambda are the
+# ones given here, the sets called skew are skew, and the autocorrelations of the four rows sum to zero at every nonzero
+# shift.
+
+# n = 145. Djokovic, Skew-Hadamard matrices of orders 436, 580, and 988 exist, J. Combin. Des. 16 (2008) 493-498,
+# doi:10.1002/jcd.20180 [@djokovic2008orders], Section 3 of arXiv:0706.1973. The first set is skew in both families. The
+# section also prints the elements of all eight sets, and they agree with the index sets.
+family 145-A 145 : 72 66 67 81 : 141
+H 1 16 36 81 111 136 141
+cosets 1 2 3 6 7 11 14 22 5 10 29 58
+J 1 2 4 7 9 10 13 14 16 19 20 22
+J 0 2 4 7 10 11 14 18 19 20 21 22
+J 1 3 6 9 12 13 14 17 19 20 21 22 23
+J 2 3 5 6 7 9 12 13 15 16 19 20 21 22 23
+
+family 145-B 145 : 72 66 67 81 : 141
+H 1 16 36 81 111 136 141
+cosets 1 2 3 6 7 11 14 22 5 10 29 58
+J 1 3 5 7 8 10 13 15 17 18 20 23
+J 0 1 2 4 12 13 15 18 19 20 22 23
+J 4 5 6 7 9 12 14 16 18 20 21 22 23
+J 2 6 9 10 11 12 13 14 15 17 18 20 21 22 23
+
+# n = 151. Djokovic, Five new orders for Hadamard matrices of skew type, Australas. J. Combin. 10 (1994) 259-264
+# [@djokovic1994five], families (d), (e), and (f) on pages 262 and 263, read from the page images. In (d) the first set
+# is skew and has 75 elements, although the sizes are printed in the order 65, 75, 80, 80. In (e) and (f) no set is
+# skew.
+family 151-d 151 : 65 75 80 80 : 149
+H 1 8 19 59 64
+cosets 1 2 3 4 5 6 9 10 11 12 15 22 27 29 30
+J 0 3 5 6 8 11 13 14 16 19 21 23 25 27 28
+J 2 3 6 13 16 17 20 23 25 26 27 28 29
+J 0 1 2 3 4 6 7 8 9 10 11 12 23 24 27 28
+J 1 4 5 10 11 12 13 14 16 18 19 22 25 26 27 28
+
+family 151-e 151 : 80 80 80 85 : 174
+H 1 8 19 59 64
+cosets 1 2 3 4 5 6 9 10 11 12 15 22 27 29 30
+J 0 1 2 4 5 6 7 8 13 14 16 18 19 20 26 29
+J 2 3 4 8 10 11 14 15 16 18 19 22 25 27 28 29
+J 2 7 8 9 11 12 15 19 21 23 24 25 26 27 28 29
+J 0 2 3 5 6 7 8 9 11 16 17 18 20 22 23 25 27
+
+family 151-f 151 : 70 70 75 85 : 149
+H 1 8 19 59 64
+cosets 1 2 3 4 5 6 9 10 11 12 15 22 27 29 30
+J 0 8 10 11 12 14 16 20 21 22 23 27 28 29
+J 2 9 10 13 14 15 16 18 24 25 26 27 28 29
+J 0 3 4 5 10 11 12 13 14 18 19 20 21 23 24
+J 0 1 2 4 5 6 7 12 15 16 17 18 19 23 24 27 29
+
+# n = 151. Balonin and Djokovic, Symmetric Hadamard matrices of orders 268, 412, 436 and 604, Information and Control
+# Systems 2018, no. 4, 2-8, doi:10.31799/1684-8853-2018-4-2-8 [@balonin2018symmetric], Section 3 of arXiv:1803.08787.
+# The first set is symmetric and the second and third are equal, the form of the propus array. No set is skew.
+family 151-propus 151 : 71 71 71 66 : 128
+H 1 8 19 59 64
+R 0 2 5 6 7 11 15 17 23 27 30 34 37 51 68
+R 0 1 2 3 4 14 17 23 27 28 34 47 51 68 87
+R 0 1 2 3 4 14 17 23 27 28 34 47 51 68 87
+R 0 1 2 3 4 5 7 10 29 34 46 47 51 68
+
+# n = 191. Djokovic, Hadamard matrices of order 764 exist, Combinatorica 28 (2008) 487-489,
+# doi:10.1007/s00493-008-2384-z [@djokovic2008hadamard], read in arXiv:math/0703312. No set is skew.
+family 191-1 191 : 85 90 90 100 : 174
+H 1 39 184 109 49
+cosets 1 2 3 4 6 8 9 11 12 13 16 17 18 19 22 32 36 38 41
+J 1 7 9 10 11 13 17 18 25 26 30 31 33 34 35 36 37
+J 1 4 7 9 11 12 13 14 19 21 22 23 24 25 26 29 36 37
+J 0 3 4 5 7 8 9 16 17 19 24 25 29 30 31 33 35 37
+J 1 3 4 5 8 11 14 18 19 20 21 23 24 25 28 29 30 32 34 35
+
+family 191-2 191 : 85 90 90 100 : 174
+H 1 39 184 109 49
+cosets 1 2 3 4 6 8 9 11 12 13 16 17 18 19 22 32 36 38 41
+J 0 1 6 8 9 11 12 16 18 20 21 23 28 31 33 36 37
+J 0 1 3 4 10 12 13 17 20 22 24 31 32 33 34 35 36 37
+J 4 8 9 10 12 13 14 16 17 20 21 24 26 27 29 31 32 34
+J 1 7 9 10 11 12 14 15 16 17 20 22 23 25 28 29 32 33 34 37
+
+# n = 191. Djokovic, Some new symmetric Hadamard matrices, Information and Control Systems 2022, no. 2, 2-10,
+# doi:10.31799/1684-8853-2022-2-2-10 [@djokovic2022symmetric], Section 2 of arXiv:2101.05429. The first set is symmetric
+# and the second and third are equal, the form of the propus array. No set is skew.
+family 191-propus 191 : 91 90 90 85 : 165
+H 1 39 49 109 184
+R 0 1 3 4 7 9 16 17 18 21 22 28 31 36 57 61 62 68 112
+R 1 4 14 16 18 19 22 23 28 29 31 32 34 36 38 61 62 68
+R 1 4 14 16 18 19 22 23 28 29 31 32 34 36 38 61 62 68
+R 1 2 9 11 12 17 18 22 28 29 31 32 38 41 56 61 66
+
+# n = 213. Djokovic, Golubitsky, and Kotsireas, Some new orders of Hadamard and skew-Hadamard matrices, J. Combin. Des.
+# 22 (2014) 270-277, doi:10.1002/jcd.21358 [@djokovic2014some], Section 3.1 of arXiv:1301.3671. The last set is skew.
+family 213 213 : 106 106 105 92 : 196
+H 1 37 91 103 172 187 190
+R 4 5 7 10 11 15 17 19 20 30 34 38 39 42 43 142
+R 2 7 12 14 17 22 28 34 39 42 43 44 69 84 86
+R 1 4 11 15 17 20 21 28 30 34 42 44 69 142
+R 2 4 10 11 12 15 21 22 23 28 30 34 44 69 71 86
+
+# n = 219. Djokovic, Ten new orders for Hadamard matrices of skew type, Publ. Elektroteh. Fak., Univ. Beogr., Ser. Mat.
+# 3 (1992) 47-59 [@djokovic1992ten]. The paper could not be obtained. Its summary in zbMATH (Zbl 0776.05023) names
+# n = 219 and n = 267 among the ten orders. The sets are the ones SageMath credits to it, in the function
+# skew_supplementary_difference_set of src/sage/combinat/designs/difference_family.py at commit
+# 592a6a7341d3063dfc135deed2946b029a629eb5 [@sage2026difference]. The sizes and lambda were computed from the sets. The
+# first set is skew.
+family 219 219 : 109 100 101 117 : 208
+H 1 4 16 37 55 64 148 154 178
+cosets 1 2 3 5 7 9 11 15 19 22 23 33 73
+J 1 3 5 6 8 11 12 15 17 18 21 22 24
+J 2 6 8 10 11 12 13 16 19 22 23 24
+J 0 1 5 6 10 11 13 14 17 20 21 24 25
+J 0 2 3 4 5 6 7 11 12 13 16 20 23
+
+# n = 239. Djokovic and Kotsireas, A class of cyclic (v; k_1, k_2, k_3; lambda) difference families with v = 3 (mod 4)
+# a prime, Spec. Matrices 4 (2016) 317-325, doi:10.1515/spma-2016-0029 [@djokovic2016class], Section 3 of
+# arXiv:1511.08734. The section prints three families of three sets with parameters (239; 119, 112, 106; 158) and
+# completes each with the nonzero squares, a skew difference set. The parameters below are those of the four sets.
+family 239-1 239 : 119 119 112 106 : 217
+H 1 10 24 44 98 100 201
+R squares
+R 1 3 5 6 15 17 19 28 34 38 39 57 58 63 85 95 107
+R 1 3 4 5 15 16 17 18 19 21 23 29 35 45 58 63
+R 0 1 4 6 7 8 13 16 18 34 35 45 47 58 63 95
+
+family 239-2 239 : 119 119 112 106 : 217
+H 1 10 24 44 98 100 201
+R squares
+R 1 3 9 13 14 15 16 18 23 28 29 38 42 45 58 85 107
+R 4 6 7 8 9 13 14 17 28 39 45 47 57 58 95 107
+R 0 1 4 5 6 9 13 18 21 34 35 39 42 57 85 95
+
+family 239-3 239 : 119 119 112 106 : 217
+H 1 10 24 44 98 100 201
+R squares
+R 1 2 3 4 5 6 7 8 14 16 18 19 34 39 57 58 95
+R 5 9 14 15 17 18 21 23 29 34 35 39 45 47 57 58
+R 0 1 6 7 8 13 15 16 17 23 28 35 57 63 85 107
+
+# n = 239. Djokovic, Two Hadamard matrices of order 956 of Goethals-Seidel type, Combinatorica 14 (1994) 375-377,
+# doi:10.1007/BF01212983 [@djokovic1994two]. The paper could not be obtained. The sets are the ones SageMath credits to
+# it, in the function supplementary_difference_set_hadamard of the file named at n = 219 [@sage2026difference], which
+# holds one family for this order. The sizes and lambda were computed from the sets. No set is skew.
+family 239-1994 239 : 112 119 119 133 : 244
+H 1 10 24 44 98 100 201
+cosets 1 2 3 4 5 6 7 8 9 13 14 15 18 21 28 35 42
+J 0 1 2 3 4 5 6 7 14 18 19 21 24 25 29 30
+J 0 1 3 7 9 12 15 18 20 22 26 28 29 30 31 32 33
+J 2 3 4 5 8 9 10 11 13 17 19 21 22 24 27 31 32
+J 0 1 2 3 6 7 8 11 13 15 17 18 19 22 25 26 27 32 33
+
+# n = 247. The source of n = 145, Section 4. The first set is skew in both families. The section prints the elements of
+# every orbit, and in alpha_2 it prints 233 where the orbit of 2 has 223 (2 x 235 = 470 = 223 modulo 247). With 223 the
+# index sets give exactly the elements that the section prints for all eight sets; with 233 they do not. SageMath notes
+# the same misprint.
+family 247-A 247 : 123 111 123 114 : 224
+H 1 9 16 55 61 81 139 144 235
+cosets 1 2 3 5 6 7 10 11 13 14 17 19 33 35 38
+J 0 2 4 7 8 10 12 15 16 18 20 23 25 27 29
+J 0 2 7 9 11 12 14 15 16 18 20 22 26
+J 2 3 4 12 13 14 15 16 18 20 23 24 26 27 29
+J 0 3 4 6 10 11 12 14 18 19 20 22 25 29
+
+family 247-B 247 : 123 111 123 114 : 224
+H 1 9 16 55 61 81 139 144 235
+cosets 1 2 3 5 6 7 10 11 13 14 17 19 33 35 38
+J 0 3 5 7 8 11 12 15 17 18 21 22 24 27 29
+J 3 5 6 8 11 13 14 15 16 19 26 27 29
+J 0 1 2 4 5 7 11 13 14 15 22 23 24 26 27
+J 0 3 8 9 10 11 13 17 19 24 25 27 28 29
+
+# n = 251. The source of n = 213, Section 3.2. No set is skew.
+family 251-1 251 : 125 120 115 115 : 224
+H 1 20 113 149 219
+R 2 4 5 6 7 111 9 37 10 11 12 14 173 15 24 74 19 48 33 73 53 57 43 72 68
+R 2 55 6 75 16 11 173 24 17 42 18 19 106 21 30 48 34 73 35 53 41 57 43 97
+R 1 2 4 50 6 75 9 37 10 11 173 15 17 18 21 48 36 34 119 45 72 68 97
+R 32 2 25 3 5 8 7 16 173 15 74 19 106 21 95 30 73 53 41 57 45 72 68
+
+family 251-2 251 : 125 120 115 115 : 224
+H 1 20 113 149 219
+R 32 3 55 50 5 6 7 9 37 11 12 14 15 24 18 19 82 30 36 34 73 35 41 57 72
+R 1 32 25 55 5 8 75 9 37 11 14 15 24 17 42 18 19 95 48 41 57 43 45 97
+R 1 2 25 3 50 8 75 9 11 12 173 24 17 28 95 30 33 36 34 73 45 72 97
+R 32 25 4 5 6 75 7 16 11 12 24 42 106 28 95 48 73 35 53 41 57 45 72
+
+# n = 267. The two sources of n = 219, read in the same way. The first set is skew.
+family 267 267 : 133 121 133 144 : 264
+H 1 4 16 64 67 91 97 121 217 223 256
+cosets 1 2 3 5 7 9 10 13 14 15 19 39 89
+J 0 3 4 7 8 11 13 15 16 19 21 22 25
+J 0 1 4 5 6 8 14 15 18 21 23
+J 0 2 4 5 7 9 10 11 14 15 16 17 25
+J 0 1 3 4 6 14 15 16 17 18 20 22 23 25

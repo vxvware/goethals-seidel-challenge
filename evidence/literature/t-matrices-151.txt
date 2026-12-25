@@ -1,0 +1,52 @@
+# Quadruple at n = 151 from T-matrices of order 151.
+# An import, not a result of this board. Source: Schumer, Periodic T-matrices of order 151 and a skew spin
+# Goethals-Seidel family over Z/919Z: Certificates and Hadamard constructions of orders 3676, 5436, 6644, and 7852,
+# Zenodo, version 1.0.0, 2026-09-17, doi:10.5281/zenodo.22820997, not peer reviewed. The data are those of its file
+# T151_compact.json, sha256 e04a00682b691dab8a5500d7dd68267fe276dac86315cf0ca715ca2dc712bcd3. The record licenses its
+# data under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).
+# Change made here: the record gives T-matrices, and the quadruple below consists of four signed sums of their rows.
+#
+# T_1, T_2, T_3, T_4 are the first rows of four circulant matrices of order 151 with entries 0, 1, and -1. Each position
+# is nonzero in exactly one of them, and their PAFs sum to zero at every nonzero shift. The rows are
+# T_1+T_2+T_3+T_4, -T_1+T_2+T_3-T_4, -T_1-T_2+T_3+T_4, and -T_1+T_2-T_3+T_4, the four circulants of the Cooper-Wallis
+# construction with 1 x 1 blocks (Cooper and Wallis, A construction for Hadamard arrays, Bull. Austral. Math. Soc. 7
+# (1972) 269-277, doi:10.1017/S0004972700045019). At every shift the PAFs of these rows sum to four times the sum for T_1, ..., T_4.
+#
+# n = 151: row sums of the T-matrix rows [1, 10, 5, 5], of the quadruple [21, 9, -1, 9]
+#
+# t151.py (run as: python3 t151.py):
+#   """Four rows of length 151 from the T-matrices of order 151 in T151_compact.json.
+#
+#   Letter j of COLORS is the value on the orbit of REPRESENTATIVES[j] under multiplication by the subgroup H of order 5:
+#   A, B, C, D put 1 in T_1, T_2, T_3, T_4, and a, b, c, d put -1 there.
+#   """
+#
+#   N = 151
+#   H = [1, 8, 19, 59, 64]
+#   REPRESENTATIVES = [
+#       0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 17, 22,
+#       23, 27, 28, 29, 30, 34, 35, 37, 46, 47, 51, 53, 68, 87, 94,
+#   ]
+#   COLORS = "AaBBaCAdAdcdaDbADBAcDbDacBCBbCC"
+#
+#   T = [[0] * N for _ in range(4)]
+#   for r, letter in zip(REPRESENTATIVES, COLORS, strict=True):
+#       for h in H:
+#           T["ABCD".index(letter.upper())][r * h % N] = 1 if letter.isupper() else -1
+#
+#
+#   def paf(x, s):
+#       return sum(x[i] * x[(i + s) % N] for i in range(N))
+#
+#
+#   assert all(sum(abs(t[i]) for t in T) == 1 for i in range(N))
+#   assert all(sum(paf(t, s) for t in T) == 0 for s in range(1, N))
+#   SIGNS = [(1, 1, 1, 1), (-1, 1, 1, -1), (-1, -1, 1, 1), (-1, 1, -1, 1)]
+#   rows = [[sum(c * t[i] for c, t in zip(signs, T)) for i in range(N)] for signs in SIGNS]
+#   assert all(abs(v) == 1 for r in rows for v in r)
+#   assert all(sum(paf(r, s) for r in rows) == 0 for s in range(1, N))
+#   print(f"# n = {N}: row sums of the T-matrix rows {[sum(t) for t in T]}, of the quadruple {[sum(r) for r in rows]}")
+#   print(",".join("".join("+" if v == 1 else "-" for v in r) for r in rows))
+#
+# one row A,B,C,D:
++-++-++--+-----++-+-+-+++++++-+--+-+--+-++-----+++-+++++-+--++-+-+-+--+-+++---++--++---+-++-++++-----++---+++++--++-+++-+-++-++++++++-++--+++-+++---+++,-+++++-++-+-+++-+-++----+-++----+---++++++-----+---+-+-+++-++--+++-+-+++--+-++--+--+-+-+----+++++--+-+-+++++--+++--+--+---+--+-++---++---+++++-++++-+-+,-+--++--+-----++-+++-+-+------++++++-+--+-++-------+--+----+-++++---++-+----+-------++++-+-+++++-+-+--++-++-+++-++-+-+--++--++++-++-+-+++---++-+++--+++,-++++---+--+--+++--+---++-++-++-++-+-++--+--++++--+--+++-+++++--++++-+++--+++----+-+-+--++--------++++++-+-+++--++-+-++++-+---+-+++---++--++-+---+-+-+-

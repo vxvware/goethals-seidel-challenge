@@ -1,0 +1,119 @@
+# Quadruple with a skew block at n = 183 from Spence's theorem with q = 13.
+# A literature construction, not a search result and not new. Spence, Skew-Hadamard matrices of the Goethals-Seidel
+# type, Canad. J. Math. 27 (1975) 555-560, doi:10.4153/CJM-1975-066-9 [@spence1975skew], Theorem 3: a cyclic projective
+# plane of order q^2 and two complementary difference sets in the cyclic group of order v = 1 + q + q^2 give a
+# skew-Hadamard matrix of Goethals-Seidel type of order 4v. The paper names order 732 = 4 x 183 among its examples, for
+# q = 13, and prints no rows. The rows below were generated on 2026-12-24 by the script copied here, which follows
+# Sections 2 and 3 of the paper; they were not transcribed.
+#
+# Construction. D is a planar difference set with parameters (1 + q^2 + q^4, 1 + q^2, 1) fixed by the multiplier q
+# (Singer's set of the zeros of the trace from GF(q^6) to GF(q^2)). D_1 holds the q + 1 elements of D divisible by
+# 1 - q + q^2, and the others fall into pairs that agree modulo v; D_2 holds one residue modulo v from each pair. R is +1
+# on D_1 and D_2 and S is +1 on D_2, and -1 elsewhere. U and V are the complementary difference sets of Szekeres for
+# the prime 2v + 1 = 367 (Tournaments and Hadamard matrices, Enseign. Math. 15 (1969) 269-278,
+# doi:10.5169/seals-43227 [@szekeres1969tournaments]), P is +1 on U and Q is +1 on V. The stored rows are -P, Q, R, S.
+# Spence's paper cites Szekeres for the sets; the formula for them in the script is the one SageMath states in
+# szekeres_difference_set_pair, and the script checks that the sets have the two properties the theorem needs.
+#
+# The script checks that D is a planar difference set fixed by q, the pairing, the autocorrelation sums 2 and -2, and
+# the skew row. The sum over all four rows was checked again in exact integer arithmetic by a separate script.
+#
+# n = 183: q = 13, x^6 = x^2 + x + 11 over GF(13), g = 6 modulo 367, row sums [1, -1, 1, -27]
+#
+# spence.py (run as: python3 spence.py 13 rows.json):
+#   """Skew Goethals-Seidel quadruple of order v = 1 + q + q^2 from Spence's Theorem 3, for q and 2v + 1 prime.
+#
+#   Section 2 of the paper turns a planar difference set D of Z_N, N = 1 + q^2 + q^4, fixed by the multiplier q, into rows
+#   R and S of length v whose periodic autocorrelations sum to 2 at every nonzero shift.  Section 3 adds two complementary
+#   difference sets U and V of Z_v, u in U implying -u not in U, whose rows P and Q sum to -2.  Every step is checked.
+#   """
+#
+#   import json
+#   import sys
+#
+#
+#   def factors(m):
+#       found, d = [], 2
+#       while d * d <= m:
+#           if m % d == 0:
+#               found.append(d)
+#               while m % d == 0:
+#                   m //= d
+#           d += 1
+#       return found + [m] * (m > 1)
+#
+#
+#   def times(a, b, f, q):
+#       """Product in GF(q)[x] modulo x^6 = f[0] + f[1] x + ... + f[5] x^5."""
+#       c = [0] * 11
+#       for i, s in enumerate(a):
+#           for j, t in enumerate(b):
+#               c[i + j] += s * t
+#       for d in range(10, 5, -1):
+#           for j in range(6):
+#               c[d - 6 + j] += c[d] % q * f[j]
+#       return tuple(x % q for x in c[:6])
+#
+#
+#   def power(a, e, f, q):
+#       r = (1, 0, 0, 0, 0, 0)
+#       while e:
+#           if e & 1:
+#               r = times(r, a, f, q)
+#           a = times(a, a, f, q)
+#           e >>= 1
+#       return r
+#
+#
+#   def planar_set(q):
+#       """The exponents i modulo N for which x^i has trace 0 from GF(q^6) to GF(q^2), x primitive."""
+#       order, one, x = q**6 - 1, (1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0)
+#       f = next(
+#           f
+#           for f in (tuple(k // q**j % q for j in range(6)) for k in range(q, q**6))
+#           if f[0] and power(x, order, f, q) == one and all(power(x, order // p, f, q) != one for p in factors(order))
+#       )
+#       y, z = power(x, q**2, f, q), power(x, q**4, f, q)
+#       found, a, b, c = [], one, one, one
+#       for i in range(1 + q**2 + q**4):
+#           if all((r + s + t) % q == 0 for r, s, t in zip(a, b, c)):
+#               found.append(i)
+#           a, b, c = times(a, x, f, q), times(b, y, f, q), times(c, z, f, q)
+#       return found, f
+#
+#
+#   def quadruple(q):
+#       v, w, N = 1 + q + q**2, 1 - q + q**2, 1 + q**2 + q**4
+#       p = 2 * v + 1
+#       assert factors(q) == [q] and factors(p) == [p] and p % 4 == 3 and N == v * w
+#       D, f = planar_set(q)
+#       assert sorted((a - b) % N for a in D for b in D if a != b) == list(range(1, N))
+#       assert {q * d % N for d in D} == set(D)
+#       D1 = {d % v for d in D if d % w == 0}
+#       rest = [d % v for d in D if d % w]
+#       D2 = set(rest)
+#       assert len(D1) == q + 1 and all(rest.count(d) == 2 for d in D2) and not D1 & D2
+#       # Szekeres: with G the squares modulo p, U = {a in G : a - 1 in G} and V = {a in G : a + 1 in G}, written in
+#       # exponents of the generator g^2 of G.
+#       g = next(g for g in range(2, p) if all(pow(g, (p - 1) // r, p) != 1 for r in factors(p - 1)))
+#       log = {pow(g, 2 * e, p): e for e in range(v)}
+#       U = {log[a] for a in log if a - 1 in log}
+#       V = {log[a] for a in log if a + 1 in log}
+#       assert len(U) == len(V) == (v - 1) // 2 and not U & {-u % v for u in U}
+#       P, Q, R, S = ([1 if j in X else -1 for j in range(v)] for X in (U, V, D1 | D2, D2))
+#
+#       def paf(x, s):
+#           return sum(x[j] * x[(j + s) % v] for j in range(v))
+#
+#       assert all(paf(R, s) + paf(S, s) == 2 and paf(P, s) + paf(Q, s) == -2 for s in range(1, v))
+#       P = [-x for x in P]
+#       assert P[0] == 1 and all(P[-j % v] == -P[j] for j in range(1, v))
+#       print(f"q={q} v={v} x^6={f} g={g} set sizes {[len(X) for X in (U, V, D1, D2)]} row sums {[sum(x) for x in (P, Q, R, S)]}")
+#       return [P, Q, R, S]
+#
+#
+#   if __name__ == "__main__":
+#       json.dump(quadruple(int(sys.argv[1])), open(sys.argv[2], "w"))
+#
+# one row A,B,C,D:
++++-+-+-+-+-+++--++-++-++-+++--++----+++++-+++--+-++++-++--++++-++----++-----+-++-+-+++--+--++-++---+-+--+-+++++--++++--+----++--+----+-++---+-----++++--++---+--+--+--++---+-+-+-+-+--,+++-+-+---++++++----+---+-+-++-++++-+---++-+---+++++---+----+-----+--+--++--++++-++++-+--+-++-+--+-++++-++++--++--+--+-----+----+---+++++---+-++---+-++++-++-+-+---+----++++++---+-+-++,-----+---+-++-++++-+---+++--++++--+++++-+-+-+++--+---+++++-+-+--+++++----+--+----+--+---++--++----+-+-+--+-+--++-+-+++----+---+-++-+------+++-++++++-+--+++-++-++-+---+---+-+++-++-++++,-----+---+-++-++---+---++----+++--++++--+-+-+++--+---+++++-+----++-++----+--+----+--+---++--++----+-+-+--+-+--++-+-+++-----------+-+------+++--+++++-+--+++-+--++-+---+---+-++--++-++-+
