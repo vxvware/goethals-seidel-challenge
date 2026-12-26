@@ -2094,6 +2094,16 @@ def test_order_pages_cover_the_rows_without_a_board_cell(board, data, states, tm
     for order in sorted(written):
         page = (tmp_path / f"orders/skew-{order}.html").read_text()
         assert f"<h1>Skew-Hadamard matrix of order {order}</h1>" in page and "<h2>References</h2>" in page
+        if order in above:
+            # The description for search engines names a matrix file only where the site offers one.
+            what = "factors" if order in PRODUCTS else "rows"
+            held = (
+                "the site holds a matrix file that the build checks exactly"
+                if skew.has_download(order)
+                else f"the site holds the {what} that determine the matrix, and the build checks them exactly"
+            )
+            assert f'content="Skew-Hadamard matrix of order {order}: {held}."' in page
+            assert (f'href="../matrices/skew-{order}.txt"' in page) == skew.has_download(order)
         offered = order not in is_open and skew.has_download(order)
         assert (f'href="../matrices/skew-{order}.txt" download' in page) == offered, order
         # A product offers its three factors in place of the rows.

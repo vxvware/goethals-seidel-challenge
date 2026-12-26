@@ -1474,12 +1474,17 @@ def write_order_pages(out: Path, states: orders.OrderStates, chosen: dict[int, s
     for order, info in pages.items():
         if orders.has_cell(order // 4, orders.CELL_TRACKS[skew.NAME]):
             continue
+        words = orders.STATE_WORDS[info["state"]]
+        if order in STORED and not skew.has_download(order):
+            # The matrix file is too large for the site, which offers what determines the matrix.
+            held = "factors" if STORED[order]["origin"] == "product" else "rows"
+            words = f"the site holds the {held} that determine the matrix, and the build checks them exactly"
         (folder / f"skew-{order}.html").write_text(
             shell(
                 f"Skew-Hadamard matrix of order {order}",
                 skew.order_page(ORDERS, order, info, STORED, chosen, BIB),
                 "../",
-                description=f"Skew-Hadamard matrix of order {order}: {orders.STATE_WORDS[info['state']]}.",
+                description=f"Skew-Hadamard matrix of order {order}: {words}.",
             )
         )
 
