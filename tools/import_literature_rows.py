@@ -28,7 +28,7 @@ Sets in the table:
            search over that ansatz (512 skew by 126 symmetric choices). The
            entry notes say so.
 
-Two archived files under evidence/literature/ hold the rest:
+Three archived files under evidence/literature/ hold the rest:
 
   orbit-sets-145-267.txt  twenty difference families at n = 145, 151, 191, 213,
            219, 239, 247, 251, and 267 that their sources print as unions of
@@ -39,8 +39,14 @@ Two archived files under evidence/literature/ hold the rest:
   spence-planar-183.txt   the skew quadruple at n = 183 from Theorem 3 of
            Spence, Skew-Hadamard matrices of the Goethals-Seidel type, Canad.
            J. Math. 27 (1975) 555-560, with the script that generated it.
+  orbit-sets-19-271.txt   sixty-eight more difference families of Djokovic, in
+           the format of the first file: twenty-two with a skew set, from
+           papers of 1992 to 2008, and forty-six from a preprint of 2024. Ten
+           were read in SageMath. The file gives five misprints of the
+           preprint.
 
-Their entries are dated 2026-12-24.
+The entries of the first two are dated 2026-12-24, and those of the third
+2026-12-25.
 
     uv run python tools/import_literature_rows.py [--dry-run]
 """
@@ -237,6 +243,7 @@ TABLE: list[LiteratureSet] = [
 
 LITERATURE = ROOT / "evidence/literature"
 ORBIT_SETS = "orbit-sets-145-267.txt"
+MORE_ORBIT_SETS = "orbit-sets-19-271.txt"
 SPENCE_ROWS = "spence-planar-183.txt"
 
 DJOKOVIC_1994 = {
@@ -275,6 +282,19 @@ DJOKOVIC_1992 = {
     "Ser. Mat. 3 (1992) 47-59 (not available; the sets were read in the other source)",
     "url": "https://zbmath.org/0776.05023",
 }
+DJOKOVIC_1992_SKEW = {
+    "title": "Djokovic, Skew Hadamard matrices of order 4 x 37 and 4 x 43, J. Combin. Theory Ser. A 61 (1992) 319-321 "
+    "(not available; the sets were read in the other source)",
+    "url": "https://doi.org/10.1016/0097-3165(92)90029-T",
+}
+DJOKOVIC_1992_NEW = {
+    "title": "Djokovic, Construction of some new Hadamard matrices, Bull. Austral. Math. Soc. 45 (1992) 327-332",
+    "url": "https://doi.org/10.1017/S0004972700030185",
+}
+DJOKOVIC_2024 = {
+    "title": "Djokovic, Two classes of Hadamard matrices of Goethals-Seidel type, preprint, version 3 (2024)",
+    "url": "https://arxiv.org/abs/2404.14375",
+}
 DJOKOVIC_1994_956 = {
     "title": "Djokovic, Two Hadamard matrices of order 956 of Goethals-Seidel type, Combinatorica 14 (1994) 375-377 "
     "(not available; the sets were read in the other source)",
@@ -295,8 +315,10 @@ MISPRINT = (
 )
 VIA_SAGE = "The paper was not available, and the sets are the ones that SageMath credits to it"
 
+type OrbitRow = tuple[str, str, list[dict[str, str]], str, str]
+
 # (family in ORBIT_SETS, track, sources, credit, note). The archived file gives the sets.
-ORBIT_TABLE: list[tuple[str, str, list[dict[str, str]], str, str]] = [
+ORBIT_TABLE: list[OrbitRow] = [
     (
         "145-A",
         "skew-sds",
@@ -386,6 +408,86 @@ ORBIT_TABLE: list[tuple[str, str, list[dict[str, str]], str, str]] = [
     ("267", "skew-sds", [DJOKOVIC_1992, SAGE], "Djokovic 1992, Ten new orders", f"{VIA_SAGE}. The first set is skew"),
 ]
 
+# The same for MORE_ORBIT_SETS, without the families of the 2024 preprint, which two_classes adds.
+MORE_ORBIT_TABLE: list[OrbitRow] = [
+    *(
+        (
+            str(n),
+            "skew-sds",
+            [DJOKOVIC_1992_SKEW, SAGE],
+            "Djokovic 1992, Skew Hadamard matrices of order 4 x 37 and 4 x 43",
+            f"{VIA_SAGE}. {skew}",
+        )
+        for n, skew in ((37, "The first set is skew"), (43, "The first two sets are skew"))
+    ),
+    *(
+        (
+            str(n),
+            "skew-sds",
+            [DJOKOVIC_1992, SAGE],
+            "Djokovic 1992, Ten new orders",
+            f"{VIA_SAGE}. {'The first two sets are' if n == 217 else 'The first set is'} skew",
+        )
+        for n in (39, 49, 65, 93, 121, 129, 133, 217)
+    ),
+    *(
+        (
+            str(n),
+            "skew-sds",
+            [DJOKOVIC_1992_NEW],
+            f"Djokovic 1992, Construction of some new Hadamard matrices, case n = {n}",
+            "The first set is skew",
+        )
+        for n in (67, 113, 127, 157, 163, 181, 241)
+    ),
+    ("103", "skew-sds", [DJOKOVIC_1994], "Djokovic 1994, family (c)", "The first set is skew"),
+    *(
+        (
+            f"97-{name}",
+            "skew-sds",
+            [DJOKOVIC_2008],
+            "Djokovic 2008, Skew-Hadamard matrices of orders 188 and 388, Section 3, index sets "
+            f"{letter}0 to {letter}3",
+            "The first set is skew",
+        )
+        for name, letter in (("A", "J"), ("B", "K"))
+    ),
+    *(
+        (
+            f"109-{name}",
+            "skew-sds",
+            [DJOKOVIC_2008_ORDERS],
+            "Djokovic 2008, Skew-Hadamard matrices of orders 436, 580, and 988, Section 2 "
+            f"({name}1, {name}2, {name}3, {name}4)",
+            f"{name}1 is skew",
+        )
+        for name in "AB"
+    ),
+]
+# How many families of each kind the 2024 preprint prints at each n with a family in MORE_ORBIT_SETS.
+PRINTED_2024 = {
+    "spin": {19: 12, 21: 2, 31: 2, 39: 2, 61: 1, 73: 2, 79: 2, 91: 7, 93: 1, 129: 1, 271: 2},
+    "slide": {25: 1, 27: 2, 31: 1, 43: 3, 49: 2, 61: 2, 73: 1, 129: 1, 211: 2},
+}
+MISPRINTS_2024 = {
+    "79-spin-1": "The source prints the multiplier as 12, with which the sets fail. Of all multipliers only 15, and "
+    "those that give the same sets, pass",
+    "91-spin-1": "The source prints the multiplier as 9 and H as {1, 16, 74}, with which the sets do not have the "
+    "printed sizes. With 16 and {1, 9, 81}, which it prints for another family at this n, they have those sizes and "
+    "pass",
+    "27-slide-2": "The source prints the multiplier as 7, with which the sets fail. Of all multipliers only 11 and -11 "
+    "pass",
+    "43-slide-1": "The source prints the multiplier as 3, with which the sets fail. Of all multipliers only 4 and -4, "
+    "and those that give the same sets, pass",
+    "211-slide-2": "The source leaves 0 out of the first set, which then has 90 elements where it prints 91. With 0 "
+    "added the sets pass",
+}
+SKEW_SETS = {
+    (): "No set is skew",
+    (0,): "The first set is skew",
+    (1, 2, 3): "The last three sets are skew",
+}
+
 
 class Published(TypedDict):
     """One published quadruple as rows, with everything its entry records."""
@@ -412,7 +514,8 @@ def orbit_families(text: str) -> dict[str, tuple[int, str, list[list[int]]]]:
         name, n, sizes, lam = lines[0][1], int(lines[0][2]), lines[0][4:8], lines[0][9]
         subgroup: list[int] = []
         cosets: list[int] = []
-        sets = []
+        multiplier = 0
+        sets: list[list[int]] = []
         for key, *rest in lines[1:]:
             if rest == ["squares"]:
                 sets.append(paley(n))
@@ -422,18 +525,44 @@ def orbit_families(text: str) -> dict[str, tuple[int, str, list[list[int]]]]:
                 subgroup = values
             elif key == "cosets":
                 cosets = values
+            elif key == "mu":
+                multiplier = values[0]
+                for _ in range(2):
+                    sets.append(sorted(multiplier * x % n for x in sets[-1]))
             else:
                 if key == "J":
                     values = [cosets[j // 2] * (-1 if j % 2 else 1) for j in values]
                 sets.append(sorted({a * h % n for a in values for h in subgroup}))
         if sorted(len(s) for s in sets) != sorted(int(k) for k in sizes) or sum(len(s) for s in sets) != n + int(lam):
             raise ValueError(f"the sets of family {name} do not have the archived sizes")
-        note = (
-            f"Parameters ({n}; {', '.join(sizes)}; {lam}). Each set is a union of orbits of the multiplier subgroup "
-            f"H = {{{', '.join(map(str, subgroup))}}} of the units modulo {n}."
-        )
+        note = f"Parameters ({n}; {', '.join(sizes)}; {lam})."
+        if len(subgroup) > 1:
+            note += (
+                f" Each set is a union of orbits of the multiplier subgroup H = {{{', '.join(map(str, subgroup))}}} "
+                f"of the units modulo {n}."
+            )
+        if multiplier:
+            note += f" The third set is {multiplier} times the second, and the fourth is {multiplier} times the third."
         families[name] = (n, note, sets)
     return families
+
+
+def two_classes(families: dict[str, tuple[int, str, list[list[int]]]]) -> Iterator[OrbitRow]:
+    """The rows of MORE_ORBIT_TABLE for the 2024 preprint, whose families are named n-kind-place."""
+    for name, (n, _, sets) in families.items():
+        _, _, kind = name.partition("-")
+        kind, _, place = kind.partition("-")
+        if kind not in PRINTED_2024:
+            continue
+        section = 4 if kind == "slide" else 2 if n < 100 else 3
+        printed = PRINTED_2024[kind][n]
+        family = f"family {place} of {printed}" if printed > 1 else "the family"
+        skew = tuple(
+            k for k, s in enumerate(sets) if sorted({0, *s, *(-x % n for x in s)}) == list(range(n)) and 2 * len(s) < n
+        )
+        note = SKEW_SETS[skew] + (f". {MISPRINTS_2024[name]}" if name in MISPRINTS_2024 else "")
+        credit = f"Djokovic 2024, Two classes of Hadamard matrices, Section {section}, {family} at n = {n}"
+        yield name, "skew-sds" if skew else "general", [DJOKOVIC_2024], credit, note
 
 
 def archived(source: dict[str, str], name: str) -> JSONObject:
@@ -458,18 +587,21 @@ def published() -> Iterator[Published]:
             ),
         }
     families = orbit_families((LITERATURE / ORBIT_SETS).read_text())
-    for name, expect, sources, credit, note in ORBIT_TABLE:
-        n, parameters, sets = families[name]
+    more = orbit_families((LITERATURE / MORE_ORBIT_SETS).read_text())
+    rows = [(ORBIT_SETS, families[row[0]], row) for row in ORBIT_TABLE]
+    rows += [(MORE_ORBIT_SETS, more[row[0]], row) for row in (*MORE_ORBIT_TABLE, *two_classes(more))]
+    for archive, (n, parameters, sets), (name, expect, sources, credit, note) in rows:
+        read = "with that correction" if name in MISPRINTS_2024 else "as they were read"
         yield {
             "n": n,
             "label": credit,
             "expect": expect,
             "rows": rows_from_sets(n, sets),
             "discovered_by": [credit],
-            "sources": [*sources[:-1], archived(sources[-1], ORBIT_SETS)],
+            "sources": [*sources[:-1], archived(sources[-1], archive)],
             "notes": (
                 f"{parameters} {note}. Rows follow x_i = -1 for i in the published set and +1 otherwise, then "
-                "canonical form under equiv-v1. The archived file gives the index sets as they were read. "
+                f"canonical form under equiv-v1. The archived file gives the index sets {read}. "
                 "A published construction, not a new result."
             ),
         }
