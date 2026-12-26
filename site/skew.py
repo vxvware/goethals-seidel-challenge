@@ -172,12 +172,17 @@ def group_table(moduli: tuple[int, ...]) -> tuple[list[list[int]], list[int]]:
     With z_0, z_1, ... the elements in that order, table[i][j] is the position
     of z_i + z_j and negative[i] the position of -z_i, both componentwise.
     """
+    # The position of z is the sum over its components of z_i times the product of the moduli after m_i, so
+    # the row of z in the table lists the sums of one term for each component of z + t. The rows share one int
+    # object for each position, since the largest tables have tens of millions of entries.
+    weights = [math.prod(moduli[i + 1 :]) for i in range(len(moduli))]
     elements = group_elements(moduli)
-    position = {z: i for i, z in enumerate(elements)}
-    table = [
-        [position[tuple((x + y) % m for x, y, m in zip(z, t, moduli, strict=True))] for t in elements] for z in elements
-    ]
-    negative = [position[tuple(-x % m for x, m in zip(z, moduli, strict=True))] for z in elements]
+    position = list(range(len(elements)))
+    table = []
+    for z in elements:
+        terms = [[(x + t) % m * w for t in range(m)] for x, m, w in zip(z, moduli, weights, strict=True)]
+        table.append(list(map(position.__getitem__, map(sum, itertools.product(*terms)))))
+    negative = [sum(-x % m * w for x, m, w in zip(z, moduli, weights, strict=True)) for z in elements]
     return table, negative
 
 
@@ -253,6 +258,40 @@ def multiplier_orbits(moduli: Sequence[int], generator: Sequence[int]) -> list[l
     return orbits
 
 
+def class_rows(record: JSONObject) -> list[str]:
+    """The four rows that the classes of a bordered record describe, on the additive group of a field.
+
+    The group is Z_p^k, and (c_0, ..., c_{k-1}) stands for the polynomial
+    c_0 + c_1 x + ... + c_{k-1} x^{k-1} over the integers modulo p, taken modulo
+    the monic modulus of degree k that the record gives by its coefficients,
+    the constant first. The powers of x must be the p^k - 1 nonzero
+    polynomials, so that these form a field. With N the number of classes, an
+    even divisor of p^k - 1, the row of shift s is + at 0 and at x^e when
+    (e + s) mod N is below N/2, and - elsewhere. Raises ValueError otherwise.
+    """
+    name, moduli = label(record), record["group"]
+    modulus, number, shifts = (record["classes"][key] for key in ("modulus", "number", "shifts"))
+    p, k = moduli[0], len(moduli)
+    if set(moduli) != {p} or len(modulus) != k + 1 or modulus[-1] != 1 or any(not 0 <= c < p for c in modulus):
+        raise ValueError(f"{name}: the group is not that of the polynomials modulo the modulus of its classes")
+    if number < 2 or number % 2 or (p**k - 1) % number or len(shifts) != 4:
+        raise ValueError(f"{name}: the classes are not an even divisor of {p**k - 1} in number, with four shifts")
+    exponent: dict[tuple[int, ...], int] = {}
+    z = (1, *[0] * (k - 1))
+    while z not in exponent:
+        exponent[z] = len(exponent)
+        z = tuple((low - z[-1] * c) % p for low, c in zip((0, *z[:-1]), modulus[:-1], strict=True))
+    if len(exponent) != p**k - 1 or (0,) * k in exponent:
+        raise ValueError(f"{name}: the powers of x are not the nonzero polynomials modulo {modulus}")
+    return [
+        "".join(
+            "+" if z not in exponent or (exponent[z] + s) % number < number // 2 else "-"
+            for z in group_elements(moduli)
+        )
+        for s in shifts
+    ]
+
+
 def bordered_rows(record: JSONObject) -> list[str]:
     """The four rows of a found matrix from the bordered array, after an exact check of what its record says.
 
@@ -263,7 +302,8 @@ def bordered_rows(record: JSONObject) -> list[str]:
     has sum 1, as the record states. Each row is constant on the orbits of the
     multiplier z -> (g1 z1, ..., gk zk) of the record, which has the stated
     order. The periodic autocorrelations of the four rows, the sums of
-    x(z) x(z + s) over z, add to -4 at every nonzero s. Raises ValueError otherwise.
+    x(z) x(z + s) over z, add to -4 at every nonzero s. If the record has
+    classes, the rows are those of class_rows. Raises ValueError otherwise.
     """
     name, order, moduli = label(record), record["order"], record["group"]
     w = math.prod(moduli)
@@ -291,6 +331,8 @@ def bordered_rows(record: JSONObject) -> list[str]:
         raise ValueError(f"{name}: the multiplier {g} does not have order {h}")
     if any(len({row[i] for i in orbit}) != 1 for row in rows for orbit in orbits):
         raise ValueError(f"{name}: a row is not fixed by the multiplier {g}")
+    if "classes" in record and class_rows(record) != rows:
+        raise ValueError(f"{name}: the rows are not the ones its classes describe")
     bits = str.maketrans("+-", "01")
     packed = [int(row.translate(bits), 2) for row in rows]
     for s in range(1, w):
@@ -1064,7 +1106,7 @@ def stored_keys(record: JSONObject, bib: Bibliography) -> set[str]:
     """Every bibliography key the block of a stored matrix cites."""
     keys = {*record["sources"], *bib.keys_in(record.get("note", "")), *bib.keys_in(record.get("credits", ""))}
     if record["origin"] == "found":
-        keys.update(ORBIT_SOURCES)
+        keys.update([record["report"]] if "classes" in record else ORBIT_SOURCES)
         if record["array"] == "quaternary":
             keys.add(record["deposit"])
         if record["array"] == "bordered":
@@ -1128,6 +1170,11 @@ def origin_sentence(record: JSONObject, bib: Bibliography, prefix: str) -> str:
             what = f"eight rows of length {record['parameters']['v']}, not a Goethals–Seidel quadruple"
             if "file" not in record:
                 what += ", and the order is above the board's range"
+        if "classes" in record:
+            return (
+                f"The matrix was built by {people} from published constructions and reported on {esc(record['date'])} "
+                f"in {bib.mark(record['report'], prefix)}. It is not a board entry: the object is {what}."
+            )
         return (
             f"The matrix was found on {esc(record['date'])} by {people} with a computer search. It is not a "
             f"board entry: the object is {what}."
@@ -1234,6 +1281,37 @@ def bordered_picture() -> str:
     return "\n".join(" ".join(cell.rjust(3) for cell in line) for line in lines)
 
 
+def class_words(record: JSONObject, bib: Bibliography, prefix: str) -> tuple[str, str]:
+    """The group of a bordered record with classes, as that of a field, and the paragraph on how its rows arise."""
+    moduli, classes = record["group"], record["classes"]
+    p, k, w, number = moduli[0], len(moduli), math.prod(moduli), classes["number"]
+    smaller, extended = (bib.mark(key, prefix) for key in record["sources"][2:4])
+    poly, general = polynomial_words(classes["modulus"])
+    q = math.isqrt(w)
+    tuples = [f"({', '.join(map(str, z))})" for z in ((0,) * k, (*(0,) * (k - 1), 1), (p - 1,) * k)]
+    group = (
+        f"Here G is the additive group of the field F of {w} elements: the polynomials {general} with coefficients in "
+        f"the integers modulo {p}, multiplied modulo {poly}. As a group it is "
+        f"{' × '.join(f'Z<sub>{m}</sub>' for m in moduli)}. Its elements are in the order of the tuples "
+        f"({', '.join(f'c<sub>{j}</sub>' for j in range(k))}), which is {tuples[0]}, {tuples[1]}, …, {tuples[2]}, the "
+        "last coefficient changing fastest."
+    )
+    shifts = listing(classes["shifts"])
+    rows = (
+        f"<p>The nonzero elements of F are the powers x<sup>e</sup> with e = 0, …, {w - 2}. A row has a shift s: it "
+        f"is 1 at 0 and at x<sup>e</sup> when e + s leaves a remainder below {number // 2} on division by {number}, "
+        f"and −1 at the other elements. The shifts of the four rows are {shifts}. Each row is therefore constant on "
+        f"the {number} classes of nonzero elements by the remainder of e, which have {(w - 1) // number} elements "
+        f"each. {smaller} gives four rows of this kind on the field of {q} elements, with {number // 2} classes, and "
+        f"a theorem of {extended} carries four rows of skew type that fit the array from a field of q elements, with "
+        "q congruent to 1 modulo 4, to the field of q<sup>n</sup> elements for every n. The rows here are those of "
+        f"its step from q to q<sup>2</sup> at q = {q}, up to the order of the rows, the signs of whole rows away from "
+        "0, and a change of variable z ↦ cz with c a nonzero element of F. For rows that are 1 on half of the classes "
+        f"in this way, the identity behind that step is in {bib.mark(record['sources'][1], prefix)}.</p>"
+    )
+    return group, rows
+
+
 def bordered_details(record: JSONObject, bib: Bibliography, prefix: str) -> str:
     """The group, the array, the rows, the search and the checks of a found matrix from the bordered array.
 
@@ -1245,7 +1323,14 @@ def bordered_details(record: JSONObject, bib: Bibliography, prefix: str) -> str:
     first, second = (bib.mark(key, prefix) for key in record["sources"][:2])
     g, h = record["multiplier"]["generator"], record["multiplier"]["order"]
     orbits = len(multiplier_orbits(moduli, g)) - 1
-    if len(moduli) == 1:
+    classes = ""
+    if "classes" in record:
+        if len(moduli) == 1 or len(set(g)) != 1:
+            raise ValueError(f"{label(record)}: the page describes the classes of a field that is not of prime order")
+        group, classes = class_words(record, bib, prefix)
+        shape = "G is not a cyclic group, and in this order of its elements they are not circulant matrices."
+        multiplier = f"the map z ↦ {g[0]}z of G, which has order {h}"
+    elif len(moduli) == 1:
         group = (
             f"Here G is the group of the integers modulo {w} under addition, with its elements in the order "
             f"0, 1, …, {w - 1}."
@@ -1357,8 +1442,9 @@ def bordered_details(record: JSONObject, bib: Bibliography, prefix: str) -> str:
         "has sum 1, and that the periodic autocorrelations of the four rows, the sums of x(z) x(z + s) over all z "
         "in G, add to −4 at every nonzero s.</p>"
         f'<div class="rows-text"><pre>{"\n".join(esc(line) for line in record["rows"])}</pre></div>'
+        f"{classes}"
         f"<p>Each row is constant on the orbits of {multiplier}. It has {orbits} orbits besides {{0}}."
-        f"{orbit_credit(bib, prefix)}{before}</p>"
+        f"{'' if classes else orbit_credit(bib, prefix)}{before}</p>"
         f"{pairing}"
         f"<p>{esc(record['search'])}{method_credit(record, bib, prefix)}</p>"
         f"<p>{kept} {esc(record['checked'])}</p>"
@@ -1511,19 +1597,24 @@ def factor_file_name(order: int, factor: str) -> str:
     return f"matrices/skew-{order}-{factor.lower()}.txt"
 
 
-def field_words(field: JSONObject) -> str:
-    """The field of a product and the numbering of its elements, as one sentence."""
-    p, modulus = field["p"], field["modulus"]
-    k = len(modulus) - 1
-    if k == 1:
-        return f"Let F be the field of the integers modulo {p}, with its elements in the order 0, 1, …, {p - 1}."
+def polynomial_words(modulus: Sequence[int]) -> tuple[str, str]:
+    """A modulus, given by its coefficients with the constant first, and the general polynomial of lower degree."""
 
     def power(j: int) -> str:
         return "" if j == 0 else "x" if j == 1 else f"x<sup>{j}</sup>"
 
     terms = [(c, j) for j, c in enumerate(modulus) if c]
     poly = " + ".join(f"{'' if c == 1 and j else c}{power(j)}" for c, j in reversed(terms))
-    general = " + ".join(f"c<sub>{j}</sub>{power(j)}" for j in range(k))
+    return poly, " + ".join(f"c<sub>{j}</sub>{power(j)}" for j in range(len(modulus) - 1))
+
+
+def field_words(field: JSONObject) -> str:
+    """The field of a product and the numbering of its elements, as one sentence."""
+    p, modulus = field["p"], field["modulus"]
+    k = len(modulus) - 1
+    if k == 1:
+        return f"Let F be the field of the integers modulo {p}, with its elements in the order 0, 1, …, {p - 1}."
+    poly, general = polynomial_words(modulus)
     number = " + ".join(f"{p**j if j else ''}c<sub>{j}</sub>" for j in range(k))
     return (
         f"Let F be the field of {p**k} elements: the polynomials of degree below {k} with coefficients in the "
