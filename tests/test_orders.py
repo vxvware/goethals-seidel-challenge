@@ -600,6 +600,21 @@ QUATERNARY = {
     29488: (97, 151, "a887a301d04bcf022c3df3aaaa0a9da850c7d67df6f4e01add9175ce2190c331"),
     38800: (97, 199, "a44a937c9bd87bafa6f7af32b3a262c63bac5dc5a3f80b4be36d28870fa2e780"),
 }
+# The bordered matrix whose rows are unions of classes of a field, with the sha256 that its report gives for its
+# own file: the same four rows in the array KLINE_BORDERED.
+CLASSES = {9608: "465c1bd842dec663d1a2cb169a49e0c0778f55cb4ae1e33bfca516ebc2e54b24"}
+# The bordered array as kline2026order states it: A is the type 1 matrix of the first row, Di that of row i with
+# its columns in the order of -z, and Ti that of row i with its rows in that order.
+KLINE_BORDERED = """
+  1   1   1   1  -e  -e  -e  -e
+ -1   1  -1   1  -e  -e   e   e
+ -1   1   1  -1  -e   e   e  -e
+ -1  -1   1   1  -e   e  -e   e
+ eT  eT  eT  eT   A   D2  D3  D4
+ eT  eT -eT -eT  -D2  A  -T4  T3
+ eT -eT -eT  eT  -D3  T4  A  -T2
+ eT -eT  eT -eT  -D4 -T3  T2  A
+"""
 QUATERNARY_ENTRIES = {
     97: "n97-3341951b2d96c540e00a",
     113: "n113-21902e3249030b90106f",
@@ -675,8 +690,14 @@ def as_text(h):
 
 
 def bordered_records(data):
-    found = {order: x for order, x in above_records(data).items() if x["array"] == "bordered"}
+    found = {order: x for order, x in above_records(data).items() if x["array"] == "bordered" and "classes" not in x}
     assert sorted(found) == sorted(BORDERED)
+    return found
+
+
+def class_records(data):
+    found = {order: x for order, x in above_records(data).items() if "classes" in x}
+    assert sorted(found) == sorted(CLASSES) and all(x["array"] == "bordered" for x in found.values())
     return found
 
 
@@ -684,7 +705,8 @@ def above_records(data):
     """The found matrices of orders above the range of the board, which have no stored file."""
     stored = orders.validate_matrices(orders.load_matrices(), data, Bibliography())
     found = {order: x for order, x in stored.items() if orders.beyond_range(data, order) and x["origin"] == "found"}
-    assert sorted(found) == sorted([*BORDERED, 3352, 5392, *QUATERNARY]) and found[5392]["array"] == "bordered8"
+    assert sorted(found) == sorted([*BORDERED, *CLASSES, 3352, 5392, *QUATERNARY])
+    assert found[5392]["array"] == "bordered8"
     return found
 
 
@@ -797,6 +819,127 @@ def test_bordered_array_over_a_group_that_is_not_cyclic():
         skew.bordered_text(rows[:3], moduli)
     with pytest.raises(ValueError, match="four rows"):
         skew.bordered_text(rows, [3, 5])
+
+
+def test_rows_of_order_9608_are_those_of_the_report_and_of_kline(data):
+    """The rows from the formula of the report, and from the rows and the step of the two releases of Kline.
+
+    The field of 7^4 elements is built from the matrix of multiplication by x, with x^4 = 2 + x^2 + x^3 as in the
+    report, and a row is held by the exponents of x.
+    """
+    import itertools
+
+    import numpy as np
+
+    import skew
+
+    x = class_records(data)[9608]
+    assert (x["group"], x["row_sums"]) == ([7, 7, 7, 7], [1, 1, 1, 1]) and 4 * (7**4 + 1) == 9608 == 2**3 * 1201
+    times_x = np.array([[0, 0, 0, 2], [1, 0, 0, 0], [0, 1, 0, 1], [0, 0, 1, 1]])
+    powers = [(1, 0, 0, 0)]
+    for _ in range(2399):
+        powers.append(tuple((times_x @ powers[-1] % 7).tolist()))
+    assert len(set(powers)) == 2400 and tuple((times_x @ powers[-1] % 7).tolist()) == powers[0]
+    exponent = {z: e for e, z in enumerate(powers)}
+    # The report: with y = x^50, a generator of the field of 49 elements, h_s is 1 at y^j when (j + s) mod 16 < 8,
+    # and the row of s has the value h_s(y^floor(e/2)) at x^e.
+    e = np.arange(2400)
+    reported = [np.where((e // 2 % 48 + s) % 16 < 8, 1, -1) for s in (0, 2, 4, 6)]
+    elements = list(itertools.product(range(7), repeat=4))
+    lines = ["".join("+" if not any(z) or row[exponent[z]] == 1 else "-" for z in elements) for row in reported]
+    assert lines == x["rows"] == skew.class_rows(x) and skew.bordered_rows(x) == lines
+    # What the array asks, with the group as a 7 x 7 x 7 x 7 grid and every shift taken.
+    grids = [np.array([1 if c == "+" else -1 for c in line]).reshape(7, 7, 7, 7) for line in lines]
+    axes = (0, 1, 2, 3)
+    for grid in grids:
+        read_backwards = np.roll(grid[::-1, ::-1, ::-1, ::-1], 1, axes)
+        assert grid.sum() == 1 == grid[0, 0, 0, 0] and np.array_equal(
+            grid + read_backwards, 2 * (np.indices((7,) * 4).sum(0) == 0)
+        )
+    sums = {z: sum(int((g * np.roll(g, z, axes)).sum()) for g in grids) for z in elements}
+    assert sums.pop((0, 0, 0, 0)) == 4 * 2401 and set(sums.values()) == {-4}
+    # kline2026order at p = 7: i^2 = -1, z = 1 + 2i, g(m z^j) = eta(m) h_j for m modulo 7 with eta the quadratic
+    # character, and row k is y -> g(z^(2k) y). The step of kline2026skew puts h(t^50) at t^2 and at x t^2.
+    i = powers[600]
+    assert powers[1200] == (6, 0, 0, 0)
+    z = exponent[tuple((a + 2 * b) % 7 for a, b in zip((1, 0, 0, 0), i, strict=True))]
+    g = {}
+    for j, h in enumerate((1, 1, -1, -1, 1, -1, -1, 1)):
+        g |= {(j * z + exponent[m, 0, 0, 0]) % 2400: h if m in (1, 2, 4) else -h for m in range(1, 7)}
+    assert sorted(g) == list(range(0, 2400, 50))
+    kline = [np.array([g[(50 * (a // 2) + 2 * k * z) % 2400] for a in range(2400)]) for k in range(4)]
+    # With the change of variable z -> x^2 z each of his rows is one of the report's rows or its negative.
+    carried = [np.roll(row, -2) for row in kline]
+    assert [[(n, s) for n in range(4) for s in (1, -1) if np.array_equal(row, s * reported[n])] for row in carried] == [
+        [(0, -1)],
+        [(3, -1)],
+        [(2, 1)],
+        [(1, -1)],
+    ]
+
+
+def test_classes_that_do_not_describe_the_rows_are_rejected(data):
+    import skew
+
+    x = class_records(data)[9608]
+    for change, message in (
+        ({"shifts": [0, 4, 8, 13]}, "not the ones its classes describe"),
+        ({"shifts": [4, 0, 8, 12]}, "not the ones its classes describe"),
+        ({"number": 96}, "not the ones its classes describe"),
+        ({"shifts": [0, 4, 8]}, "four shifts"),
+        ({"number": 75}, "not an even divisor of 2400"),
+        ({"number": 64}, "not an even divisor of 2400"),
+        ({"modulus": [1, 0, 0, 0, 1]}, "not the nonzero polynomials"),
+        ({"modulus": [0, 0, 0, 0, 1]}, "not the nonzero polynomials"),
+        ({"modulus": [5, 0, 6, 6, 2]}, "not that of the polynomials"),
+        ({"modulus": [5, 0, 6, 1]}, "not that of the polynomials"),
+        ({"modulus": [-2, 0, 6, 6, 1]}, "not that of the polynomials"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            skew.bordered_rows(x | {"classes": x["classes"] | change})
+    with pytest.raises(ValueError, match="not that of the polynomials"):
+        skew.class_rows(x | {"group": [7, 7, 49]})
+    # In a field of p elements x is a constant: 3 generates the nonzero integers modulo 7, and 0 none of them.
+    small = {"order": 32, "group": [7], "classes": {"modulus": [4, 1], "number": 2, "shifts": [0, 1, 0, 1]}}
+    assert skew.class_rows(small) == ["+++-+--", "+--+-++", "+++-+--", "+--+-++"]
+    with pytest.raises(ValueError, match="not the nonzero polynomials"):
+        skew.class_rows(small | {"group": [3], "classes": small["classes"] | {"modulus": [0, 1]}})
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("order", sorted(CLASSES))
+def test_matrix_from_classes_is_the_array_of_the_sources(data, order):
+    """The build checks only the rows at this order; this rebuilds the matrix and checks it exactly.
+
+    The matrix of the record is the array of momihara2019constructions and that of the report the array of
+    kline2026order, for the same four rows. Both are built here from the elements of the group.
+    """
+    import itertools
+
+    import numpy as np
+
+    import skew
+
+    x = class_records(data)[order]
+    text = skew.stored_text(x, check=False)
+    assert skew.check_skew_text(text) == order
+    del text
+    p, k = x["group"][0], len(x["group"])
+    z = np.array(list(itertools.product(range(p), repeat=k)))
+    weights = p ** np.arange(k)[::-1]
+    rows = [np.array([1 if c == "+" else -1 for c in line], dtype=np.int8) for line in x["rows"]]
+    difference, total = ((z[None] + sign * z[:, None]) % p @ weights for sign in (-1, 1))
+    opposite = (-z[None] - z[:, None]) % p @ weights
+    e = np.ones((1, len(z)), dtype=np.int8)
+    blocks = {f"M{i + 1}": -rows[i][total if i == 2 else difference] for i in range(4)}
+    stated = block_matrix(MOMIHARA_XIANG, {"e": e} | blocks)
+    assert stated.dtype == np.int8 and text_sha256(stated) == x["sha256"]
+    check_products(stated)
+    del stated, blocks
+    blocks = {f"D{i + 1}": rows[i][opposite] for i in (1, 2, 3)} | {f"T{i + 1}": rows[i][total] for i in (1, 2, 3)}
+    reported = block_matrix(KLINE_BORDERED, {"e": e, "A": rows[0][difference]} | blocks)
+    assert text_sha256(reported) == CLASSES[order] and CLASSES[order] in x["checked"]
+    check_products(reported)
 
 
 def test_bordered_record_that_disagrees_with_its_rows_is_rejected(data):
@@ -1818,6 +1961,12 @@ def test_inconsistent_matrix_records_are_rejected(data):
         lambda m: of(m, 3880).update(deposit="nobody1900nothing"),
         lambda m: of(m, 3880).update(sources=["kline2026odd", "kline2026real", "djokovic2026skew"]),
         lambda m: of(m, 1416).update(array="quaternary", deposit="demessieres2026skew"),
+        # A bordered matrix from classes names its report, and after the array the releases that give its rows.
+        lambda m: of(m, 9608).pop("report"),
+        lambda m: of(m, 9608).pop("classes"),
+        lambda m: of(m, 9608).update(report="nobody1900nothing"),
+        lambda m: of(m, 9608).update(sources=["wallis1972some", "momihara2019constructions"]),
+        lambda m: of(m, 9608).update(array="bordered8", derivation="none"),
     ):
         broken = copy.deepcopy(doc)
         change(broken["matrices"])
@@ -1939,12 +2088,22 @@ def test_order_pages_cover_the_rows_without_a_board_cell(board, data, states, tm
 
     tmp_path = pages
     written = {int(p.stem.removeprefix("skew-")) for p in (tmp_path / "orders").iterdir()}
-    above = set(BORDERED) | {3352, 5392} | set(PRODUCTS) | set(QUATERNARY)
+    above = set(BORDERED) | set(CLASSES) | {3352, 5392} | set(PRODUCTS) | set(QUATERNARY)
     assert written == {4 * n for n in range(2, 301, 2)} | above and len(written) == 150 + len(above)
     is_open = set(data["types"]["skew-hadamard"]["open"])
     for order in sorted(written):
         page = (tmp_path / f"orders/skew-{order}.html").read_text()
         assert f"<h1>Skew-Hadamard matrix of order {order}</h1>" in page and "<h2>References</h2>" in page
+        if order in above:
+            # The description for search engines names a matrix file only where the site offers one.
+            what = "factors" if order in PRODUCTS else "rows"
+            held = (
+                "the site holds a matrix file that the build checks exactly"
+                if skew.has_download(order)
+                else f"the site holds the {what} that determine the matrix, and the build checks them exactly"
+            )
+            assert f'content="Skew-Hadamard matrix of order {order}: {held}."' in page
+            assert (f'href="../matrices/skew-{order}.txt"' in page) == skew.has_download(order)
         offered = order not in is_open and skew.has_download(order)
         assert (f'href="../matrices/skew-{order}.txt" download' in page) == offered, order
         # A product offers its three factors in place of the rows.
@@ -2028,6 +2187,46 @@ def test_pages_of_orders_above_the_range_describe_the_bordered_array(board, data
     assert "a skew circulant block needs odd n" in (tmp_path / "orders/skew-808.html").read_text()
 
 
+def test_page_of_order_9608_says_where_its_rows_come_from(data, pages):
+    from test_site import SLUGS, visible
+
+    import skew
+
+    x = class_records(data)[9608]
+    page = (pages / "orders/skew-9608.html").read_text()
+    seen = visible(page)
+    assert "Construction: Wallis–Whiteman bordered array, group of order 2401, Z_7 × Z_7 × Z_7 × Z_7" in seen
+    assert "built by Michel de Messieres from published constructions and reported on 2026-12-26 in" in seen
+    assert "with a computer search" not in seen and "the report describes no search for them" in seen
+    assert "It credits the result to Primus from Transformer Lab (lab.cloud)." in seen
+    assert "G is the additive group of the field F of 2401 elements" in seen
+    assert "multiplied modulo x⁴ + 6x³ + 6x² + 5" in seen and "(0, 0, 0, 0), (0, 0, 0, 1), …, (6, 6, 6, 6)" in seen
+    assert "e + s leaves a remainder below 16 on division by 32" in seen
+    assert f"The shifts of the four rows are {skew.listing([0, 4, 8, 12])}." in seen
+    assert "constant on the 32 classes of nonzero elements by the remainder of e, which have 75 elements each" in seen
+    assert "gives four rows of this kind on the field of 49 elements, with 16 classes" in seen
+    assert "up to the order of the rows, the signs of whole rows away from 0, and a change of variable" in seen
+    assert "the map z ↦ 2z of G, which has order 3. It has 800 orbits besides {0}." in seen
+    assert len(skew.multiplier_orbits(x["group"], x["multiplier"]["generator"])) == 801
+    assert "The matrix H of order 9608 = 4(2401 + 1) is the block matrix" in seen
+    # In this order of the elements the type 1 matrix is not circulant: its second row is not the first moved on.
+    first, second = (skew.type_one(x["rows"][0], x["group"])[i] for i in (0, 1))
+    assert "G is not a cyclic group, and in this order of its elements they are not circulant matrices." in seen
+    assert second != first[-1] + first[:-1]
+    assert all(line in page for line in x["rows"]) and "It does not rebuild the matrix" in seen
+    assert f"The sha256 of that text is {x['sha256']}" in seen and "Download the matrix" not in seen
+    # The arithmetic of the note.
+    prime = lambda n: n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))  # noqa: E731
+    assert "gives t = 5 for v = 1201" in seen and prime(1201) and prime(2**5 * 1201 - 1) and 2**5 * 1201 == 38432
+    assert 4803 == 3 * 1601 == 9608 // 2 - 1 and all(q % 16 != 9 for q in (7, 49, 2401))
+    assert "claims no priority for n ≥ 2" in seen and "This reports the search and does not claim priority." in seen
+    assert "The result has not been reviewed." in seen and "the report claims no new one" in seen
+    for key in (*x["sources"], x["report"], "djokovic2026skew", "verma2026skew", "kishan2026skew"):
+        assert f'href="../references.html#ref-{key}"' in page, key
+    assert not re.search(SLUGS, seen), re.search(SLUGS, seen).group(0)
+    assert "—" not in seen and "[@" not in seen and "to our knowledge" not in seen
+
+
 def test_notes_give_what_two_more_tables_list_for_each_odd_part(data, pages):
     """The tables of koukouvinos2008skew (odd m below 500) and seberry2020hadamard (odd q up to 999), as read.
 
@@ -2089,9 +2288,10 @@ def test_pages_credit_earlier_uses_of_the_method(board, data, pages):
         page = (pages / f"orders/skew-{order}.html").read_text()
         seen = visible(page)
         cited = lambda key, page=page: f'ref-{key}"' in page  # noqa: E731
-        # Rows constant on the orbits of multipliers: a standard method, cited once on every page.
-        assert seen.count("is a standard way to search for such rows") == 1
-        assert cited("djokovic1992construction") and cited("djokovic2014some")
+        # Rows constant on the orbits of multipliers: a standard method, cited once on every page of a search.
+        searched = "classes" not in x
+        assert seen.count("is a standard way to search for such rows") == searched
+        assert cited("djokovic1992construction") == cited("djokovic2014some") == searched
         # A tie of three rows is the spin structure of an earlier paper, and two tied pairs the pair-spin
         # structure of a repository's notes, both for the array without a border.
         lengths = sorted(len(c) for c in x["tie"]["chains"]) if "tie" in x else []

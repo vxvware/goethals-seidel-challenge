@@ -65,6 +65,10 @@ ARRAY_FIELDS = {
 # The first sources of a found matrix from Kline's construction: the two releases that give it and the
 # census that states it. Its deposit field names the published record of the rows and the matrix.
 QUATERNARY_SOURCES = ("kline2026real", "kline2026odd", "djokovic2026skew")
+# The third and fourth sources of a bordered matrix whose rows are unions of classes of a field: the release
+# that gives such rows on a smaller field and the one whose theorem extends them. Its report field names the
+# publication that reports the matrix.
+CLASS_SOURCES = ("kline2026order", "kline2026skew")
 # What a stored matrix of origin product records besides the fields of every stored matrix, the keys
 # of its parameters, and its first three sources: the source of the construction, the source its list
 # of orders credits for those orders, and the source of the name amicable Hadamard matrices.
@@ -153,7 +157,8 @@ def validate_matrices(doc: JSONObject, data: JSONObject, bib: Bibliography) -> d
     deposit and note marker has a reference. A matrix of origin found has the
     fields of FOUND_FIELDS and those of its array; one from Kline's
     construction is above the range and has the sources QUATERNARY_SOURCES
-    first. An order in range has a file, and if
+    first. A record with classes is a bordered one with a report and the
+    sources CLASS_SOURCES after those of the array. An order in range has a file, and if
     it is found, its order and date are those of a record of status found in
     the orders file; no other order in range has such a record. An order above
     the range is a found matrix or a product without a file, which the orders
@@ -204,12 +209,18 @@ def validate_matrices(doc: JSONObject, data: JSONObject, bib: Bibliography) -> d
             not beyond or tuple(record["sources"][:3]) != QUATERNARY_SOURCES or record["origin"] != "found"
         ):
             raise ValueError(f"skew-matrices: order {order} is not a found matrix above the range with its sources")
+        if ("classes" in record) != ("report" in record) or (
+            "classes" in record
+            and (record.get("array") != "bordered" or tuple(record["sources"][2:4]) != CLASS_SOURCES)
+        ):
+            raise ValueError(f"skew-matrices: order {order} is not a bordered matrix from classes with its sources")
         keys = [
             *record["sources"],
             *bib.keys_in(record.get("note", "")),
             *bib.keys_in(record.get("credits", "")),
             record.get("software", record["sources"][0]),
             record.get("deposit", record["sources"][0]),
+            record.get("report", record["sources"][0]),
         ]
         missing = sorted(key for key in keys if key not in bib.entries)
         if missing:
