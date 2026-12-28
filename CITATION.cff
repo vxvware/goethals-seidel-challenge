@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the matrices, censuses, or results collected here, please cite this site as below, along with the sources credited on each entry's page."
+message: "If you use the matrices, censuses, or results collected here, please cite Hunting Hadamards and the sources credited on each entry's page."
 type: dataset
 title: "Hunting Hadamards"
 authors:
@@ -9,6 +9,7 @@ authors:
     family-names: Vincent
 url: "https://hadamards.com"
 repository-code: "https://github.com/vxvware/goethals-seidel-challenge"
+license: CC-BY-4.0
 keywords:
   - Hadamard matrices
   - skew Hadamard matrices

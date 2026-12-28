@@ -1,0 +1,12 @@
+Data and text license
+
+The source code in this repository (its programs, scripts, schemas, and tests) is licensed under the MIT license in LICENSE.
+
+Everything else that Vincent Russo and Trevor Vincent wrote or compiled here, including the matrices, quadruples, certificates, censuses, baselines, evidence files, documentation, and the text of https://hadamards.com, is copyright 2026 Vincent Russo and Trevor Vincent and is licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0). The license text is at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+To give credit, cite the board as described in CITATION.cff or at https://hadamards.com/#cite, and credit the finders and sources named on the page of each entry you use.
+
+The following are not licensed here and keep whatever terms their authors or sources give them:
+
+- Material taken from outside sources, such as papers, preprints, software repositories, and data releases, as credited on the entry pages and in baselines/references.bib. This includes the files in evidence/catalogues/ and evidence/literature/ that reproduce outside data.
+- Files contributed by other people: the run records in evidence/participants/primus-split-join/, evidence/participants/primus-two-skew/, and evidence/participants/mvanhorn-gs-mitm/, and the quadruple files added with them in pull requests #313 to #317 and #319.
