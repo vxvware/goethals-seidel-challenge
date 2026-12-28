@@ -562,12 +562,23 @@ BORDERED = {
     2360: ([19, 31], [16, 20], 45, 16),
     2696: ([673], [600], 21, 32),
     7496: ([1873], [491], 39, 48),
+    8072: ([2017], [1851], 63, 32),
+    8328: ([2081], [478], 65, 32),
     9672: ([2417], [1131], 151, 16),
     10376: ([2593], [483], 81, 32),
     10440: ([2609], [2525], 163, 16),
     12360: ([3089], [1677], 193, 16),
     5336: ([31, 43], [18, 17], 105, 16),
 }
+# The orders found on 2026-12-28 by joins of complete lists over the 32 classes of 32nd powers in the field of
+# w = n/4 - 1 elements, each stopped at its first solution: w, the odd part n/8, the least t that the table of
+# djokovic2026skew gives for it, the factors of n - 1 and of n/2 - 1, the orders that would give n as a double or as
+# a product mn/2, and the lengths of the quadruples that Kline's construction would need.
+POWER_CLASSES = {
+    8072: (2017, 1009, 23, (7, 1153), (3, 5, 269), (4036,), (1009,)),
+    8328: (2081, 1041, 5, (11, 757), (23, 181), (1388, 4164), (347, 1041)),
+}
+SEARCHED = dict.fromkeys(POWER_CLASSES, "2026-12-28")
 # Orders found with the tie of order 7496: the prime w = n/4 - 1, the multiplier, the map of the tie,
 # the factors of n - 1 and of n/2 - 1, and how many rows of sum 1 the search went through.
 TIED = {
@@ -731,7 +742,7 @@ def test_bordered_matrix_is_the_array_of_the_sources(data, order):
     moduli, generator, size, orbits = BORDERED[order]
     assert (x["group"], x["multiplier"]) == (moduli, {"generator": generator, "order": size})
     assert "file" not in x and x["origin"] == "found"
-    assert x["date"] == ("2026-11-26" if order > 14000 else "2026-11-25")
+    assert x["date"] == SEARCHED.get(order, "2026-11-26" if order > 14000 else "2026-11-25")
     assert order not in orders.in_range(data) and not (ROOT / f"matrices/skew/skew-{order}.txt.xz").exists()
     w = math.prod(moduli)
     assert order == 4 * (w + 1) and x["parameters"]["group_order"] == w
@@ -1475,6 +1486,56 @@ def test_orders_above_the_table_say_how_weak_the_literature_check_is(board, data
     assert "lists v = 937 as undecided" in visible((tmp_path / "orders/skew-7496.html").read_text())
 
 
+def test_orders_found_over_the_classes_of_32nd_powers(data, pages):
+    """Orders 8072 and 8328: the rows, the arithmetic of their notes, the credit and the page wording."""
+    import math
+
+    from test_site import visible
+
+    import skew
+
+    records = bordered_records(data)
+    before = site_build().NEW_RESULT_BEFORE
+    least = {8072: "smallest known: 2²³ × 1009", 8328: "smallest known: 2⁵ × 1041"}
+    for order, (w, odd, t, first, second, sources, lengths) in POWER_CLASSES.items():
+        x = records[order]
+        assert x["group"] == [w] and order == 4 * (w + 1) == 8 * odd and odd > 999 and odd % 2 == 1
+        assert all(w % p for p in range(2, math.isqrt(w) + 1)) and w % 64 == 33
+        assert x["contributors"] == [{"name": "vxvware", "github": "vxvware"}, {"name": "Claude (Anthropic)"}]
+        # The multiplier fixes every row, and its orbits besides {0} are the 32 classes of 32nd powers.
+        g, h = x["multiplier"]["generator"][0], x["multiplier"]["order"]
+        fixing = {pow(g, k, w) for k in range(h)}
+        assert len(fixing) == h == (w - 1) // 32 and fixing == {pow(z, 32, w) for z in range(1, w)}
+        assert all(row[g * z % w] == row[z] for row in x["rows"] for z in range(w))
+        assert math.comb(32, 16) == 601080390 and 2**16 == 65536
+        # The arithmetic of the note: no prime power gives the order, the census leaves every order 2^s x odd
+        # up to 10,000 open, and the doubles, products and quadruples that would give it are of open orders.
+        assert math.prod(first) == order - 1 and math.prod(second) == order // 2 - 1
+        assert len(set(first)) > 1 and len(set(second)) > 1
+        assert 2**t * odd > 10000
+        pairs = [(m, 2 * order // m) for m in range(4, math.isqrt(2 * order) + 1, 4) if (2 * order) % m == 0]
+        assert sorted(n for _, n in pairs if n % 4 == 0) == sorted(sources)
+        # The double comes from order 4 x odd, which the census leaves open since t > 2.
+        assert t > 2 and (4 * odd in sources) == (order == 8 * odd)
+        # Kline's construction gives order 2u(q + 1) for odd u and a prime q congruent to 3 modulo 4.
+        half = order // 2
+        prime = [q for q in range(3, half) if q % 4 == 3 and all(q % p for p in range(2, math.isqrt(q) + 1))]
+        kline = sorted(half // (q + 1) for q in prime if half % (q + 1) == 0 and half // (q + 1) % 2)
+        assert kline == list(lengths) and all(4 * u in sources for u in lengths)
+        assert before["Skew-Hadamard", order] == least[order]
+        page = (pages / f"orders/skew-{order}.html").read_text()
+        seen = visible(page)
+        assert "found on 2026-12-28 by vxvware and Claude (Anthropic) with a computer search" in seen
+        assert f"the 32 classes of 32nd powers in the field of {w} elements" in seen
+        assert "601,080,390 rows" in seen and "stops at its first solution" in seen
+        assert f"gives t = {t} for v = {odd}" in seen and f"{order} = 2³ × {odd}" in seen
+        assert f"{w} is a prime congruent to 33 modulo 64" in seen
+        assert "The result has not been reviewed." in seen and "does not claim priority" in seen
+        for key in ("djokovic2026skew", "momihara2019constructions", "kline2026real", "kishan2026skew"):
+            assert f'href="../references.html#ref-{key}"' in page, key
+        assert not skew.has_download(order) and not skew.rebuilt_in_build(order)
+
+
 def test_order_5392_is_the_bordered_eight_block_array_of_its_rows(data):
     """The found matrix of order 5392, rebuilt a second way from shift matrices, Kronecker products and the pattern."""
     import hashlib
@@ -2149,7 +2210,7 @@ def test_pages_of_orders_above_the_range_describe_the_bordered_array(board, data
         assert all(line in page for line in records[order]["rows"])
         assert "The repository holds the four rows and the sha256 of the matrix file, not the file" in text
         assert "The result has not been reviewed." in text and "does not claim priority" in text
-        day = "2026-11-26" if order > 9000 else "2026-11-25"
+        day = SEARCHED.get(order, "2026-11-26" if order > 9000 else "2026-11-25")
         assert f"on {day} found no earlier skew-Hadamard matrix of order {order}" in text
         assert (f'href="../matrices/skew-{order}.txt" download' in page) == skew.has_download(order)
         assert "<h2>References</h2>" in page

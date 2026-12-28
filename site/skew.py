@@ -1134,7 +1134,7 @@ def origin_sentence(record: JSONObject, bib: Bibliography, prefix: str) -> str:
             "The source is a software repository, not peer reviewed."
         )
     if record["origin"] in ("found", "product"):
-        people = ", ".join(
+        people = listing(
             f'<a href="https://github.com/{esc(person["github"])}">{esc(person["name"])}</a>'
             if person.get("github")
             else esc(person["name"])

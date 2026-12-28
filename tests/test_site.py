@@ -104,9 +104,9 @@ def test_found_matrix_is_listed_among_the_existence_results(board):
         for order in sorted(o for o, x in module.STORED.items() if x["origin"] in ("found", "product"))
     ]
     listed = [x["href"] for x in found]
-    assert listed[:14] == [
+    assert listed[:16] == [
         f"orders/skew-{order}.html"
-        for order in (808, 856, 1416, 1712, 2360, 2696, 3352, 3880, 5336, 5392, 7416, 7496, 8536, 9608)
+        for order in (808, 856, 1416, 1712, 2360, 2696, 3352, 3880, 5336, 5392, 7416, 7496, 8072, 8328, 8536, 9608)
     ]
     assert {f"orders/skew-{order}.html" for order in (14792, 16712, 17096, 18248, 18632, 20936, 22088)} <= set(listed)
     assert {f"orders/skew-{order}.html" for order in (9640, 9944, 13192, 14344, 15368, 23504, 29488, 38800)} <= set(
