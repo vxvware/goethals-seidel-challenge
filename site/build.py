@@ -480,6 +480,8 @@ NEW_RESULT_BEFORE = {
     ("Skew-Hadamard", 5392): "smallest known: 2¹⁸ × 337",
     ("Skew-Hadamard", 7416): "smallest known: 2⁴ × 927",
     ("Skew-Hadamard", 7496): "smallest known: 2⁵ × 937",
+    ("Skew-Hadamard", 8072): "smallest known: 2²³ × 1009",
+    ("Skew-Hadamard", 8328): "smallest known: 2⁵ × 1041",
     ("Skew-Hadamard", 8536): "smallest known: 2¹⁶ × 1067",
     ("Skew-Hadamard", 9608): "smallest known: 2⁵ × 1201",
     ("Skew-Hadamard", 9640): "smallest known: 2²² × 1205",
