@@ -690,7 +690,11 @@ def test_citation_file_and_front_page_give_the_same_entry():
     assert "author       = {Russo, Vincent and Vincent, Trevor}" in card
     assert "title        = {Hunting {Hadamards}}" in card
     assert "year         = {2026}" in card
-    assert r"howpublished = {\url{https://hadamards.com}}" in card
+    assert r"howpublished = {\url{https://hadamards.com}}," in card
+    doi = "10.5281/zenodo.25724353"
+    assert cff.count(f'doi: "{doi}"') == 2 and module.CITATION_DOI == doi
+    assert f'<a href="https://doi.org/{doi}">https://doi.org/{doi}</a>' in card
+    assert f"doi          = {{{doi}}}" in card
     # Every page links the card from its footer, the way its header links the board.
     page = module.shell("Test", "", prefix="../")
     assert '<a href=".././#board">' in page and '<a href=".././#cite">How to cite</a>' in page
