@@ -90,10 +90,11 @@ td.blank{color:#2f4a3c;padding-left:1.1rem}
 .grid-title{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .grid-title p{font-size:.8rem;color:var(--muted)}
 .muted{color:var(--muted);font-size:.8667rem}
-.columns{display:grid;grid-template-columns:1fr}
+.columns{display:grid;grid-template-columns:1fr;gap:1.467rem}
 .card{padding:1.6rem;background:var(--panel);border:1px solid var(--line)}
 .card h3{font-size:1.15rem;margin:0 0 .6667rem}
 .card code:before{content:"$ ";color:var(--muted)}
+.cite pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);padding:1.067rem;margin:.8rem 0;font:inherit;font-size:.8rem;color:#6dffa0}
 .tag{font-size:.7333rem;padding:.2rem .4667rem;border:1px solid var(--line);color:var(--green);display:inline-block}
 .entry pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:1.067rem;font:inherit;font-size:.8rem;color:#6dffa0}
 .entry summary{cursor:pointer}

@@ -57,6 +57,14 @@ Open cells are listed by `./gs targets`. [AGENTS.md](AGENTS.md) and [research/AU
 | `assets/` | the picture above and the script that draws it |
 | `tests/` | pytest suite |
 
+## Citing
+
+Cite the board as: V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. The same entry is in [CITATION.cff](CITATION.cff), which GitHub offers in APA and BibTeX under "Cite this repository", and in BibTeX in the [How to cite](https://hadamards.com/#cite) section of the site. Please also cite the finders and sources credited on each entry's page.
+
+## License
+
+The code is under the MIT license in [LICENSE](LICENSE). The data, documentation, and site text are under CC BY 4.0, as set out in [LICENSE-DATA](LICENSE-DATA), which also lists the material from outside sources and other contributors that keeps its own terms.
+
 ## Authors
 
 Vincent Russo and Trevor Vincent, [vxvware](https://vxvware.com).

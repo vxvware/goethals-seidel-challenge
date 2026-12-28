@@ -72,6 +72,15 @@ PRIMARY = ("williamson", "good", "best", "kkss")
 # skew-Hadamard matrix once that block is placed first.
 SKEW_TRACKS = ("good", "best", "kkss", "skew-sds")
 REPOSITORY = "https://github.com/vxvware/goethals-seidel-challenge"
+# How to cite the site, shown on the front page. CITATION.cff at the root of the
+# repository holds the same entry, and tests/test_site.py checks that they agree.
+CITATION_TEXT = "V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026."
+CITATION_BIBTEX = r"""@misc{RussoVincent2026Hunting,
+  author       = {Russo, Vincent and Vincent, Trevor},
+  title        = {Hunting {Hadamards}},
+  year         = {2026},
+  howpublished = {\url{https://hadamards.com}}
+}"""
 FOLDERS = {"quadruple": "quadruples", "certificate": "certificates", "census": "census"}
 # What each entry type is called on its page.
 ENTRY_KINDS = {"quadruple": "quadruple", "certificate": "evidence record", "census": "census record"}
@@ -221,6 +230,17 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def cite_section() -> str:
+    """The front-page card on how to cite the site, in plain text and in BibTeX."""
+    url = "https://hadamards.com"
+    text = esc(CITATION_TEXT).replace(url, f'<a href="{url}">{url}</a>')
+    return (
+        f'<article class="card cite" id="cite"><h3>How to cite</h3><p>{text}</p><pre>{esc(CITATION_BIBTEX)}</pre>'
+        f'<p>The same entry is in <a href="{REPOSITORY}/blob/main/CITATION.cff">CITATION.cff</a> in the repository. '
+        "Please also cite the finders and sources credited on each entry's page.</p></article>"
+    )
+
+
 def badges(origins: Collection[str]) -> str:
     return "".join(
         f'<span class="origin {esc(origin)}">{esc(ORIGIN_LABELS[origin])}</span>'
@@ -311,7 +331,7 @@ def shell(title: str, body: str, prefix: str = "", head: str = "", description: 
 <title>{esc(title)} · Hunting Hadamards</title><meta name="description" content="{esc(description)}"><meta property="og:title" content="{esc(title)} · Hunting Hadamards"><meta property="og:description" content="{esc(description)}">
 <link rel="icon" href="{prefix}favicon.png" type="image/png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="{prefix}style.css">{head}</head><body>
 <header><a class="brand" href="{prefix}./">hunting-hadamards</a><nav><a href="{prefix}./#board">board</a><a href="{prefix}./#new-results">new results</a><a href="{prefix}references.html">references</a><a href="https://github.com/vxvware/goethals-seidel-challenge">contribute</a><a class="gh" href="https://github.com/vxvware/goethals-seidel-challenge" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></nav></header>
-<main>{body}</main><footer><a class="logo" href="https://vxvware.com" aria-label="vxvware"><img src="{prefix}vxvware-logo.png" alt="vxvware"></a><p class="credit"><a href="https://vprusso.github.io/">Vincent Russo</a> and <a href="https://trevorvincent.com/">Trevor Vincent</a></p></footer></body></html>"""  # noqa: E501
+<main>{body}</main><footer><a class="logo" href="https://vxvware.com" aria-label="vxvware"><img src="{prefix}vxvware-logo.png" alt="vxvware"></a><p class="credit"><a href="https://vprusso.github.io/">Vincent Russo</a> and <a href="https://trevorvincent.com/">Trevor Vincent</a> · <a href="{prefix}./#cite">How to cite</a></p></footer></body></html>"""  # noqa: E501
 
 
 # The colour convention of picture.js, stated once on every page that draws one.
@@ -1526,7 +1546,7 @@ def build(quick: bool = False) -> JSONObject:
 <div class="grid-wrap"><table id="grid"><thead>{head}</thead><tbody>{rows}</tbody></table></div>
 <p class="muted"><a href="{counts.PAGE}">{counts.TITLE}</a>: quadruples over abelian groups that are not cyclic, and circulant quadruples whose blocks are amicable in pairs.</p></section>
 {new_results_section(stats, r)}
-<section class="columns"><article class="card"><h3>Submit a result</h3><p><code>./gs verify candidate.json</code><br><code>./gs submit candidate.json</code></p><a href="https://github.com/vxvware/goethals-seidel-challenge/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></article></section>
+<section class="columns"><article class="card"><h3>Submit a result</h3><p><code>./gs verify candidate.json</code><br><code>./gs submit candidate.json</code></p><a href="https://github.com/vxvware/goethals-seidel-challenge/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></article>{cite_section()}</section>
 <noscript><p>JavaScript enables the filters and the matrix drawings. All data remain available in <a href="stats.json">stats.json</a> and <a href="entries.json">entries.json</a>.</p></noscript>
 <script src="app.js" defer></script><script src="picture.js" defer></script><script src="hero.js" defer></script>"""  # noqa: E501
     (out / "index.html").write_text(shell("The board", body, head=MATH_HEAD))

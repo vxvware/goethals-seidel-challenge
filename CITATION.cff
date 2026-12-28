@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use the matrices, censuses, or results collected here, please cite Hunting Hadamards and the sources credited on each entry's page."
+type: dataset
+title: "Hunting Hadamards"
+authors:
+  - given-names: Vincent
+    family-names: Russo
+  - given-names: Trevor
+    family-names: Vincent
+url: "https://hadamards.com"
+repository-code: "https://github.com/vxvware/goethals-seidel-challenge"
+license: CC-BY-4.0
+keywords:
+  - Hadamard matrices
+  - skew Hadamard matrices
+  - Goethals-Seidel array
+preferred-citation:
+  type: website
+  title: "Hunting Hadamards"
+  authors:
+    - given-names: Vincent
+      family-names: Russo
+    - given-names: Trevor
+      family-names: Vincent
+  year: 2026
+  url: "https://hadamards.com"
