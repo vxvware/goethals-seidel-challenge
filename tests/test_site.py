@@ -692,7 +692,7 @@ def test_citation_file_and_front_page_give_the_same_entry():
     assert "year         = {2026}" in card
     assert r"howpublished = {\url{https://hadamards.com}}," in card
     doi = "10.5281/zenodo.25724353"
-    assert cff.count(f'doi: "{doi}"') == 2 and module.CITATION_DOI == doi
+    assert cff.count(f'doi: "{doi}"') == 2 and doi == module.CITATION_DOI
     assert f'<a href="https://doi.org/{doi}">https://doi.org/{doi}</a>' in card
     assert f"doi          = {{{doi}}}" in card
     # Every page links the card from its footer, the way its header links the board.

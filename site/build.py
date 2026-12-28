@@ -75,7 +75,9 @@ REPOSITORY = "https://github.com/vxvware/goethals-seidel-challenge"
 # How to cite the site, shown on the front page. CITATION.cff at the root of the
 # repository holds the same entry, and tests/test_site.py checks that they agree.
 CITATION_DOI = "10.5281/zenodo.25724353"
-CITATION_TEXT = f"V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. https://doi.org/{CITATION_DOI}."
+CITATION_TEXT = (
+    f"V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. https://doi.org/{CITATION_DOI}."
+)
 CITATION_BIBTEX = r"""@misc{RussoVincent2026Hunting,
   author       = {Russo, Vincent and Vincent, Trevor},
   title        = {Hunting {Hadamards}},
