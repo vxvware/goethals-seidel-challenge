@@ -672,3 +672,25 @@ def test_superscript_digits_render_as_sup_in_text_only():
     module = site_build()
     html = module.html_superscripts('<p title="2¹⁸">2¹⁸ × 337</p><script>"2¹⁸"</script>')
     assert html == '<p title="2¹⁸">2<sup>18</sup> × 337</p><script>"2¹⁸"</script>'
+
+
+def test_citation_file_and_front_page_give_the_same_entry():
+    """CITATION.cff and the front-page card on how to cite name the same title, authors, year, and address."""
+    module = site_build()
+    cff = (ROOT / "CITATION.cff").read_text()
+    assert cff.startswith("cff-version: 1.2.0\n")
+    for line in ('title: "Hunting Hadamards"', 'url: "https://hadamards.com"', "year: 2026", "type: website"):
+        assert line in cff
+    # The authors of the dataset and of its preferred citation, in this order.
+    names = re.findall(r"given-names: (\w+)\n\s+family-names: (\w+)", cff)
+    assert names == [("Vincent", "Russo"), ("Trevor", "Vincent")] * 2
+    card = module.cite_section()
+    assert 'id="cite"' in card and "/blob/main/CITATION.cff" in card
+    assert 'V. Russo and T. Vincent. Hunting Hadamards. <a href="https://hadamards.com">' in card
+    assert "author       = {Russo, Vincent and Vincent, Trevor}" in card
+    assert "title        = {Hunting {Hadamards}}" in card
+    assert "year         = {2026}" in card
+    assert r"howpublished = {\url{https://hadamards.com}}" in card
+    # Every page links the card from its footer, the way its header links the board.
+    page = module.shell("Test", "", prefix="../")
+    assert '<a href=".././#board">' in page and '<a href=".././#cite">How to cite</a>' in page
