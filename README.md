@@ -59,7 +59,7 @@ Open cells are listed by `./gs targets`. [AGENTS.md](AGENTS.md) and [research/AU
 
 ## Citing
 
-Cite the board as: V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. The same entry is in [CITATION.cff](CITATION.cff), which GitHub offers in APA and BibTeX under "Cite this repository", and in BibTeX in the [How to cite](https://hadamards.com/#cite) section of the site. Please also cite the finders and sources credited on each entry's page.
+Cite the board as: V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. https://doi.org/10.5281/zenodo.25724353. The same entry is in [CITATION.cff](CITATION.cff), which GitHub offers in APA and BibTeX under "Cite this repository", and in BibTeX in the [How to cite](https://hadamards.com/#cite) section of the site. Please also cite the finders and sources credited on each entry's page. Zenodo archives each release of this repository, and [10.5281/zenodo.25724353](https://doi.org/10.5281/zenodo.25724353) resolves to the latest.
 
 ## License
 

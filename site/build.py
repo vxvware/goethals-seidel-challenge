@@ -74,12 +74,16 @@ SKEW_TRACKS = ("good", "best", "kkss", "skew-sds")
 REPOSITORY = "https://github.com/vxvware/goethals-seidel-challenge"
 # How to cite the site, shown on the front page. CITATION.cff at the root of the
 # repository holds the same entry, and tests/test_site.py checks that they agree.
-CITATION_TEXT = "V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026."
+CITATION_DOI = "10.5281/zenodo.25724353"
+CITATION_TEXT = (
+    f"V. Russo and T. Vincent. Hunting Hadamards. https://hadamards.com, 2026. https://doi.org/{CITATION_DOI}."
+)
 CITATION_BIBTEX = r"""@misc{RussoVincent2026Hunting,
   author       = {Russo, Vincent and Vincent, Trevor},
   title        = {Hunting {Hadamards}},
   year         = {2026},
-  howpublished = {\url{https://hadamards.com}}
+  howpublished = {\url{https://hadamards.com}},
+  doi          = {10.5281/zenodo.25724353}
 }"""
 FOLDERS = {"quadruple": "quadruples", "certificate": "certificates", "census": "census"}
 # What each entry type is called on its page.
@@ -232,8 +236,9 @@ def esc(value: object) -> str:
 
 def cite_section() -> str:
     """The front-page card on how to cite the site, in plain text and in BibTeX."""
-    url = "https://hadamards.com"
-    text = esc(CITATION_TEXT).replace(url, f'<a href="{url}">{url}</a>')
+    text = esc(CITATION_TEXT)
+    for url in ("https://hadamards.com", f"https://doi.org/{CITATION_DOI}"):
+        text = text.replace(url, f'<a href="{url}">{url}</a>')
     return (
         f'<article class="card cite" id="cite"><h3>How to cite</h3><p>{text}</p><pre>{esc(CITATION_BIBTEX)}</pre>'
         f'<p>The same entry is in <a href="{REPOSITORY}/blob/main/CITATION.cff">CITATION.cff</a> in the repository. '
