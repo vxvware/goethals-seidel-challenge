@@ -5,7 +5,7 @@
     ".github/workflows/pages.yml": "6bc6936e0eb5af99870f148f3c8188c5996f95706567158289a05d0044dcaf4b",
     ".github/workflows/submissions.yml": "82a7bd3f9885b8e242e347d11828ab16229cb00d6767428317c313563d228884",
     "baselines/census_replays.json": "2cfeb9278320e49e7a6a9ac02abd36066e73e06c005dff33ef88b05bf66f8fb0",
-    "baselines/contributions.json": "9e647060c23b5494e08a96a154103fcc992acfbf0a73617532adddd52c469d2d",
+    "baselines/contributions.json": "4fd68c935139553dffc8b1a070769cb53fd4dc99778644b09fa863d84b36c7de",
     "baselines/formal.json": "b03da3f915af7d2318508ded748c131f37377ba60a1698c1bc173ce4e7c6ba22",
     "baselines/hadamard-orders.json": "8772dac5b16e9edd325d8ad1f285defb463732514a2dd877fddbbf81bb55b588",
     "baselines/order-status.json": "da8f9ba158cfdb73e1d5a23c3bcd599ac2d3e4acdebc0b1dc3270ab1bf3dfac8",
