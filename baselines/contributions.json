@@ -1127,6 +1127,54 @@
       "stratum": "skew-sds"
     },
     {
+      "id": "skew-pool-join-89-a-prime",
+      "title": "Skew quadruples at n=89 with a second skew first block: 120 more inequivalent skew-Hadamard matrices of order 356",
+      "relation": "participant-result",
+      "publication_status": "unpublished",
+      "contributors": [
+        {
+          "name": "vxvware",
+          "github": "vxvware"
+        }
+      ],
+      "summary": "The search that found the eleven earlier quadruples at n = 89 was run again between 2026-12-28 and 2026-12-30 (EST) with a different skew first block a', the row that is -1 exactly on the cyclotomic classes C_4, C_5, C_6, C_7 of order 8 modulo 89, and found 30 skew quadruples. No multiplier maps a' to the first block of the earlier quadruples. Two of the new quadruples have row sums 1, 7, 9, 15 and 28 have row sums 1, 3, 11, 15. A search with the earlier first block and row sums 1, 7, 9, 15 found none. These searches sample their pools and are not a census. With the eleven earlier quadruples they give 164 skew-Hadamard matrices of order 356 (the Goethals-Seidel array of each quadruple, the array with the fourth row reversed, and their transposes), and research/starter/skew89/paper/ checks that their 4-profiles differ, so the 164 are pairwise inequivalent. The result has not been reviewed.",
+      "entry_ids": [
+        "n89-814c6f30c2314579a7db",
+        "n89-99a70a00dbb5dc1ce6fe",
+        "n89-81fee266352a39454c6a",
+        "n89-16b91db7811b03dc0c60",
+        "n89-fa8f575e92c8bd3999d6",
+        "n89-8baf10c605df8afab219",
+        "n89-28ac32e2130cf3263263",
+        "n89-4756d79f79ef5c3ec95b",
+        "n89-1a1c08e93eaa7179e453",
+        "n89-cbcd0ee6be872d9cbdd6",
+        "n89-4c0f1602cd7da1b0e151",
+        "n89-04a5d5bd4b5c7d7ba8ad",
+        "n89-d1a657d3199919144c71",
+        "n89-5f212b2de705d2c57ea6",
+        "n89-d757ca1bc1552d902ab8",
+        "n89-d9db8fabd8cf98e9893f",
+        "n89-d32608d01200ae3a032e",
+        "n89-7eaf48ef308ef13b0926",
+        "n89-538b21993954c3e4c689",
+        "n89-ac950a17eaad05c6cd52",
+        "n89-e7e88655341e345af786",
+        "n89-e7289ffd03b11a258774",
+        "n89-0cd98f52e532bdf2a3a6",
+        "n89-9b5e060a82c550ffed86",
+        "n89-51432c22d83b4d699992",
+        "n89-0871f41ec93b2f02a766",
+        "n89-8915a4c49d930daeaa7d",
+        "n89-afc93e6aec450b845a89",
+        "n89-0488a0ac2b8658780fbe",
+        "n89-bba9047f792c26eda316"
+      ],
+      "seed_artifacts": [],
+      "featured": false,
+      "stratum": "skew-sds"
+    },
+    {
       "id": "skew-pool-join-85",
       "title": "Twelve skew quadruples at n=85",
       "relation": "participant-result",
