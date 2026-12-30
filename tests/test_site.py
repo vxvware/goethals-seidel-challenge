@@ -542,8 +542,11 @@ def test_cell_page_opens_with_one_plain_sentence(board):
         "The board holds 1 Williamson quadruple of length 61, the only class. A complete search rerun here "
         "found no others."
     )
+    # The count grows as quadruples are added, so it is read from the board.
+    held = len(by_cell[89, "skew-sds"]["quadruples"])
+    assert held >= 11
     assert lead(89, "skew-sds").startswith(
-        "The board holds 11 verified Goethals–Seidel quadruples of length 89 with a skew block, no two in the "
+        f"The board holds {held} verified Goethals–Seidel quadruples of length 89 with a skew block, no two in the "
         "same class. No complete search is recorded here."
     )
     assert module.cell_tag(bare(28, "williamson"), r) == "exists · published, none here yet"

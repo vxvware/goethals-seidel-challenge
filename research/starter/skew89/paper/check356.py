@@ -4,12 +4,15 @@
 usage: python3 check356.py [quadruples356.txt [skew356.txt]]
        python3 check356.py --write FILE [R] [reversed] [transposed]
 
-The script checks that quadruples356.txt holds eleven quadruples (a, b, c, d)
-of sequences with entries +1 or -1, and that in every quadruple a is of skew
-type (a_0 = 1 and a_{-j} = -a_j) and the same as in quadruple 1, the row sums
-of a, b, c, d are 1, 3, 11, 15, and the periodic autocorrelations of a, b, c, d
-add up to 0 at every nonzero shift. For each quadruple r it builds the
-Goethals-Seidel array G_r of the circulant matrices of a, b, c, d and the array
+Let C_i = {3^(8k+i) mod 89 : k = 0, ..., 10}, let a be the sequence that is -1
+exactly on C_2, C_4, C_5, C_7 and 1 elsewhere, and let a' be the sequence that
+is -1 exactly on C_4, C_5, C_6, C_7 and 1 elsewhere. The script checks that a
+and a' are of skew type (entry 0 is 1 and entry -j is minus entry j), that
+quadruples356.txt holds COUNT quadruples (x, b, c, d) of sequences with entries
++1 or -1, and that in every quadruple x is a or a', the row sums of x, b, c, d
+are 1, 3, 11, 15 or 1, 7, 9, 15, and the periodic autocorrelations of x, b, c,
+d add up to 0 at every nonzero shift. For each quadruple r it builds the
+Goethals-Seidel array G_r of the circulant matrices of x, b, c, d and the array
 G'_r in which d is replaced by its reversal d*, where d*_j = d_{-j}, and checks
 that each of the four matrices M = G_r, G'_r, G_r^T, G'_r^T satisfies
 M M^T = 356 I and M + M^T = 2 I. It then checks that skew356.txt is G_1, and
@@ -25,6 +28,8 @@ import os
 import sys
 
 N = 89
+COUNT = 41
+ROW_SUMS = ([1, 3, 11, 15], [1, 7, 9, 15])
 USAGE = """usage: python3 check356.py [quadruples356.txt [skew356.txt]]
        python3 check356.py --write FILE [R] [reversed] [transposed]"""
 
@@ -45,6 +50,12 @@ def read_quadruples(path):
     if not rows or len(rows) % 4:
         sys.exit("%s: expected a positive multiple of 4 rows" % path)
     return [rows[i:i + 4] for i in range(0, len(rows), 4)]
+
+
+def class_sequence(neg):
+    """The sequence that is -1 exactly on the classes C_i with i in neg."""
+    minus = {pow(3, 8 * k + i, N) for i in neg for k in range(11)}
+    return [-1 if j in minus else 1 for j in range(N)]
 
 
 def reverse(x):
@@ -135,16 +146,20 @@ def main(argv):
         sys.exit(USAGE)
     qpath = argv[1] if len(argv) > 1 else os.path.join(here, "quadruples356.txt")
     mpath = argv[2] if len(argv) > 2 else os.path.join(here, "skew356.txt")
+    firsts = (("a", class_sequence((2, 4, 5, 7))),
+              ("a'", class_sequence((4, 5, 6, 7))))
+    for name, x in firsts:
+        check(x[0] == 1 and all(x[-j % N] == -x[j] for j in range(1, N)),
+              "%s is not of skew type" % name)
     quads = read_quadruples(qpath)
-    check(len(quads) == 11,
-          "%s holds %d quadruples, not 11" % (qpath, len(quads)))
+    check(len(quads) == COUNT,
+          "%s holds %d quadruples, not %d" % (qpath, len(quads), COUNT))
     for k, (a, b, c, d) in enumerate(quads, 1):
-        check(a == quads[0][0], "quadruple %d: a differs from quadruple 1" % k)
-        check(a[0] == 1 and all(a[-j % N] == -a[j] for j in range(1, N)),
-              "quadruple %d: a is not of skew type" % k)
+        first = [name for name, x in firsts if a == x]
+        check(first, "quadruple %d: the first sequence is neither a nor a'" % k)
         sums = [sum(x) for x in (a, b, c, d)]
-        check(sums == [1, 3, 11, 15],
-              "quadruple %d: row sums %s, not [1, 3, 11, 15]" % (k, sums))
+        check(sums in ROW_SUMS,
+              "quadruple %d: row sums %s, not one of %s" % (k, sums, ROW_SUMS))
         check(all(paf(a, s) + paf(b, s) + paf(c, s) + paf(d, s) == 0
                   for s in range(1, N)),
               "quadruple %d: the autocorrelations do not add up to 0" % k)
@@ -153,8 +168,9 @@ def main(argv):
             check(is_skew_hadamard(g) and is_skew_hadamard(transpose(g)),
                   "quadruple %d: an array or its transpose is not a skew "
                   "Hadamard matrix" % k)
-        print("quadruple %d: row sums 1 3 11 15, 4 skew Hadamard matrices of "
-              "order %d" % (k, 4 * N))
+        print("quadruple %d: first sequence %s, row sums %s, 4 skew Hadamard "
+              "matrices of order %d" % (k, first[0], " ".join(map(str, sums)),
+                                        4 * N))
     g = gs_array(*quads[0])
     check(open(mpath).read() == matrix_text(g),
           "%s is not the array of quadruple 1" % mpath)
